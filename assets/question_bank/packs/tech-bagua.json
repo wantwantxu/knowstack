@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-bagua",
+  "name": "八股文高频考点",
+  "module": "tech",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-bagua-001",
+      "title": "Java 八大基本类型与包装类",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "基本类型",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "基本类型"
+      ],
+      "question": "Java 八大基本类型与包装类",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "byte/short/int/long/float/double/char/boolean，对应 8 种包装类。包装类是引用类型，可参与泛型与集合；自动装箱拆箱由编译器完成。",
+      "analysis": "基础送分题，注意区分基本类型与包装类、默认值与缓存范围。",
+      "keyPoints": [
+        "8 种类型",
+        "自动装箱",
+        "包装类缓存"
+      ],
+      "interviewAnswer": "**结论**：byte/short/int/long/float/double/char/boolean，对应 8 种包装类。包装类是引用类型，可参与泛型与集合；自动装箱拆箱由编译器完成。\n\n**面试官想听**：基础送分题，注意区分基本类型与包装类、默认值与缓存范围。"
+    },
+    {
+      "id": "tech-bagua-002",
+      "title": "== 与 equals 的区别，hashCode 契约",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "equals/hashCode",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "equals/hashCode"
+      ],
+      "question": "== 与 equals 的区别，hashCode 契约",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "== 比较基本类型值或引用地址；equals 默认比较地址，String/Integer 等重写后比较内容。重写 equals 必须重写 hashCode：相等对象必须产生相同哈希码，不等对象哈希码可相同（冲突）。",
+      "analysis": "高频陷阱题，常追问 HashMap 中为什么必须同时重写。",
+      "keyPoints": [
+        "引用比较",
+        "内容比较",
+        "hashCode 契约",
+        "哈希冲突"
+      ],
+      "interviewAnswer": "**结论**：== 比较基本类型值或引用地址；equals 默认比较地址，String/Integer 等重写后比较内容。重写 equals 必须重写 hashCode：相等对象必须产生相同哈希码，不等对象哈希码可相同（冲突）。\n\n**面试官想听**：高频陷阱题，常追问 HashMap 中为什么必须同时重写。"
+    },
+    {
+      "id": "tech-bagua-003",
+      "title": "String 为什么不可变",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "String",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "String"
+      ],
+      "question": "String 为什么不可变",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "String 内部字符数组被 final 修饰且无修改方法，JDK 9 后改为 byte[] + coder。不可变带来线程安全、字符串常量池复用、hashCode 缓存与安全的参数传递。",
+      "analysis": "考查设计意图而不仅是“final 修饰”。",
+      "keyPoints": [
+        "final 字符数组",
+        "常量池",
+        "hashCode 缓存",
+        "线程安全"
+      ],
+      "interviewAnswer": "**结论**：String 内部字符数组被 final 修饰且无修改方法，JDK 9 后改为 byte[] + coder。不可变带来线程安全、字符串常量池复用、hashCode 缓存与安全的参数传递。\n\n**面试官想听**：考查设计意图而不仅是“final 修饰”。"
+    },
+    {
+      "id": "tech-bagua-004",
+      "title": "String、StringBuilder、StringBuffer 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "StringBuilder",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "StringBuilder"
+      ],
+      "question": "String、StringBuilder、StringBuffer 的区别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "String 不可变；StringBuilder 可变且非线程安全，性能最高；StringBuffer 方法加 synchronized，线程安全但性能较低。循环拼接字符串优先用 StringBuilder。",
+      "analysis": "注意说清“为什么循环中用 += 性能差”。",
+      "keyPoints": [
+        "不可变",
+        "线程安全",
+        "同步开销",
+        "循环拼接"
+      ],
+      "interviewAnswer": "**结论**：String 不可变；StringBuilder 可变且非线程安全，性能最高；StringBuffer 方法加 synchronized，线程安全但性能较低。循环拼接字符串优先用 StringBuilder。\n\n**面试官想听**：注意说清“为什么循环中用 += 性能差”。"
+    },
+    {
+      "id": "tech-bagua-005",
+      "title": "final、finally、finalize 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "final/finally/finalize",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "final/finally/finalize"
+      ],
+      "question": "final、finally、finalize 的区别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "final 修饰类不可继承、方法不可重写、变量不可重新赋值；finally 用于 try-catch 后必然执行的清理逻辑（除非 JVM 退出）；finalize 是 Object 的废弃方法，JDK 9 起标记废弃，不应依赖其释放资源。",
+      "analysis": "常作为“Java 基础辨析”连考。",
+      "keyPoints": [
+        "final 语义",
+        "finally 执行时机",
+        "finalize 废弃"
+      ],
+      "interviewAnswer": "**结论**：final 修饰类不可继承、方法不可重写、变量不可重新赋值；finally 用于 try-catch 后必然执行的清理逻辑（除非 JVM 退出）；finalize 是 Object 的废弃方法，JDK 9 起标记废弃，不应依赖其释放资源。\n\n**面试官想听**：常作为“Java 基础辨析”连考。"
+    },
+    {
+      "id": "tech-bagua-006",
+      "title": "方法重载与重写的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "重载与重写",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "重载与重写"
+      ],
+      "question": "方法重载与重写的区别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "重载发生在本类，方法名相同参数列表不同，编译期确定；重写发生在父子类，方法签名相同（协变返回类型允许），运行期动态绑定。private/final/static 方法不能被重写。",
+      "analysis": "注意区分编译期多态与运行期多态。",
+      "keyPoints": [
+        "编译期多态",
+        "运行期多态",
+        "方法签名",
+        "协变返回"
+      ],
+      "interviewAnswer": "**结论**：重载发生在本类，方法名相同参数列表不同，编译期确定；重写发生在父子类，方法签名相同（协变返回类型允许），运行期动态绑定。private/final/static 方法不能被重写。\n\n**面试官想听**：注意区分编译期多态与运行期多态。"
+    },
+    {
+      "id": "tech-bagua-007",
+      "title": "Java 异常体系与受检异常",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "异常体系",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "异常体系"
+      ],
+      "question": "Java 异常体系与受检异常",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "Throwable 下有 Error（JVM 级别错误）和 Exception。Exception 分受检异常（编译期强制处理，如 IOException）与非受检异常（RuntimeException 及其子类）。不要捕获 Throwable 或 Error 做业务逻辑。",
+      "analysis": "常追问“运行时异常需要声明抛出吗”。",
+      "keyPoints": [
+        "Error",
+        "受检异常",
+        "RuntimeException",
+        "异常处理"
+      ],
+      "interviewAnswer": "**结论**：Throwable 下有 Error（JVM 级别错误）和 Exception。Exception 分受检异常（编译期强制处理，如 IOException）与非受检异常（RuntimeException 及其子类）。不要捕获 Throwable 或 Error 做业务逻辑。\n\n**面试官想听**：常追问“运行时异常需要声明抛出吗”。"
+    },
+    {
+      "id": "tech-bagua-008",
+      "title": "Java 泛型擦除是什么",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "泛型擦除",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "泛型擦除"
+      ],
+      "question": "Java 泛型擦除是什么",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "泛型只在编译期提供类型检查，编译后类型参数被擦除为原始类型（有上界擦除到上界），必要时编译器插入强制转换。因此运行时无法直接拿到泛型实参类型，List<String> 与 List<Integer> 运行时类型相同。",
+      "analysis": "常追问“为什么不能 new T()”。",
+      "keyPoints": [
+        "编译期检查",
+        "擦除为原始类型",
+        "桥方法",
+        "类型获取限制"
+      ],
+      "interviewAnswer": "**结论**：泛型只在编译期提供类型检查，编译后类型参数被擦除为原始类型（有上界擦除到上界），必要时编译器插入强制转换。因此运行时无法直接拿到泛型实参类型，List<String> 与 List<Integer> 运行时类型相同。\n\n**面试官想听**：常追问“为什么不能 new T()”。"
+    },
+    {
+      "id": "tech-bagua-009",
+      "title": "ArrayList vs LinkedList：随机访问与增删成本",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ArrayList/LinkedList",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "ArrayList/LinkedList"
+      ],
+      "question": "ArrayList vs LinkedList：随机访问与增删成本",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "ArrayList 基于动态数组，随机访问 O(1)，尾部增删快，中间插入删除需搬移元素；LinkedList 基于双向链表，随机访问 O(n)，头尾增删 O(1)，额外内存开销大。实际业务中 ArrayList 通常更优。",
+      "analysis": "别只背复杂度，要能说“为什么链表未必更快”。",
+      "keyPoints": [
+        "动态数组",
+        "双向链表",
+        "随机访问",
+        "内存局部性"
+      ],
+      "interviewAnswer": "**结论**：ArrayList 基于动态数组，随机访问 O(1)，尾部增删快，中间插入删除需搬移元素；LinkedList 基于双向链表，随机访问 O(n)，头尾增删 O(1)，额外内存开销大。实际业务中 ArrayList 通常更优。\n\n**面试官想听**：别只背复杂度，要能说“为什么链表未必更快”。"
+    },
+    {
+      "id": "tech-bagua-010",
+      "title": "HashMap 的扩容条件与树化条件",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "HashMap"
+      ],
+      "question": "HashMap 的扩容条件与树化条件",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "容量初始 16，负载因子 0.75，元素数超过 12 时扩容为 2 倍；链表长度达到 8 且数组容量达到 64 时转为红黑树，树节点数小于 6 时退化链表。扩容时按 `(e.hash & oldCap) == 0` 拆分高低位。",
+      "analysis": "常追问“为什么负载因子是 0.75”。",
+      "keyPoints": [
+        "负载因子",
+        "树化阈值",
+        "扩容拆分",
+        "哈希冲突"
+      ],
+      "interviewAnswer": "**结论**：容量初始 16，负载因子 0.75，元素数超过 12 时扩容为 2 倍；链表长度达到 8 且数组容量达到 64 时转为红黑树，树节点数小于 6 时退化链表。扩容时按 `(e.hash & oldCap) == 0` 拆分高低位。\n\n**面试官想听**：常追问“为什么负载因子是 0.75”。"
+    },
+    {
+      "id": "tech-bagua-011",
+      "title": "BIO / NIO / AIO：同步异步与阻塞模型辨析",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "BIO/NIO/AIO",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "BIO/NIO/AIO"
+      ],
+      "question": "BIO / NIO / AIO：同步异步与阻塞模型辨析",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "BIO 同步阻塞，一个连接一个线程；NIO 同步非阻塞，基于 Channel/Buffer/Selector 多路复用；AIO 异步非阻塞，由操作系统完成后回调。Java 网络高性能框架多用 NIO（如 Netty）。",
+      "analysis": "注意“同步/异步”与“阻塞/非阻塞”两组概念。",
+      "keyPoints": [
+        "同步阻塞",
+        "Selector",
+        "Buffer",
+        "异步回调"
+      ],
+      "interviewAnswer": "**结论**：BIO 同步阻塞，一个连接一个线程；NIO 同步非阻塞，基于 Channel/Buffer/Selector 多路复用；AIO 异步非阻塞，由操作系统完成后回调。Java 网络高性能框架多用 NIO（如 Netty）。\n\n**面试官想听**：注意“同步/异步”与“阻塞/非阻塞”两组概念。"
+    },
+    {
+      "id": "tech-bagua-012",
+      "title": "Java 线程的六种状态",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-basics",
+      "knowledgePoint": "线程状态",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "线程状态"
+      ],
+      "question": "Java 线程的六种状态",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED。BLOCKED 是等待监视器锁；WAITING 是无限期等待（wait/join/park），TIMED_WAITING 有超时时间。",
+      "analysis": "排查线程 dump 时必备基础。",
+      "keyPoints": [
+        "NEW",
+        "RUNNABLE",
+        "BLOCKED",
+        "WAITING",
+        "TIMED_WAITING"
+      ],
+      "interviewAnswer": "**结论**：NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED。BLOCKED 是等待监视器锁；WAITING 是无限期等待（wait/join/park），TIMED_WAITING 有超时时间。\n\n**面试官想听**：排查线程 dump 时必备基础。"
+    },
+    {
+      "id": "tech-bagua-013",
+      "title": "sleep 与 wait 的区别",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-basics",
+      "knowledgePoint": "sleep/wait",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "sleep/wait"
+      ],
+      "question": "sleep 与 wait 的区别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "sleep 是 Thread 静态方法，不释放锁，时间到自动恢复；wait 是 Object 方法，必须在同步块中调用，会释放对象锁，需 notify/notifyAll 唤醒。两者都会抛 InterruptedException（wait 需要）。",
+      "analysis": "经典辨析题，注意锁释放与所属类。",
+      "keyPoints": [
+        "Thread.sleep",
+        "Object.wait",
+        "释放锁",
+        "notify"
+      ],
+      "interviewAnswer": "**结论**：sleep 是 Thread 静态方法，不释放锁，时间到自动恢复；wait 是 Object 方法，必须在同步块中调用，会释放对象锁，需 notify/notifyAll 唤醒。两者都会抛 InterruptedException（wait 需要）。\n\n**面试官想听**：经典辨析题，注意锁释放与所属类。"
+    },
+    {
+      "id": "tech-bagua-014",
+      "title": "CAS 的 ABA 问题与解决",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "CAS ABA",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "CAS ABA"
+      ],
+      "question": "CAS 的 ABA 问题与解决",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "CAS 比较并交换，期望值与实际值相等才更新。ABA 指值从 A 改为 B 又改回 A，CAS 无法感知中间变化。解决方式是加版本号（AtomicStampedReference）或使用带版本号的字段。",
+      "analysis": "常追问“版本号为什么能解决”。",
+      "keyPoints": [
+        "CAS",
+        "ABA",
+        "AtomicStampedReference",
+        "版本号"
+      ],
+      "interviewAnswer": "**结论**：CAS 比较并交换，期望值与实际值相等才更新。ABA 指值从 A 改为 B 又改回 A，CAS 无法感知中间变化。解决方式是加版本号（AtomicStampedReference）或使用带版本号的字段。\n\n**面试官想听**：常追问“版本号为什么能解决”。"
+    },
+    {
+      "id": "tech-bagua-015",
+      "title": "线程池的五种运行状态",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "线程池状态",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "线程池状态"
+      ],
+      "question": "线程池的五种运行状态",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "RUNNING 接收新任务并处理队列任务；SHUTDOWN 不接收新任务但处理队列；STOP 不接收新任务、不处理队列、中断进行中任务；TIDYING 所有任务结束；TERMINATED 终止完成。由 high 3 位表示状态，低 29 位表示线程数。",
+      "analysis": "进阶题，理解shutdown与shutdownNow差异。",
+      "keyPoints": [
+        "RUNNING",
+        "SHUTDOWN",
+        "STOP",
+        "TIDYING",
+        "TERMINATED"
+      ],
+      "interviewAnswer": "**结论**：RUNNING 接收新任务并处理队列任务；SHUTDOWN 不接收新任务但处理队列；STOP 不接收新任务、不处理队列、中断进行中任务；TIDYING 所有任务结束；TERMINATED 终止完成。由 high 3 位表示状态，低 29 位表示线程数。\n\n**面试官想听**：进阶题，理解shutdown与shutdownNow差异。"
+    },
+    {
+      "id": "tech-bagua-016",
+      "title": "运行时数据区中线程私有的区域",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "线程私有区域",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "线程私有区域"
+      ],
+      "question": "运行时数据区中线程私有的区域",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "程序计数器、Java 虚拟机栈、本地方法栈是线程私有；Java 堆与方法区线程共享。程序计数器是唯一不会抛 OutOfMemoryError 的区域。",
+      "analysis": "基础题，注意“直接内存不属于运行时数据区”。",
+      "keyPoints": [
+        "程序计数器",
+        "虚拟机栈",
+        "本地方法栈",
+        "OOM 边界"
+      ],
+      "interviewAnswer": "**结论**：程序计数器、Java 虚拟机栈、本地方法栈是线程私有；Java 堆与方法区线程共享。程序计数器是唯一不会抛 OutOfMemoryError 的区域。\n\n**面试官想听**：基础题，注意“直接内存不属于运行时数据区”。"
+    },
+    {
+      "id": "tech-bagua-017",
+      "title": "HotSpot 中对象创建的步骤",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "对象创建",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "对象创建"
+      ],
+      "question": "HotSpot 中对象创建的步骤",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "类加载检查 → 分配内存（指针碰撞或空闲列表，TLAB + CAS 保证并发安全）→ 初始化零值 → 设置对象头（Mark Word、类型指针）→ 执行 <init> 方法。",
+      "analysis": "常追问“零值初始化和构造函数初始化顺序”。",
+      "keyPoints": [
+        "类加载检查",
+        "TLAB",
+        "零值初始化",
+        "对象头",
+        "<init>"
+      ],
+      "interviewAnswer": "**结论**：类加载检查 → 分配内存（指针碰撞或空闲列表，TLAB + CAS 保证并发安全）→ 初始化零值 → 设置对象头（Mark Word、类型指针）→ 执行 <init> 方法。\n\n**面试官想听**：常追问“零值初始化和构造函数初始化顺序”。"
+    },
+    {
+      "id": "tech-bagua-018",
+      "title": "三种基础垃圾收集算法",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "GC 算法",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "GC 算法"
+      ],
+      "question": "三种基础垃圾收集算法",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "标记-清除：简单但产生碎片；标记-复制：无碎片但空间利用率低，适合新生代；标记-整理：无碎片但移动对象开销大，适合老年代。现代收集器多是分代/局部收集的组合。",
+      "analysis": "要能说出每种算法适合的区域。",
+      "keyPoints": [
+        "标记清除",
+        "标记复制",
+        "标记整理",
+        "分代收集"
+      ],
+      "interviewAnswer": "**结论**：标记-清除：简单但产生碎片；标记-复制：无碎片但空间利用率低，适合新生代；标记-整理：无碎片但移动对象开销大，适合老年代。现代收集器多是分代/局部收集的组合。\n\n**面试官想听**：要能说出每种算法适合的区域。"
+    },
+    {
+      "id": "tech-bagua-019",
+      "title": "Java 四种引用类型",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "引用类型",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "引用类型"
+      ],
+      "question": "Java 四种引用类型",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "强引用普通 new 对象；软引用在内存不足时回收，适合缓存；弱引用下一次 GC 即回收，ThreadLocal key 使用；虚引用必须配合 ReferenceQueue，用于追踪对象回收（如堆外内存释放）。",
+      "analysis": "常与 ThreadLocal、直接内存释放结合考察。",
+      "keyPoints": [
+        "强引用",
+        "软引用",
+        "弱引用",
+        "虚引用",
+        "ReferenceQueue"
+      ],
+      "interviewAnswer": "**结论**：强引用普通 new 对象；软引用在内存不足时回收，适合缓存；弱引用下一次 GC 即回收，ThreadLocal key 使用；虚引用必须配合 ReferenceQueue，用于追踪对象回收（如堆外内存释放）。\n\n**面试官想听**：常与 ThreadLocal、直接内存释放结合考察。"
+    },
+    {
+      "id": "tech-bagua-020",
+      "title": "触发类初始化的场景",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类初始化时机",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "类初始化时机"
+      ],
+      "question": "触发类初始化的场景",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "new、getstatic、putstatic、invokestatic 指令；反射调用；子类初始化触发父类；启动类；MethodHandle；接口默认方法被实现时。通过常量池访问（编译期常量）不会触发初始化。",
+      "analysis": "常拿来考“访问静态常量是否初始化”。",
+      "keyPoints": [
+        "new",
+        "静态字段",
+        "反射",
+        "父类优先",
+        "编译期常量"
+      ],
+      "interviewAnswer": "**结论**：new、getstatic、putstatic、invokestatic 指令；反射调用；子类初始化触发父类；启动类；MethodHandle；接口默认方法被实现时。通过常量池访问（编译期常量）不会触发初始化。\n\n**面试官想听**：常拿来考“访问静态常量是否初始化”。"
+    },
+    {
+      "id": "tech-bagua-021",
+      "title": "InnoDB 与 MyISAM：事务、锁与索引差异",
+      "categoryId": "database",
+      "subCategoryId": "other-db",
+      "knowledgePoint": "存储引擎",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "存储引擎"
+      ],
+      "question": "InnoDB 与 MyISAM：事务、锁与索引差异",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "InnoDB 支持事务、行锁、外键、崩溃恢复，聚簇索引；MyISAM 不支持事务，表锁，非聚簇索引，全文索引曾更有优势。MySQL 5.5 后 InnoDB 是默认引擎。",
+      "analysis": "基础题，注意别只说“一个支持事务”。",
+      "keyPoints": [
+        "事务",
+        "行锁",
+        "聚簇索引",
+        "崩溃恢复"
+      ],
+      "interviewAnswer": "**结论**：InnoDB 支持事务、行锁、外键、崩溃恢复，聚簇索引；MyISAM 不支持事务，表锁，非聚簇索引，全文索引曾更有优势。MySQL 5.5 后 InnoDB 是默认引擎。\n\n**面试官想听**：基础题，注意别只说“一个支持事务”。"
+    },
+    {
+      "id": "tech-bagua-022",
+      "title": "为什么 MySQL 索引使用 B+Tree",
+      "categoryId": "database",
+      "subCategoryId": "mysql-index",
+      "knowledgePoint": "B+Tree",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "B+Tree"
+      ],
+      "question": "为什么 MySQL 索引使用 B+Tree",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "B+Tree 非叶子节点只存索引不存数据，一个节点可容纳更多键，树更矮、IO 更少；所有数据都在叶子节点且有序链表连接，范围查询效率高；查询性能稳定（都走到叶子）。",
+      "analysis": "对比 B 树和红黑树回答更有说服力。",
+      "keyPoints": [
+        "树高",
+        "磁盘 IO",
+        "叶子链表",
+        "范围查询"
+      ],
+      "interviewAnswer": "**结论**：B+Tree 非叶子节点只存索引不存数据，一个节点可容纳更多键，树更矮、IO 更少；所有数据都在叶子节点且有序链表连接，范围查询效率高；查询性能稳定（都走到叶子）。\n\n**面试官想听**：对比 B 树和红黑树回答更有说服力。"
+    },
+    {
+      "id": "tech-bagua-023",
+      "title": "数据库事务的 ACID 特性",
+      "categoryId": "database",
+      "subCategoryId": "mysql-transaction",
+      "knowledgePoint": "ACID",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "ACID"
+      ],
+      "question": "数据库事务的 ACID 特性",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "原子性（undo log）、一致性（约束与业务逻辑）、隔离性（锁与 MVCC）、持久性（redo log）。事务是恢复和并发控制的基本单位。",
+      "analysis": "常追问“每个特性靠什么实现”。",
+      "keyPoints": [
+        "原子性",
+        "一致性",
+        "隔离性",
+        "持久性",
+        "undo/redo log"
+      ],
+      "interviewAnswer": "**结论**：原子性（undo log）、一致性（约束与业务逻辑）、隔离性（锁与 MVCC）、持久性（redo log）。事务是恢复和并发控制的基本单位。\n\n**面试官想听**：常追问“每个特性靠什么实现”。"
+    },
+    {
+      "id": "tech-bagua-024",
+      "title": "MySQL 四种事务隔离级别",
+      "categoryId": "database",
+      "subCategoryId": "mysql-transaction",
+      "knowledgePoint": "隔离级别",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "隔离级别"
+      ],
+      "question": "MySQL 四种事务隔离级别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "读未提交、读已提交、可重复读、串行化。分别解决脏读、不可重复读、幻读问题。InnoDB 默认 RR，通过 MVCC + 间隙锁解决快照读与当前读的幻读问题。",
+      "analysis": "注意区分标准定义与 InnoDB 实现。",
+      "keyPoints": [
+        "脏读",
+        "不可重复读",
+        "幻读",
+        "RR 默认"
+      ],
+      "interviewAnswer": "**结论**：读未提交、读已提交、可重复读、串行化。分别解决脏读、不可重复读、幻读问题。InnoDB 默认 RR，通过 MVCC + 间隙锁解决快照读与当前读的幻读问题。\n\n**面试官想听**：注意区分标准定义与 InnoDB 实现。"
+    },
+    {
+      "id": "tech-bagua-025",
+      "title": "Redis 为什么单线程还很快",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "单线程模型",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "单线程模型"
+      ],
+      "question": "Redis 为什么单线程还很快",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "纯内存操作、高效数据结构、单线程避免上下文切换和锁竞争、I/O 多路复用（epoll）。Redis 6 后引入多线程 I/O 处理网络读写，但命令执行仍是单线程。",
+      "analysis": "要说明“单线程指的是命令执行”。",
+      "keyPoints": [
+        "内存操作",
+        "I/O 多路复用",
+        "无锁",
+        "多线程 I/O"
+      ],
+      "interviewAnswer": "**结论**：纯内存操作、高效数据结构、单线程避免上下文切换和锁竞争、I/O 多路复用（epoll）。Redis 6 后引入多线程 I/O 处理网络读写，但命令执行仍是单线程。\n\n**面试官想听**：要说明“单线程指的是命令执行”。"
+    },
+    {
+      "id": "tech-bagua-026",
+      "title": "Redis 过期删除策略与内存淘汰",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "过期删除",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "过期删除"
+      ],
+      "question": "Redis 过期删除策略与内存淘汰",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "过期删除采用惰性删除 + 定期删除组合；内存淘汰通过 maxmemory-policy 配置，如 volatile-lru、allkeys-lru、noeviction。过期 Key 不一定在到期瞬间被删除。",
+      "analysis": "常追问“为什么 Key 过期了内存还没降”。",
+      "keyPoints": [
+        "惰性删除",
+        "定期删除",
+        "maxmemory-policy",
+        "LRU"
+      ],
+      "interviewAnswer": "**结论**：过期删除采用惰性删除 + 定期删除组合；内存淘汰通过 maxmemory-policy 配置，如 volatile-lru、allkeys-lru、noeviction。过期 Key 不一定在到期瞬间被删除。\n\n**面试官想听**：常追问“为什么 Key 过期了内存还没降”。"
+    },
+    {
+      "id": "tech-bagua-027",
+      "title": "RDB 与 AOF 的区别",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "RDB/AOF",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "RDB/AOF"
+      ],
+      "question": "RDB 与 AOF 的区别",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "RDB 是某一时刻的二进制快照，文件小、恢复快，但可能丢数据；AOF 记录写命令，数据安全性高，文件大、恢复慢。Redis 4 后支持混合持久化，AOF 重写时把 RDB 内容写入 AOF 文件头部。",
+      "analysis": "注意“AOF 重写”不是简单压缩命令。",
+      "keyPoints": [
+        "RDB 快照",
+        "AOF 日志",
+        "混合持久化",
+        "AOF 重写"
+      ],
+      "interviewAnswer": "**结论**：RDB 是某一时刻的二进制快照，文件小、恢复快，但可能丢数据；AOF 记录写命令，数据安全性高，文件大、恢复慢。Redis 4 后支持混合持久化，AOF 重写时把 RDB 内容写入 AOF 文件头部。\n\n**面试官想听**：注意“AOF 重写”不是简单压缩命令。"
+    },
+    {
+      "id": "tech-bagua-028",
+      "title": "Spring Bean 从实例化到销毁的完整生命周期",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Bean 生命周期",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "八股文",
+        "Bean 生命周期"
+      ],
+      "question": "Spring Bean 从实例化到销毁的完整生命周期",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "实例化 → 属性赋值 → 设置 BeanName/Aware → BeanPostProcessor before → InitializingBean/afterPropertiesSet/init-method → BeanPostProcessor after（AOP 在此生成代理）→ 使用 → DisposableBean/destroy-method。",
+      "analysis": "常追问“AOP 代理在哪一步生成”。",
+      "keyPoints": [
+        "实例化",
+        "属性赋值",
+        "Aware",
+        "BeanPostProcessor",
+        "销毁"
+      ],
+      "interviewAnswer": "**结论**：实例化 → 属性赋值 → 设置 BeanName/Aware → BeanPostProcessor before → InitializingBean/afterPropertiesSet/init-method → BeanPostProcessor after（AOP 在此生成代理）→ 使用 → DisposableBean/destroy-method。\n\n**面试官想听**：常追问“AOP 代理在哪一步生成”。"
+    },
+    {
+      "id": "tech-bagua-029",
+      "title": "Spring AOP 的实现方式",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "AOP",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "AOP"
+      ],
+      "question": "Spring AOP 的实现方式",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "基于动态代理：目标类实现接口用 JDK 动态代理，否则用 CGLIB 子类代理。通知类型有 before/after/around/afterReturning/afterThrowing。Spring Boot 默认开启 CGLIB（proxyTargetClass=true）。",
+      "analysis": "注意“AspectJ 是编译期织入，Spring AOP 是运行期代理”。",
+      "keyPoints": [
+        "JDK 代理",
+        "CGLIB",
+        "通知类型",
+        "运行期织入"
+      ],
+      "interviewAnswer": "**结论**：基于动态代理：目标类实现接口用 JDK 动态代理，否则用 CGLIB 子类代理。通知类型有 before/after/around/afterReturning/afterThrowing。Spring Boot 默认开启 CGLIB（proxyTargetClass=true）。\n\n**面试官想听**：注意“AspectJ 是编译期织入，Spring AOP 是运行期代理”。"
+    },
+    {
+      "id": "tech-bagua-030",
+      "title": "Spring MVC 请求处理流程",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Spring MVC",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "Spring MVC"
+      ],
+      "question": "Spring MVC 请求处理流程",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "请求先到 DispatcherServlet，通过 HandlerMapping 找到 Handler，HandlerAdapter 执行处理器，返回 ModelAndView 或响应体，ViewResolver 解析视图（REST 场景直接写 JSON），最后渲染返回。",
+      "analysis": "基础框架题，能画出流程更好。",
+      "keyPoints": [
+        "DispatcherServlet",
+        "HandlerMapping",
+        "HandlerAdapter",
+        "ViewResolver"
+      ],
+      "interviewAnswer": "**结论**：请求先到 DispatcherServlet，通过 HandlerMapping 找到 Handler，HandlerAdapter 执行处理器，返回 ModelAndView 或响应体，ViewResolver 解析视图（REST 场景直接写 JSON），最后渲染返回。\n\n**面试官想听**：基础框架题，能画出流程更好。"
+    },
+    {
+      "id": "tech-bagua-031",
+      "title": "Spring Boot Starter 的作用",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "Starter",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "Starter"
+      ],
+      "question": "Spring Boot Starter 的作用",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "Starter 把某类功能所需依赖和自动配置打包，业务只需引入一个坐标。它通常包含 autoconfigure 模块、META-INF/spring.factories 或 AutoConfiguration.imports、配置属性类。",
+      "analysis": "常追问“如何自定义 Starter”。",
+      "keyPoints": [
+        "依赖聚合",
+        "自动配置",
+        "spring.factories",
+        "配置属性"
+      ],
+      "interviewAnswer": "**结论**：Starter 把某类功能所需依赖和自动配置打包，业务只需引入一个坐标。它通常包含 autoconfigure 模块、META-INF/spring.factories 或 AutoConfiguration.imports、配置属性类。\n\n**面试官想听**：常追问“如何自定义 Starter”。"
+    },
+    {
+      "id": "tech-bagua-032",
+      "title": "BASE 理论的含义",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-theory",
+      "knowledgePoint": "BASE",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "BASE"
+      ],
+      "question": "BASE 理论的含义",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "Basically Available 基本可用、Soft state 软状态、Eventually consistent 最终一致。BASE 是对 CAP 中 AP 的延伸，强调允许中间状态但经过一段时间后达到一致。",
+      "analysis": "常与 CAP 一起考。",
+      "keyPoints": [
+        "基本可用",
+        "软状态",
+        "最终一致",
+        "AP 延伸"
+      ],
+      "interviewAnswer": "**结论**：Basically Available 基本可用、Soft state 软状态、Eventually consistent 最终一致。BASE 是对 CAP 中 AP 的延伸，强调允许中间状态但经过一段时间后达到一致。\n\n**面试官想听**：常与 CAP 一起考。"
+    },
+    {
+      "id": "tech-bagua-033",
+      "title": "Docker 镜像分层机制",
+      "categoryId": "devops",
+      "subCategoryId": "ops-docker",
+      "knowledgePoint": "镜像分层",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "八股文",
+        "镜像分层"
+      ],
+      "question": "Docker 镜像分层机制",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流框架",
+      "reviewStatus": "pending",
+      "answer": "Dockerfile 每条指令生成一层只读镜像层，联合文件系统叠加成最终镜像。层数越多体积与启动开销越大，应合并 RUN 指令、把变化频繁的步骤放后面、使用 .dockerignore。",
+      "analysis": "常追问“如何减小镜像体积”。",
+      "keyPoints": [
+        "联合文件系统",
+        "只读层",
+        "构建缓存",
+        "多阶段构建"
+      ],
+      "interviewAnswer": "**结论**：Dockerfile 每条指令生成一层只读镜像层，联合文件系统叠加成最终镜像。层数越多体积与启动开销越大，应合并 RUN 指令、把变化频繁的步骤放后面、使用 .dockerignore。\n\n**面试官想听**：常追问“如何减小镜像体积”。"
+    }
+  ]
+}

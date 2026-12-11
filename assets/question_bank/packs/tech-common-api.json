@@ -1,0 +1,571 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-common-api",
+  "name": "常用 Java API 速查",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-common-api-001",
+      "title": "String 为什么设计为不可变，底层实现在 JDK 9 后有什么变化？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "String 不可变",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "String 不可变"
+      ],
+      "question": "说明 String 不可变的原因、好处，以及 JDK 9 之后的底层存储变化。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "**不可变原因**：String 对象创建后内容不能修改。JDK 8 底层是 `char[] value`；JDK 9 起改为 `byte[] coder`，并用 `coder`（LATIN1/UTF16）标识编码，纯 Latin-1 字符串可省一半内存。字段均被 `final` 修饰，且不暴露可变数组。\n\n**好处**：\n1. 线程安全，可跨线程共享；\n2. 字符串常量池可行，相同字面量只存一份；\n3. 可作为 HashMap 的 Key，hashCode 缓存（`hash` 字段）不会因内容变化失效；\n4. 类加载器、网络连接等场景可安全作为参数。\n\n**注意**：频繁拼接应使用 StringBuilder（单线程）或 StringBuffer（多线程），避免产生大量中间对象。",
+      "analysis": "高频八股题，需同时答出“不可变的实现保障”与“设计收益”；JDK 9 的 Compact Strings 是常见加分点。",
+      "keyPoints": [
+        "final 字段",
+        "字符串常量池",
+        "hashCode 缓存",
+        "Compact Strings"
+      ]
+    },
+    {
+      "id": "tech-common-api-002",
+      "title": "\"a\" == \"b\" 与 equals 的区别，intern() 的作用是什么？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "equals 与 ==",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "equals 与 =="
+      ],
+      "question": "比较 String 中 == 与 equals 的语义，并说明 intern 的作用。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `==` 比较引用地址；`equals` 比较内容（String 重写了 equals）。\n- 字面量 `\"abc\"` 在编译期进入常量池，同一个字面量引用相同；`new String(\"abc\")` 会在堆上新建对象，与常量池对象地址不同。\n- `intern()`：若常量池已有等价字符串则返回池中引用，否则把当前字符串加入常量池并返回其引用。\n- 不要依赖 intern 做业务判等，始终用 equals；大量调用 intern 可能让常量池膨胀。",
+      "analysis": "注意说明 new String(\"abc\") 会创建 1 或 2 个对象（常量池不存在时创建两个）。",
+      "keyPoints": [
+        "引用比较",
+        "内容比较",
+        "字符串常量池",
+        "intern"
+      ]
+    },
+    {
+      "id": "tech-common-api-003",
+      "title": "Arrays.asList 得到的 List 有哪些使用陷阱？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "Arrays.asList",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "Arrays.asList"
+      ],
+      "question": "说明 Arrays.asList 返回对象的特性与常见误用。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "1. 返回的是 `java.util.Arrays$ArrayList`（固定长度视图），**不支持 add/remove**，但支持 set。\n2. 底层直接引用原数组，修改数组元素会反映到 List。\n3. 不支持基本类型数组：`int[] a` 传入后得到的是 `List<int[]>`（只有一个元素），应使用 `Integer[]` 或 `Arrays.stream(a).boxed()`。\n4. 想转成真正可变的 ArrayList，需要 `new ArrayList<>(Arrays.asList(...))`。\n5. Java 9+ 的 `List.of` 同样不可变，且不允许 null 元素。",
+      "analysis": "面试常问“为什么 asList 不能 add”，要答出它是数组视图而非 java.util.ArrayList。",
+      "keyPoints": [
+        "固定长度",
+        "数组视图",
+        "基本类型陷阱",
+        "List.of"
+      ]
+    },
+    {
+      "id": "tech-common-api-004",
+      "title": "HashMap 的 put 流程与扩容条件是什么？JDK 8 有哪些优化？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 源码",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "HashMap 源码"
+      ],
+      "question": "描述 HashMap 的 put 与 resize 过程。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "**put 流程**：计算 key 的 hash（`h ^ (h >>> 16)` 高低位扰动）→ 数组为空则 resize → 定位桶 `(n-1) & hash` → 桶空则直接放入；否则判断首节点 hash/key 相同则覆盖；若是红黑树节点走树插入；否则链表遍历，找到相同 key 覆盖，未找到则尾插，插入后链表长度 ≥ 8 且数组容量 ≥ 64 时树化。\n\n**扩容**：元素个数超过 `capacity * loadFactor(0.75)` 时 resize 为 2 倍，节点按 `(hash & oldCap) == 0` 拆成两条链，保持相对顺序。\n\n**JDK 8 优化**：链表尾插（避免 JDK 7 头插导致的死链）、链表长度 > 8 转红黑树、hash 扰动简化为一次异或、扩容无需重新计算 hash。",
+      "analysis": "“8 和 64 两个阈值”与“尾插避免死循环”是必答点。",
+      "keyPoints": [
+        "扰动函数",
+        "尾插",
+        "红黑树树化",
+        "扩容拆分"
+      ]
+    },
+    {
+      "id": "tech-common-api-005",
+      "title": "高并发读多写少场景下应优先选择哪个 Map 实现？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "并发容器选型",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "并发容器选型"
+      ],
+      "question": "以下哪个 Map 实现适合高并发读多写少且不允许 null key/value？",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "HashMap"
+        },
+        {
+          "key": "B",
+          "text": "Hashtable"
+        },
+        {
+          "key": "C",
+          "text": "ConcurrentHashMap"
+        },
+        {
+          "key": "D",
+          "text": "TreeMap"
+        }
+      ],
+      "answer": "C",
+      "analysis": "ConcurrentHashMap 使用 CAS + synchronized（JDK 8）分段控制并发，读操作基本无锁，适合高并发；Hashtable 全局锁性能差；HashMap 非线程安全；TreeMap 基于红黑树且有排序开销。ConcurrentHashMap 不允许 null key/value，避免二义性。",
+      "keyPoints": [
+        "ConcurrentHashMap",
+        "分段锁",
+        "不允许 null"
+      ]
+    },
+    {
+      "id": "tech-common-api-006",
+      "title": "Stream API 中 map 与 flatMap 的核心区别是什么？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "Stream 中间操作",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "Stream 中间操作"
+      ],
+      "question": "说明 map 与 flatMap 的区别并给出典型用例。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `map`：一对一映射，每个元素映射为一个结果元素，流中元素个数不变（类型可变）。例：`list.stream().map(User::getName)`。\n- `flatMap`：一对多映射后再“摊平”合并为一个流，元素个数可能变多。例：`list.stream().flatMap(u -> u.getTags().stream())` 把每个用户的 List<String> 合并为单个 Stream<String>。\n- 二者都是**中间操作**，惰性执行，遇到终端操作才真正处理。",
+      "analysis": "常配合“如何把 List<List<T>> 转为一维 List”考察。",
+      "keyPoints": [
+        "一对一",
+        "一对多",
+        "惰性执行",
+        "摊平"
+      ]
+    },
+    {
+      "id": "tech-common-api-007",
+      "title": "Stream 的 forEach 与 peek 有什么区别？为什么不建议用 peek 做业务处理？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "Stream 终端操作",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "Stream 终端操作"
+      ],
+      "question": "比较 forEach 与 peek 的语义与副作用。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `forEach` 是**终端操作**，遍历后流被消费；`peek` 是**中间操作**，返回新流，需要后续终端操作才会执行。\n- `peek` 设计目的是调试（打印日志），Side-effect 应保持无状态、不修改源数据。\n- 若只用 `stream.peek(...)` 而没有终端操作，peek 完全不会执行。\n- 无状态中间操作（filter/map）可能对每个元素执行一次；短路操作（findFirst）可能只处理部分元素，因此依赖 peek 的副作用计数不可靠。",
+      "analysis": "要强调“中间操作惰性”和“短路操作跳过元素”两点。",
+      "keyPoints": [
+        "终端操作",
+        "中间操作",
+        "惰性",
+        "短路"
+      ]
+    },
+    {
+      "id": "tech-common-api-008",
+      "title": "Optional 的 orElse 与 orElseGet 有什么区别？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "Optional",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "Optional"
+      ],
+      "question": "说明 Optional 中 orElse、orElseGet、orElseThrow 的差异。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `orElse(T other)`：无论 Optional 是否有值，**参数都会先计算**。若默认值构造昂贵，会造成浪费。\n- `orElseGet(Supplier)`：仅当值为空时才调用 Supplier 计算默认值，惰性求值。\n- `orElseThrow(Supplier)`：为空时抛出指定异常。\n- 反例：`optional.orElse(createDefault())` 即使有值也会执行 createDefault；应改为 `optional.orElseGet(() -> createDefault())`。\n- Optional 主要用于表达“可能为空”的返回值，不建议作为字段或方法参数。",
+      "analysis": "性能陷阱是高频追问点，要能说出“orElse 参数总是被求值”。",
+      "keyPoints": [
+        "惰性求值",
+        "Supplier",
+        "默认值",
+        "API 语义"
+      ]
+    },
+    {
+      "id": "tech-common-api-009",
+      "title": "为什么金融计算必须使用 BigDecimal 而不是 double？比较时有哪些坑？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "BigDecimal",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "BigDecimal"
+      ],
+      "question": "说明浮点精度问题与 BigDecimal 的正确使用方式。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `double` 是二进制浮点，无法精确表示 0.1 等十进制小数，`0.1 + 0.2 != 0.3`。\n- BigDecimal 用十进制表示，适合金额、利率等精确计算。\n- **构造**：用 `new BigDecimal(\"0.1\")` 或 `BigDecimal.valueOf(0.1)`，不要用 `new BigDecimal(0.1)`（会把二进制误差带入）。\n- **比较**：`equals` 会比较 scale，`new BigDecimal(\"1.0\").equals(new BigDecimal(\"1.00\"))` 为 false；数值比较应使用 `compareTo() == 0`。\n- **除法**：`divide` 必须指定 scale 和 RoundingMode，否则除不尽时抛 ArithmeticException。\n- **格式化**：展示金额可用 `setScale(2, RoundingMode.HALF_UP)`。",
+      "analysis": "“equals 比较 scale”和“divide 必须给舍入模式”是最常见的两个坑。",
+      "keyPoints": [
+        "十进制精度",
+        "compareTo",
+        "scale",
+        "RoundingMode"
+      ]
+    },
+    {
+      "id": "tech-common-api-010",
+      "title": "Objects.equals(a, b) 相比 a.equals(b) 的主要优势是？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "Objects 工具类",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "Objects 工具类"
+      ],
+      "question": "关于 java.util.Objects.equals 的说法，正确的是？",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "性能一定更高"
+        },
+        {
+          "key": "B",
+          "text": "可以避免 a 为 null 时的空指针"
+        },
+        {
+          "key": "C",
+          "text": "会调用 a.hashCode"
+        },
+        {
+          "key": "D",
+          "text": "只适用于 String"
+        }
+      ],
+      "answer": "B",
+      "analysis": "Objects.equals(a, b) 内部先判断 a == b，再判断 a 是否为 null，最后调用 a.equals(b)，因此当 a 可能为 null 时不会抛 NPE。Objects 还提供 requireNonNull、hash、toString 等工具方法。",
+      "keyPoints": [
+        "null 安全",
+        "Objects.equals",
+        "requireNonNull"
+      ]
+    },
+    {
+      "id": "tech-common-api-011",
+      "title": "Java 8 日期时间 API 相比 SimpleDateFormat 有哪些改进？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "LocalDateTime",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "LocalDateTime"
+      ],
+      "question": "说明 java.time 包的核心类型与线程安全性。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- `SimpleDateFormat` 是**可变且非线程安全**的，共享实例并发调用 format/parse 会得到错误结果或抛异常；旧代码常用 ThreadLocal 规避。\n- java.time（JSR-310）中 `LocalDate`（日期）、`LocalTime`（时间）、`LocalDateTime`（日期时间）、`Instant`（时间戳）、`ZonedDateTime`（带时区）、`Duration`/`Period`（时间间隔）都是**不可变且线程安全**的。\n- 格式化用 `DateTimeFormatter`，同样线程安全。\n- 与旧 API 互转：`Date.from(instant)`、`date.toInstant()`。\n- 计算 API 更直观：`plusDays`、`withDayOfMonth`、`isAfter` 等。",
+      "analysis": "注意说出“不可变 → 线程安全”这一因果关系。",
+      "keyPoints": [
+        "java.time",
+        "不可变",
+        "DateTimeFormatter",
+        "Instant"
+      ]
+    },
+    {
+      "id": "tech-common-api-012",
+      "title": "Java 15/16 引入的文本块与 record 分别解决什么问题？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "文本块与 record",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "文本块与 record"
+      ],
+      "question": "简述 Text Blocks 与 Record 的用途和限制。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- **文本块（Text Block，Java 15 正式）**：用三引号 `\"\"\"` 定义多行字符串，自动处理缩进与换行，适合 JSON/SQL/HTML 模板，编译期仍转换为普通 String。\n- **record（Java 16 正式）**：不可变透明载体类，`record Point(int x, int y) {}` 自动生成私有 final 字段、规范构造器、equals/hashCode/toString 与访问器。适合 DTO、值对象。\n- record 隐式继承 Record，**不能再继承其他类**，但可以实现接口；字段隐式为 final，不能添加非静态字段（可加静态字段）。",
+      "analysis": "JDK 各版本特性是八股文常考，注意区分“预览”与“正式”。",
+      "keyPoints": [
+        "Text Block",
+        "record",
+        "不可变",
+        "值对象"
+      ]
+    },
+    {
+      "id": "tech-common-api-013",
+      "title": "try-with-resources 中多个资源的关闭顺序与异常抑制机制",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "try-with-resources",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "try-with-resources"
+      ],
+      "question": "判断：try-with-resources 中按声明顺序关闭资源，且关闭异常会覆盖 try 块中的异常。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "关闭顺序与**声明顺序相反**（后声明先关闭）。若 try 块与 close 都抛异常，try 块异常为主异常，close 异常作为 suppressed 异常通过 `getSuppressed()` 获取，不会覆盖主异常。资源需实现 AutoCloseable。",
+      "keyPoints": [
+        "逆序关闭",
+        "suppressed",
+        "AutoCloseable"
+      ]
+    },
+    {
+      "id": "tech-common-api-014",
+      "title": "下面哪些方式可以实现 List 去重且保持原有顺序？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "List 去重",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "List 去重"
+      ],
+      "question": "选择所有能保持插入顺序的去重方式。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "new ArrayList<>(new HashSet<>(list))"
+        },
+        {
+          "key": "B",
+          "text": "list.stream().distinct().collect(Collectors.toList())"
+        },
+        {
+          "key": "C",
+          "text": "new ArrayList<>(new LinkedHashSet<>(list))"
+        },
+        {
+          "key": "D",
+          "text": "list.sort(); 然后相邻比较去重"
+        }
+      ],
+      "answer": [
+        "B",
+        "C"
+      ],
+      "analysis": "HashSet 不保证迭代顺序，A 可能打乱顺序；distinct 基于 equals 且保持 encounter order；LinkedHashSet 保持插入顺序；排序去重会改变原有顺序（且 D 未给出完整实现）。",
+      "keyPoints": [
+        "distinct",
+        "LinkedHashSet",
+        "顺序保持"
+      ]
+    },
+    {
+      "id": "tech-common-api-015",
+      "title": "Java 泛型擦除会带来哪些限制？如何获取运行时泛型类型？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "泛型擦除",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "泛型擦除"
+      ],
+      "question": "说明类型擦除的影响与常见应对方式。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17/21",
+      "reviewStatus": "pending",
+      "answer": "- 泛型只在编译期检查，运行期被擦除为原始类型（上界），`List<String>` 与 `List<Integer>` 运行时类型都是 `List`。\n- 限制：不能 `new T()`、不能 `instanceof List<String>`（只能用 `List<?>`）、不能创建泛型数组、静态方法不能使用类泛型参数。\n- 通过反射获取泛型信息：类的字段/方法签名中保留 `Signature` 属性，可用 `field.getGenericType()`、`method.getGenericReturnType()` 获取 `ParameterizedType` 再取 `getActualTypeArguments()`。\n- Gson 反序列化泛型需传 `TypeToken<T>` 就是利用这一机制。",
+      "analysis": "常追问“为什么 List<String> 不能传给 List<Object>”（泛型不协变）。",
+      "keyPoints": [
+        "类型擦除",
+        "Signature",
+        "TypeToken",
+        "不协变"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "常用类",
+        "LocalDateTime"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-common-api-016",
+      "title": "LocalDateTime 与 Date 常用转换",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "时间 API",
+      "question": "日常如何用 java.time 做格式化、解析、与时间戳互转？",
+      "answer": "```java\nLocalDateTime now = LocalDateTime.now();\nString s = now.format(DateTimeFormatter.ofPattern(\"yyyy-MM-dd HH:mm:ss\"));\nLocalDateTime parsed = LocalDateTime.parse(s, formatter);\nlong epoch = now.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();\n```\n优先 `java.time`，避免线程不安全的 `SimpleDateFormat`。",
+      "keyPoints": [
+        "DateTimeFormatter",
+        "ZoneId",
+        "不要用 SimpleDateFormat"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "常用类",
+        "Stream"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-common-api-017",
+      "title": "Stream 常用中间与终端操作",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "Stream API",
+      "question": "写出 filter/map/flatMap/collect/groupingBy 的典型组合。",
+      "answer": "```java\nMap<String, Long> count = list.stream()\n  .filter(Objects::nonNull)\n  .map(String::trim)\n  .flatMap(s -> Arrays.stream(s.split(\",\")))\n  .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));\n```\n注意：Stream 只能消费一次；有状态/有副作用操作要谨慎；大数据量注意并行流的实际收益。",
+      "keyPoints": [
+        "filter/map/flatMap",
+        "collect",
+        "groupingBy",
+        "一次性消费"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 1,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "String"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-common-api-018",
+      "title": "StringJoiner / String.join / formatted 用法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串拼接",
+      "question": "多个字符串用逗号拼接，有哪些推荐 API？",
+      "answer": "- `String.join(\",\", list)`\n- `list.stream().collect(Collectors.joining(\",\"))`\n- `new StringJoiner(\",\").add(...).toString()`\n- JDK 15+：`\"%s-%s\".formatted(a, b)`\n\n循环场景大量拼接仍优先 `StringBuilder`。",
+      "keyPoints": [
+        "String.join",
+        "Collectors.joining",
+        "StringBuilder"
+      ]
+    }
+  ]
+}

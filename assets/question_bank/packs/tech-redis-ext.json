@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-redis-ext",
+  "name": "Redis 与缓存（进阶）",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-redis-ext-001",
+      "title": "Redis String 类型的底层编码及典型应用",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "String与应用场景",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "String与应用场景"
+      ],
+      "question": "Redis String 类型的底层编码及典型应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**底层编码**：String 的底层是 **SDS（Simple Dynamic String）**，相比 C 字符串：O(1) 获取长度、二进制安全（可存任意字节）、动态扩容避免缓冲区溢出。编码有 `int`（整数）、`embstr`（<=44字节短字符串）、`raw`（长字符串）。\n\n**典型应用**：\n- **缓存**：`SET/GET` 缓存对象（JSON 序列化）。\n- **计数器**：`INCR/DECR`（文章阅读量、点赞数），原子操作。\n- **分布式锁**：`SET key value NX EX`（互斥 + 过期）。\n- **共享 Session**：集中存储用户会话。\n- **限流**：`INCR + EXPIRE` 计数限流。\n\n**注意**：Value 默认最大 512MB；大 Value 会阻塞、占内存，应拆分。",
+      "analysis": "String 是最基础类型。要点：SDS 底层、三种编码、计数器/缓存/锁/限流应用。",
+      "keyPoints": [
+        "SDS底层O(1)长度",
+        "int/embstr/raw编码",
+        "缓存/计数器/分布式锁",
+        "避免大Key"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-002",
+      "title": "Redis Hash 适合什么场景？与 String 存对象有何区别",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "Hash与应用场景",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "Hash与应用场景"
+      ],
+      "question": "Redis Hash 适合什么场景？与 String 存对象有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**Hash**：键值对集合，底层编码：元素少用小压缩列表 **listpack**（旧版 ziplist），元素多/值大用 **hashtable**。\n\n**适合场景**：存储**对象属性**（用户信息：name/age/city），可单独读写某个字段 `HGET/HSET`，避免整个对象反序列化。\n\n**与 String 存对象对比**：\n- **String（JSON）**：整个对象序列化成一个字符串，读写整个对象方便、省 key 数；改一个字段要读写全部。适合**整体读写**、字段很少变动。\n- **Hash**：字段可独立读写、省内存（listpack 紧凑）；但字段过多内存优势消失。适合**部分字段频繁更新**。\n\n**注意**：Hash 字段数很多时（>512）转 hashtable，内存优势下降；也可用 String+JSON 更简单。",
+      "analysis": "Hash vs String 存对象是经典对比。核心：Hash 字段级读写省内存（小对象），String 整体读写简单。",
+      "keyPoints": [
+        "Hash存对象属性",
+        "小用listpack大用hashtable",
+        "String整体读写",
+        "Hash字段级更新"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-003",
+      "title": "Redis List 的底层结构及应用场景",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "List与应用场景",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "List与应用场景"
+      ],
+      "question": "Redis List 的底层结构及应用场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**底层**：新版用 **quicklist**（双向链表 + listpack 的组合：每个节点是一个 listpack，节点间双向链表），兼顾内存紧凑与插入效率。旧版是 ziplist + linkedlist。\n\n**特点**：有序、可在两端高效增删（`LPUSH/RPUSH/LPOP/RPOP`），按下标访问 O(n)（链表特性）。\n\n**应用场景**：\n- **消息队列**：`LPUSH + BRPOP`（不推荐，缺确认机制，用专业 MQ 更好）。\n- **最新列表**：`LPUSH + LTRIM` 保存最新 N 条（如最新评论、最新动态）。\n- **阻塞队列**：`BLPOP/BRPOP` 实现简单任务队列。\n\n**注意**：List 无 ack 机制，做可靠消息队列不合适。",
+      "analysis": "List 要点：quicklist 底层、两端高效、最新N条/简单队列应用；强调不适合可靠MQ。",
+      "keyPoints": [
+        "quicklist底层",
+        "两端O(1)增删",
+        "最新N条LTRIM",
+        "不适合可靠消息队列"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-004",
+      "title": "Redis Set 的特性及典型应用",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "Set与应用场景",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "Set与应用场景"
+      ],
+      "question": "Redis Set 的特性及典型应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**Set**：**无序、去重**的字符串集合。底层编码：`intset`（整数且元素少）或 `hashtable`。\n\n**特点**：增删查 O(1)，支持集合运算（交集 `SINTER`、并集 `SUNION`、差集 `SDIFF`）。\n\n**典型应用**：\n- **去重**：利用唯一性统计数据（如 UV——用户 ID 去重）。\n- **共同关注/好友推荐**：`SINTER` 求交集（共同关注）、`SDIFF` 求差集（可能认识的人）。\n- **抽奖**：`SRANDMEMBER`/`SPOP` 随机取元素。\n- **标签系统**：给用户/内容打标签。\n\n**注意**：大数据量去重统计更省内存可用 HyperLogLog（有误差）；需要精确且要判存在可用 Bloom Filter。",
+      "analysis": "Set 核心：无序去重+集合运算。应用：UV去重、共同关注、抽奖。大数据去重可提 HyperLogLog。",
+      "keyPoints": [
+        "无序去重",
+        "集合交并差",
+        "UV去重/共同关注/抽奖",
+        "大数据用HyperLogLog"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-005",
+      "title": "Redis 有序集合 ZSet 的特点及应用",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "ZSet与应用场景",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "ZSet与应用场景"
+      ],
+      "question": "Redis 有序集合 ZSet 的特点及应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**ZSet（Sorted Set）**：每个元素关联一个 **score（分数）**，按 score 有序排列。底层编码：元素少用 **listpack**，多用 **跳表（skiplist）+ hashtable**。\n\n**特点**：成员唯一、按 score 排序，支持范围查询 `ZRANGEBYSCORE`、排名 `ZRANK`、按分数增减 `ZINCRBY`。\n\n**典型应用**：\n- **排行榜**：score 为分数/积分，`ZREVRANGE` 取 TopN（游戏榜、热搜榜）。\n- **延迟队列**：score 为**过期时间戳**，轮询取到期任务。\n- **优先队列**：按优先级处理任务。\n- **时间线**：score 为时间戳。\n\n**跳表**：多层有序链表，平均 O(log n) 查找/插入，实现简单、性能接近平衡树，Redis 选它而非红黑树（区间查询更方便、实现简单）。",
+      "analysis": "ZSet 是高频。要点：member+score有序、跳表+哈希表底层、排行榜/延迟队列应用；Redis为何用跳表。",
+      "keyPoints": [
+        "member+score有序",
+        "跳表+hashtable",
+        "排行榜/延迟队列",
+        "跳表O(logn)适合范围查"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-006",
+      "title": "Redis 中，ZSet（有序集合）在元素较多时使用的底层结构是",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "底层数据结构",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "底层数据结构"
+      ],
+      "question": "Redis 中，ZSet（有序集合）在元素较多时使用的底层结构是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "ziplist（压缩列表）"
+        },
+        {
+          "key": "B",
+          "text": "跳表（skiplist）+ 哈希表"
+        },
+        {
+          "key": "C",
+          "text": "纯双向链表"
+        },
+        {
+          "key": "D",
+          "text": "B+ 树"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：ZSet 元素较多时用**跳表 + 哈希表**——跳表按 score 排序支持范围查询，哈希表支持 O(1) 按 member 查找。\n- A 错：元素少且成员小时用 listpack（旧版 ziplist），多时用跳表。\n- C 错：纯链表查询 O(n)，不满足性能要求。\n- D 错：Redis 不用 B+ 树。\n\n**补充**：Redis 用跳表而非红黑树的原因：区间查询更简单高效、实现简单、可通过调整层数平衡性能。",
+      "keyPoints": [
+        "ZSet用跳表+哈希表",
+        "少元素用listpack",
+        "跳表适合范围查询"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-007",
+      "title": "Redis 的 RDB 和 AOF 持久化有何区别",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "RDB与AOF",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "RDB与AOF"
+      ],
+      "question": "Redis 的 RDB 和 AOF 持久化有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**RDB（快照）**：在指定时间间隔把**某一时刻的全量数据**写入二进制快照文件（dump.rdb）。\n- 优点：文件紧凑、恢复快、适合备份和主从复制。\n- 缺点：可能丢失最后一次快照后的数据（数据安全性低）；fork 子进程 bgsave 时大数据量有性能开销。\n\n**AOF（Append Only File）**：把每条**写命令**追加到日志，恢复时重放命令。\n- 优点：数据安全性高（可配置每秒刷盘 `appendfsync everysec`，最多丢 1 秒数据）。\n- 缺点：文件大、恢复慢；需 **AOF 重写**（bgrewriteaof）压缩冗余命令。\n\n**刷盘策略 appendfsync**：`always`（每条刷盘，最安全最慢）、`everysec`（每秒，推荐）、`no`（交给OS，最快最不安全）。\n\n**混合持久化（Redis 4+）**：AOF 文件前半是 RDB 格式全量、后半是增量 AOF，兼顾恢复速度和数据安全。\n\n**选择**：追求恢复速度/备份用 RDB，追求数据安全用 AOF，生产常**两者结合 + 混合持久化**。",
+      "analysis": "RDB vs AOF 是必考。核心：快照vs日志、紧凑恢复快vs安全、混合持久化。要能说出 appendfsync 三策略。",
+      "keyPoints": [
+        "RDB全量快照恢复快",
+        "AOF日志更安全",
+        "appendfsync三策略",
+        "混合持久化结合"
+      ],
+      "interviewAnswer": "**一句话回答**：RDB（快照）**：在指定时间间隔把**某一时刻的全量数据**写入二进制快照文件（dump.rdb）。\n\n**展开要点**：\n1. RDB全量快照恢复快\n2. AOF日志更安全\n3. appendfsync三策略\n4. 混合持久化结合\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-ext-008",
+      "title": "Redis 主从复制的原理及全量/增量同步",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "主从复制",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "主从复制"
+      ],
+      "question": "Redis 主从复制的原理及全量/增量同步",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**主从复制**：一主（Master）多从（Slave/Replica），主负责写、从负责读（读写分离），从节点数据来自主节点。\n\n**原理**：\n- 从节点执行 `REPLICAOF master`，发送 `PSYNC` 命令请求同步。\n- 主节点生成 **RDB 快照**发给从节点（**全量同步**），期间写命令存入**复制缓冲区（repl_backlog）**。\n- 从节点加载 RDB 后，主节点把缓冲区的写命令持续发给从节点（**增量同步/命令传播**）。\n\n**全量 vs 增量**：\n- **全量同步**：首次连接或从节点落后太多（offset 不在 backlog 范围内），发送完整 RDB。\n- **增量同步**：断线重连后，主节点根据从节点的 `repl_offset` 只发送缺失的命令。\n\n**关键点**：**复制偏移量（offset）** + **复制积压缓冲区（repl_backlog）** + **runid** 决定全量还是增量。backlog 太小会导致频繁全量同步。",
+      "analysis": "主从复制要点：PSYNC、全量(RDB)+增量(命令传播)、offset+backlog+runid。要能说何时触发全量。",
+      "keyPoints": [
+        "PSYNC同步",
+        "全量RDB+增量命令",
+        "offset/backlog/runid",
+        "backlog小致频繁全量"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-009",
+      "title": "Redis Sentinel 的作用及故障转移流程",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "哨兵 Sentinel",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "哨兵 Sentinel"
+      ],
+      "question": "Redis Sentinel 的作用及故障转移流程",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**Sentinel（哨兵）**：分布式监控 Redis 主从的组件，实现**高可用（自动故障转移）**。\n\n**作用**：\n- **监控**：定期检查主从节点是否存活。\n- **通知**：节点故障时通知管理员/客户端。\n- **自动故障转移**：主节点宕机时，自动把一个从节点提升为新主。\n- **配置中心**：客户端向 Sentinel 查询当前主节点地址。\n\n**故障转移流程**：\n1. 多个 Sentinel 主观认定主节点下线（SDOWN），超过 quorum 数量后标记为**客观下线（ODOWN）**。\n2. Sentinel 集群**选举一个 leader** 执行故障转移。\n3. 按规则选一个从节点（优先级高、复制偏移新）**提升为主节点**。\n4. 让其他从节点复制新主，旧主恢复后降为从。\n\n**注意**：Sentinel 通常部署 **3 个或以上奇数节点**（避免脑裂、保证选举）。Sentinel 不解决数据分片，只解决高可用。",
+      "analysis": "哨兵核心：监控+自动故障转移，SDOWN/ODOWN、选leader、提升新主。奇数节点防脑裂。",
+      "keyPoints": [
+        "监控+自动故障转移",
+        "SDOWN/ODOWN",
+        "选leader提升新主",
+        "奇数节点防脑裂"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-010",
+      "title": "Redis Cluster 的分区原理及特点",
+      "categoryId": "redis",
+      "subCategoryId": "redis-persistence",
+      "knowledgePoint": "Redis Cluster",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "Redis Cluster"
+      ],
+      "question": "Redis Cluster 的分区原理及特点",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**Redis Cluster**：Redis 官方的**分布式集群**方案，解决单机容量和性能的水平扩展问题。\n\n**数据分片**：采用**哈希槽（Hash Slot）**，共 **16384 个槽**。key 的槽 = `CRC16(key) mod 16384`，每个节点负责一部分槽。\n\n**特点**：\n- **去中心化**：节点间通过 Gossip 协议通信，无中心代理。\n- **客户端直连**：客户端计算槽直接访问对应节点（MOVED 重定向）。\n- **高可用**：每个主节点可配从节点，主挂了从自动接管。\n- **扩容/缩容**：迁移哈希槽即可，数据迁移相对平滑。\n\n**限制**：\n- 不支持跨槽的批量操作（除非用 `{}` hashtag 让多个 key 落同槽）。\n- 只支持 db0，不支持 SELECT。\n- 事务/脚本要求 key 在同一槽。\n\n**与哨兵区别**：哨兵解决高可用（主从切换），Cluster 解决**分片 + 高可用**。",
+      "analysis": "Cluster 核心：16384哈希槽、CRC16、去中心化Gossip、MOVED重定向、hashtag。与哨兵区别要清楚。",
+      "keyPoints": [
+        "16384哈希槽CRC16",
+        "Gossip去中心化",
+        "MOVED重定向",
+        "hashtag同槽",
+        "Cluster=分片+高可用"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-011",
+      "title": "如何保证缓存与数据库的一致性",
+      "categoryId": "redis",
+      "subCategoryId": "redis-cache-problems",
+      "knowledgePoint": "缓存一致性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "缓存一致性"
+      ],
+      "question": "如何保证缓存与数据库的一致性",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**核心方案：Cache-Aside（旁路缓存）**\n- **读**：先读缓存，命中返回；未命中读 DB，写入缓存后返回。\n- **写**：**先更新 DB，再删除缓存**（不是更新缓存！）。\n\n**为什么删除而非更新缓存**：更新缓存有并发问题（两个线程交叉更新导致脏数据），且可能写了后没人读浪费；删除更简单，下次读时懒加载。\n\n**为什么先 DB 后删缓存**：若先删缓存再更新 DB，读线程可能在 DB 更新前把旧值载入缓存，造成长期不一致。\n\n**极致方案**：\n- **延迟双删**：删缓存→更新DB→（延迟）再删一次缓存，清理期间的脏数据。\n- **异步删除**：通过 **MQ / Canal 订阅 binlog** 异步删缓存，解耦且保证最终一致。\n\n**现实**：强一致很难，通常是**最终一致性**。设置合理的缓存过期时间作为兜底。",
+      "analysis": "缓存一致性必考。核心：先更新DB再删缓存、为何删而非更新、延迟双删、binlog订阅最终一致。",
+      "keyPoints": [
+        "Cache-Aside读流程",
+        "先更新DB再删缓存",
+        "删除而非更新原因",
+        "延迟双删/binlog最终一致"
+      ],
+      "interviewAnswer": "**一句话回答**：核心方案：Cache-Aside（旁路缓存）**\n- **读**：先读缓存，命中返回；未命中读 DB，写入缓存后返回。\n\n**展开要点**：\n1. Cache-Aside读流程\n2. 先更新DB再删缓存\n3. 删除而非更新原因\n4. 延迟双删/binlog最终一致\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-ext-012",
+      "title": "缓存穿透、击穿、雪崩的区别与应对（结合实践）",
+      "categoryId": "redis",
+      "subCategoryId": "redis-cache-problems",
+      "knowledgePoint": "缓存三大问题",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "缓存三大问题"
+      ],
+      "question": "缓存穿透、击穿、雪崩的区别与应对（结合实践）",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**穿透**：查询**不存在**的数据，缓存/DB 都没有，每次穿透到 DB。\n- 应对：**布隆过滤器**预拦截；缓存空值（短 TTL）；参数校验。\n\n**击穿**：某个**热点 Key 过期**瞬间，大量并发打到 DB。\n- 应对：热点 Key **逻辑过期**（不物理删除）；**互斥锁**（singleflight，只一个线程回源）；多级缓存。\n\n**雪崩**：**大量 Key 同时过期**或缓存服务宕机，请求涌向 DB。\n- 应对：过期时间**加随机值**打散；多级缓存；缓存预热；熔断降级；Redis 高可用。\n\n**实践要点**：\n- 布隆过滤器有误判率（判存在不一定存在，判不存在一定不存在），需合理设置容量和误判率。\n- 互斥锁要防死锁、设超时。\n- 关键业务加熔断限流兜底，缓存挂了也不能压垮 DB。",
+      "analysis": "三大问题是最高频。除定义外，要能讲布隆过滤器误判特性、逻辑过期、随机TTL、熔断兜底等实践细节。",
+      "keyPoints": [
+        "穿透查不存在-布隆/空值",
+        "击穿热点过期-逻辑过期/锁",
+        "雪崩大面积-随机TTL/熔断"
+      ],
+      "interviewAnswer": "**一句话回答**：穿透**：查询**不存在**的数据，缓存/DB 都没有，每次穿透到 DB。\n\n**展开要点**：\n1. 穿透查不存在-布隆/空值\n2. 击穿热点过期-逻辑过期/锁\n3. 雪崩大面积-随机TTL/熔断\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-ext-013",
+      "title": "布隆过滤器（Bloom Filter）的原理及在缓存穿透中的应用",
+      "categoryId": "redis",
+      "subCategoryId": "redis-cache-problems",
+      "knowledgePoint": "布隆过滤器",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "布隆过滤器"
+      ],
+      "question": "布隆过滤器（Bloom Filter）的原理及在缓存穿透中的应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**原理**：一个**位数组（bit array）** + **多个哈希函数**。\n- **添加元素**：用 k 个哈希函数算出 k 个位置，把这些位置置 1。\n- **判断存在**：算出 k 个位置，**只要有一个为 0 → 一定不存在**；全部为 1 → **可能存在**（有误判）。\n\n**特点**：\n- 空间效率极高（bit 级），查询 O(k)。\n- **不存在误判为存在**是不可能的（False Negative = 0）；**存在可能被误判**（False Positive 有概率）——即\"说没有一定没有，说有不一定有\"。\n- 不支持删除（删除会影响其他元素；变体 Counting Bloom Filter 支持）。\n\n**应用**：缓存穿透——查询前先用布隆过滤器判断 key 是否可能存在，不存在直接返回，避免打到 DB。也用于爬虫去重、垃圾邮件过滤。\n\n**参数**：位数组越大、哈希函数越多，误判率越低，但空间和计算成本越高。",
+      "analysis": "布隆过滤器要点：位数组+多哈希、\"说无不误判说有可能误判\"、不支持删除、防穿透。误判特性是核心。",
+      "keyPoints": [
+        "位数组+多哈希",
+        "不存在一定不存在",
+        "存在可能误判",
+        "不支持删除",
+        "防缓存穿透"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-014",
+      "title": "什么是热 Key 和大 Key？如何处理",
+      "categoryId": "redis",
+      "subCategoryId": "redis-cache-problems",
+      "knowledgePoint": "热Key与大Key",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "热Key与大Key"
+      ],
+      "question": "什么是热 Key 和大 Key？如何处理",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**热 Key**：短时间内被**极高频率访问**的 Key。\n- 危害：单节点压力大、可能打满带宽/CPU，缓存击穿风险。\n- 应对：**多副本**（复制多份到不同节点，加随机后缀分散读）；**本地缓存**（应用内存缓存热点，如 Caffeine）；读写分离；监控发现热点。\n\n**大 Key**：Value **过大**的 Key（String > 10KB、集合元素过多等）。\n- 危害：占用内存大、网络传输慢、**删除/迁移阻塞**（大 key 删除会造成主线程卡顿）、易造成倾斜。\n- 应对：**拆分**（大对象拆成多个小 key、大集合分片）；**异步删除**（`UNLINK` 代替 `DEL`，lazyfree）；压缩 Value；设置合理过期。\n\n**发现**：`redis-cli --bigkeys`、`--hotkeys`、`MEMORY USAGE`、慢查询日志。\n\n**原则**：Redis 适合存小而热的数据，大 Key/冷数据应放数据库或对象存储。",
+      "analysis": "热Key分散读+本地缓存，大Key拆分+UNLINK异步删。要能说出检测工具和危害（阻塞主线程）。",
+      "keyPoints": [
+        "热Key多副本/本地缓存",
+        "大Key拆分/UNLINK异步删",
+        "检测--bigkeys/--hotkeys",
+        "Redis存小热数据"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-015",
+      "title": "如何用 Redis 实现分布式锁？如何避免误删和死锁",
+      "categoryId": "redis",
+      "subCategoryId": "redis-lock",
+      "knowledgePoint": "分布式锁实现",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "分布式锁实现"
+      ],
+      "question": "如何用 Redis 实现分布式锁？如何避免误删和死锁",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**基础实现**：`SET lock_key unique_value NX EX 30`\n- `NX`（Not eXists）：只有 key 不存在才设置，保证**互斥**。\n- `EX 30`：设置**过期时间**，防止忘记释放导致**死锁**。\n- `unique_value`：唯一标识（UUID），用于安全释放。\n\n**释放（必须原子）**：用 **Lua 脚本**先比对 value 是否自己的，再删除：\n```lua\nif redis.call(\"get\", KEYS[1]) == ARGV[1] then\n  return redis.call(\"del\", KEYS[1])\nend\n```\n不能直接 `DEL`——否则可能**误删别人的锁**（自己的锁过期了，别人已加锁）。\n\n**锁续期（看门狗）**：业务执行时间可能超过锁过期时间，需后台线程定期续期（Redisson 的 WatchDog 默认 30s 锁、每 10s 续期）。\n\n**为何不用 `SETNX + EXPIRE` 分开**：两条命令非原子，SETNX 成功后 EXPIRE 前宕机会造成永久锁。用单条 `SET ... NX EX` 原子命令。",
+      "analysis": "分布式锁必考。核心：SET NX EX 原子加锁、Lua脚本比对value安全释放、看门狗续期。误删和死锁是关键点。",
+      "keyPoints": [
+        "SET NX EX原子加锁",
+        "Lua脚本比对value删锁",
+        "看门狗续期",
+        "避免裸SETNX+EXPIRE"
+      ],
+      "interviewAnswer": "**一句话回答**：基础实现**：`SET lock_key unique_value NX EX 30`\n- `NX`（Not eXists）：只有 key 不存在才设置，保证**互斥**。\n\n**展开要点**：\n1. SET NX EX原子加锁\n2. Lua脚本比对value删锁\n3. 看门狗续期\n4. 避免裸SETNX+EXPIRE\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-ext-016",
+      "title": "Redlock 算法解决什么问题？Redisson 分布式锁有哪些特性",
+      "categoryId": "redis",
+      "subCategoryId": "redis-lock",
+      "knowledgePoint": "Redlock与Redisson",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "Redlock与Redisson"
+      ],
+      "question": "Redlock 算法解决什么问题？Redisson 分布式锁有哪些特性",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**Redlock（红锁）**：解决**单 Redis 节点**实现分布式锁在主从切换时可能丢失锁的问题（主节点加锁后未同步到从就宕机，从升主后锁丢失，另一个客户端可重复加锁）。\n\n**算法**：客户端依次向 **N 个独立（无主从关系）的 Redis 节点**申请锁，只有在**超过半数（N/2+1）**节点上加锁成功、且总耗时小于锁有效期，才算加锁成功。释放时向所有节点解锁。\n\n**争议**：Redlock 对**时钟漂移、网络延迟、GC 停顿**敏感，Martin Kleppmann 曾质疑其正确性，实际使用需谨慎评估。\n\n**Redisson 分布式锁特性**：\n- **可重入锁**（ReentrantLock）：同一线程可重复加锁（hash 结构记录线程和次数）。\n- **看门狗自动续期**：默认 30s，每 10s 续期。\n- **公平锁/读写锁/联锁（MultiLock）/红锁（RedissonRedLock）**。\n- 支持**阻塞等待**、超时、tryLock。\n\n**实践**：多数场景单节点 + 看门狗 + Lua 安全释放已够用；追求高可用可用 Redisson 的 MultiLock/RedLock。",
+      "analysis": "Redlock 解决主从切换丢锁，过半节点加锁成功；争议要提。Redisson 特性重点：可重入、看门狗、读写锁。",
+      "keyPoints": [
+        "Redlock过半节点加锁",
+        "解决主从切换丢锁",
+        "时钟漂移争议",
+        "Redisson可重入/看门狗/读写锁"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-017",
+      "title": "关于 Redis 分布式锁，下列说法正确的是",
+      "categoryId": "redis",
+      "subCategoryId": "redis-lock",
+      "knowledgePoint": "分布式锁风险",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "分布式锁风险"
+      ],
+      "question": "关于 Redis 分布式锁，下列说法正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "用 SETNX 加锁后单独调用 EXPIRE 设置过期时间是原子的，没有风险"
+        },
+        {
+          "key": "B",
+          "text": "释放锁时直接 DEL 锁 key 最安全"
+        },
+        {
+          "key": "C",
+          "text": "SET lock value NX EX 30 中 NX 保证互斥、EX 防止死锁"
+        },
+        {
+          "key": "D",
+          "text": "分布式锁不需要设置过期时间"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：`NX` 保证只有第一个客户端能加锁（互斥），`EX` 设置过期时间防止死锁。\n- A 错：SETNX 和 EXPIRE 是两条命令，中间宕机会导致锁无过期时间（死锁）。应使用单条 `SET key value NX EX 30`。\n- B 错：直接 DEL 可能误删别人的锁（自己的锁已过期、别人重新加锁），应 Lua 脚本比对 value 后删除。\n- D 错：不设过期时间，客户端崩溃后锁永久无法释放。",
+      "keyPoints": [
+        "NX互斥EX防死锁",
+        "SETNX+EXPIRE非原子",
+        "Lua安全释放",
+        "必须设过期时间"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-018",
+      "title": "什么是多级缓存？如何设计",
+      "categoryId": "redis",
+      "subCategoryId": "redis-consistency",
+      "knowledgePoint": "多级缓存",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "多级缓存"
+      ],
+      "question": "什么是多级缓存？如何设计",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "answer": "**多级缓存**：在请求链路上设置**多层缓存**，层层拦截请求，减少后端压力。\n\n**典型架构**：\n```\n客户端缓存(CDN/浏览器) → Nginx缓存 → 应用本地缓存(Caffeine) → Redis(分布式缓存) → DB\n```\n\n**各层特点**：\n- **CDN/浏览器**：缓存静态资源、离用户最近。\n- **Nginx（Lua/Proxy Cache）**：缓存热点数据，减少应用请求。\n- **本地缓存（Caffeine/Guava）**：进程内，访问极快（无网络），但多实例间不共享、容量有限。\n- **分布式缓存（Redis）**：多实例共享，容量大，但有网络开销。\n\n**设计要点**：\n- 越靠近用户的层缓存**越热点、越少变化**的数据。\n- 各层设置**不同过期时间**（本地短、Redis长）减少一致性问题。\n- 失效时需**逐层失效**（或依赖过期）。\n- 本地缓存注意**缓存污染**和**集群间不一致**（可用消息广播失效）。\n\n**收益**：极大降低 DB 压力，提升响应速度；代价是架构复杂、一致性更难保证。",
+      "analysis": "多级缓存架构要能画出链路。要点：CDN→Nginx→本地→Redis→DB，各层过期时间错开，本地缓存快但不共享。",
+      "keyPoints": [
+        "CDN→Nginx→本地→Redis→DB",
+        "本地缓存快但不共享",
+        "过期时间错开",
+        "逐层失效/消息广播"
+      ]
+    },
+    {
+      "id": "tech-redis-ext-019",
+      "title": "关于缓存更新策略，通常推荐的做法是",
+      "categoryId": "redis",
+      "subCategoryId": "redis-consistency",
+      "knowledgePoint": "缓存更新策略",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存（进阶）",
+        "缓存更新策略"
+      ],
+      "question": "关于缓存更新策略，通常推荐的做法是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "先更新缓存，再更新数据库"
+        },
+        {
+          "key": "B",
+          "text": "先删除缓存，再更新数据库"
+        },
+        {
+          "key": "C",
+          "text": "先更新数据库，再删除缓存"
+        },
+        {
+          "key": "D",
+          "text": "只更新缓存不更新数据库"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：**先更新数据库，再删除缓存**（Cache-Aside 标准做法）。这样下次读会加载最新值，不一致窗口最小。\n- A 错：先更新缓存有并发脏数据风险，且可能写后没人读。\n- B 错：先删缓存再更新 DB，读线程可能在 DB 更新前把旧值写回缓存，导致长期不一致。\n- D 错：只更新缓存会丢失数据。\n\n**补充**：仍有极小概率不一致（读线程在写DB前读到旧值、在写DB后写回缓存），可用**延迟双删**或**订阅 binlog 异步删除**进一步降低。",
+      "keyPoints": [
+        "先更新DB再删缓存是推荐",
+        "为何不先删缓存",
+        "延迟双删兜底"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "常用类",
+        "RedisTemplate"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-redis-ext-020",
+      "title": "StringRedisTemplate 常用操作与序列化",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "StringRedisTemplate",
+      "question": "Spring 中 StringRedisTemplate 与 RedisTemplate 有何区别？常用 ops 有哪些？",
+      "answer": "`StringRedisTemplate` 的 key/value 都用字符串序列化，适合缓存字符串/JSON。`RedisTemplate<K,V>` 可自定义序列化（注意默认 JDK 序列化坑）。\n\n常用：`opsForValue`、`opsForHash`、`opsForList`、`opsForSet`、`opsForZSet`，以及 `expire`、`delete`、`execute` 跑 Lua。",
+      "keyPoints": [
+        "字符串序列化",
+        "opsFor*",
+        "避免 JDK 序列化"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用类",
+        "分布式锁"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-redis-ext-021",
+      "title": "用 Redis 做分布式锁的正确用法要点",
+      "categoryId": "redis",
+      "subCategoryId": "redis-lock",
+      "knowledgePoint": "分布式锁用法",
+      "question": "手写 Redis 分布式锁至少要保证哪几件事？",
+      "answer": "1. 加锁：`SET key uniqueId NX EX seconds` 原子设置\n2. 解锁：Lua 校验 uniqueId 再 DEL，防误删别人的锁\n3. 持有时间与续期（看门狗）要考虑业务耗时\n4. 红锁争议大，单 Redis / Redisson 更常见",
+      "keyPoints": [
+        "SET NX EX",
+        "Lua 安全解锁",
+        "防误删",
+        "续期"
+      ]
+    }
+  ]
+}

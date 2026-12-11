@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch07",
+  "name": "JVM 教材题库 · 虚拟机类加载机制",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch07-001",
+      "title": "已知父类 Parent 与子类 Child，Parent 中定义了静态字段 static int value = 10。以下代码执行后，Child 的静态代码块是否会被执行？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载时机与主动引用",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载时机与主动引用"
+      ],
+      "question": "已知父类 Parent 与子类 Child，Parent 中定义了静态字段 static int value = 10。以下代码执行后，Child 的静态代码块是否会被执行？",
+      "options": [
+        {
+          "key": "A",
+          "text": "会执行，因为访问 Child.value 触发了 Child 的初始化"
+        },
+        {
+          "key": "B",
+          "text": "不会执行，通过子类引用父类静态字段属于被动引用，只初始化 Parent"
+        },
+        {
+          "key": "C",
+          "text": "两个类的静态代码块都不会执行"
+        },
+        {
+          "key": "D",
+          "text": "会执行，且 Child 先于 Parent 初始化"
+        }
+      ],
+      "answer": "B",
+      "analysis": "通过子类引用父类的静态字段，只会触发「声明该字段的类」即 Parent 的初始化，Child 不会被初始化，这是被动引用的典型场景。虚拟机规范中的主动引用只包含 new/getstatic/putstatic/invokestatic 触发的情况，其中 getstatic 触发的初始化目标是「声明该字段的类」。\n\n**逐项辨析**\n- **A**：错误。静态字段属于 Parent，初始化的是 Parent 而非 Child。\n- **C**：错误。Parent 会被初始化，其静态代码块会执行。\n- **D**：错误。Child 不会初始化，也不存在初始化顺序问题。",
+      "keyPoints": [
+        "类加载时机与主动引用",
+        "教材依据：第7章 虚拟机类加载机制",
+        "不会执行，通过子类引用父类静态字段属于被动引用，只初始化 Parent"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-002",
+      "title": "关于类加载的「准备」阶段，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载过程：加载、验证、准备、解析、初始化",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载过程：加载、验证、准备、解析、初始化"
+      ],
+      "question": "关于类加载的「准备」阶段，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "准备阶段为类的静态变量分配内存并设置「零值」"
+        },
+        {
+          "key": "B",
+          "text": "public static int value = 123 在准备阶段结束后 value 的值为 123"
+        },
+        {
+          "key": "C",
+          "text": "被 final 修饰的静态基本类型常量，若编译期可确定，其值在准备阶段即被设置为指定值"
+        },
+        {
+          "key": "D",
+          "text": "准备阶段会执行静态代码块"
+        },
+        {
+          "key": "E",
+          "text": "准备阶段的内存分配发生在方法区（HotSpot 中为元空间）"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "E"
+      ],
+      "analysis": "准备阶段只做「分配内存 + 设置零值」，因此 value 在此阶段是 0 而不是 123（真正的赋值在初始化阶段执行 <clinit> 时完成）。但 final 修饰的静态基本类型/String 常量在编译期已生成 ConstantValue 属性，准备阶段会直接赋予指定值。\n\n**逐项辨析**\n- **B**：错误。此时 value 仍是 0，赋值发生在初始化阶段。\n- **D**：错误。静态代码块属于 <clinit>，在初始化阶段执行。",
+      "keyPoints": [
+        "类加载过程：加载、验证、准备、解析、初始化",
+        "教材依据：第7章 虚拟机类加载机制",
+        "准备阶段为类的静态变量分配内存并设置「零值」",
+        "被 final 修饰的静态基本类型常量，若编译期可确定，其值在准备阶段即被设置为指定值",
+        "准备阶段的内存分配发生在方法区（HotSpot 中为元空间）"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-003",
+      "title": "关于类构造器 <clinit>() 方法，下列说法正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类初始化与<clinit>方法",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类初始化与<clinit>方法"
+      ],
+      "question": "关于类构造器 <clinit>() 方法，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "<clinit> 由编译器收集静态变量赋值与静态语句块生成，执行顺序与源码顺序无关"
+        },
+        {
+          "key": "B",
+          "text": "<clinit> 中抛出异常会被包装为 ExceptionInInitializerError，且该类后续无法再被初始化"
+        },
+        {
+          "key": "C",
+          "text": "子类的 <clinit> 会隐式调用父类的构造方法"
+        },
+        {
+          "key": "D",
+          "text": "虚拟机会为每个类都生成 <clinit> 方法"
+        }
+      ],
+      "answer": "B",
+      "analysis": "<clinit> 由编译器按源码顺序收集静态变量赋值与静态语句块生成；它在执行时若抛出异常，虚拟机会包装成 ExceptionInInitializerError，并且该类会被标记为「初始化失败」状态，后续再使用会抛出 NoClassDefFoundError。\n\n**逐项辨析**\n- **A**：错误。<clinit> 中语句的执行顺序与源码顺序完全一致。\n- **C**：错误。父类的 <clinit> 由虚拟机保证先执行，但不需要显式调用构造方法。\n- **D**：错误。若类中没有静态变量赋值与静态语句块，编译器不会生成 <clinit>。",
+      "keyPoints": [
+        "类初始化与<clinit>方法",
+        "教材依据：第7章 虚拟机类加载机制",
+        "<clinit> 中抛出异常会被包装为 ExceptionInInitializerError，且该类后续无法再被初始化"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-004",
+      "title": "JVM 采用双亲委派模型加载类，其最核心的目的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载器与双亲委派模型",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载器与双亲委派模型"
+      ],
+      "question": "JVM 采用双亲委派模型加载类，其最核心的目的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "提高类加载的速度"
+        },
+        {
+          "key": "B",
+          "text": "保证同一个类在同一个类加载器体系下只有一份 Class 对象，从而保证类型安全"
+        },
+        {
+          "key": "C",
+          "text": "减少内存占用，避免重复加载同一个类文件"
+        },
+        {
+          "key": "D",
+          "text": "让开发者可以自由替换 Java 核心类库"
+        }
+      ],
+      "answer": "B",
+      "analysis": "双亲委派让所有类加载请求都先交给父加载器处理，保证 java.lang.Object、java.lang.String 这类核心类永远由启动类加载器加载，用户无法通过自定义类加载器「伪造」核心类，从而保证类型安全与类的一致性。\n\n**逐项辨析**\n- **A**：双亲委派本身会带来一层委派开销，速度并非其设计目标。\n- **C**：减少重复加载是副作用，不是核心目的。\n- **D**：恰恰相反，双亲委派正是为了防止核心类库被用户替换。",
+      "keyPoints": [
+        "类加载器与双亲委派模型",
+        "教材依据：第7章 虚拟机类加载机制",
+        "保证同一个类在同一个类加载器体系下只有一份 Class 对象，从而保证类型安全"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-005",
+      "title": "JDBC 的 DriverManager 由启动类加载器加载，却要加载用户类路径下的驱动实现类，这一矛盾是通过什么机制解决的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "破坏双亲委派：线程上下文类加载器",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "破坏双亲委派：线程上下文类加载器"
+      ],
+      "question": "JDBC 的 DriverManager 由启动类加载器加载，却要加载用户类路径下的驱动实现类，这一矛盾是通过什么机制解决的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过重写 ClassLoader.loadClass 破坏双亲委派模型"
+        },
+        {
+          "key": "B",
+          "text": "通过线程上下文类加载器（Thread Context ClassLoader）反向委托子加载器加载"
+        },
+        {
+          "key": "C",
+          "text": "通过反射直接调用操作系统 API 加载类"
+        },
+        {
+          "key": "D",
+          "text": "通过将驱动类加入启动类路径"
+        }
+      ],
+      "answer": "B",
+      "analysis": "SPI（如 JDBC、JNDI）的接口由启动类加载器加载，但实现类位于用户类路径，双亲委派下父加载器无法看到子加载器的类。线程上下文类加载器正是为打破这一限制而引入：DriverManager 通过 Thread.currentThread().getContextClassLoader() 获取 AppClassLoader 去加载驱动实现类。\n\n**逐项辨析**\n- **A**：SPI 场景下并不需要重写 loadClass，只需切换上下文类加载器。\n- **C**：类加载必须经过类加载器，与操作系统 API 无关。\n- **D**：把驱动放进启动类路径既不现实也不是设计意图。",
+      "keyPoints": [
+        "破坏双亲委派：线程上下文类加载器",
+        "教材依据：第7章 虚拟机类加载机制",
+        "通过线程上下文类加载器（Thread Context ClassLoader）反向委托子加载器加载"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-006",
+      "title": "关于 JDK 9 之后类加载器体系的变化，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载器与双亲委派模型",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载器与双亲委派模型"
+      ],
+      "question": "关于 JDK 9 之后类加载器体系的变化，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "扩展类加载器（ExtClassLoader）被平台类加载器（PlatformClassLoader）取代"
+        },
+        {
+          "key": "B",
+          "text": "JDK 9 起引入模块化系统，模块路径取代了传统的类路径"
+        },
+        {
+          "key": "C",
+          "text": "启动类加载器仍然负责加载 <JAVA_HOME>/lib 下的核心类库"
+        },
+        {
+          "key": "D",
+          "text": "JDK 9 之后双亲委派模型被彻底废弃"
+        },
+        {
+          "key": "E",
+          "text": "模块化系统提供了比包级访问更严格的访问控制，未 export 的包无法被其他模块访问"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "JDK 9 引入模块化系统（JPMS），把扩展类加载器改为平台类加载器以适应模块化加载需求；模块路径（--module-path）与类路径并存；模块通过 exports 声明对外可见的包，形成更严格的封装。双亲委派模型并未被废弃，只是加载器层次做了调整。\n\n**逐项辨析**\n- **D**：错误。双亲委派模型在 JDK 9 之后依然存在，只是加载器层次与职责有所调整。",
+      "keyPoints": [
+        "类加载器与双亲委派模型",
+        "教材依据：第7章 虚拟机类加载机制",
+        "扩展类加载器（ExtClassLoader）被平台类加载器（PlatformClassLoader）取代",
+        "JDK 9 起引入模块化系统，模块路径取代了传统的类路径",
+        "启动类加载器仍然负责加载 <JAVA_HOME>/lib 下的核心类库",
+        "模块化系统提供了比包级访问更严格的访问控制，未 export 的包无法被其他模块访问"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-018",
+      "title": "下列关于类加载时机与主动引用的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载时机与主动引用",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载时机与主动引用"
+      ],
+      "question": "下列关于类加载时机与主动引用的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "子类初始化时会先触发父类的初始化"
+        },
+        {
+          "key": "B",
+          "text": "调用类的静态方法属于被动引用，不会触发初始化"
+        },
+        {
+          "key": "C",
+          "text": "接口初始化时会要求其父接口一并初始化"
+        },
+        {
+          "key": "D",
+          "text": "遇到 new、getstatic、putstatic 或 invokestatic 指令时会触发类初始化"
+        },
+        {
+          "key": "E",
+          "text": "使用 java.lang.reflect 包的方法对类进行反射调用时会触发初始化"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。父类优先初始化；主动引用触发条件；反射调用触发。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：父类优先初始化\n- **B**：错误表述：invokestatic 触发初始化\n- **C**：错误表述：接口初始化不要求父接口初始化\n- **D**：正确表述：主动引用触发条件\n- **E**：正确表述：反射调用触发",
+      "keyPoints": [
+        "类加载时机与主动引用",
+        "教材依据：第7章 虚拟机类加载机制 · 7.2",
+        "子类初始化时会先触发父类的初始化",
+        "遇到 new、getstatic、putstatic 或 invokestatic 指令时会触发类初始化",
+        "使用 java.lang.reflect 包的方法对类进行反射调用时会触发初始化"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-033",
+      "title": "下列关于类加载过程：加载、验证、准备、解析、初始化的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载过程：加载、验证、准备、解析、初始化",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载过程：加载、验证、准备、解析、初始化"
+      ],
+      "question": "下列关于类加载过程：加载、验证、准备、解析、初始化的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "解析阶段把常量池中的符号引用替换为直接引用"
+        },
+        {
+          "key": "B",
+          "text": "准备阶段会执行类中的静态代码块"
+        },
+        {
+          "key": "C",
+          "text": "验证阶段是类加载过程中耗时最短的阶段"
+        },
+        {
+          "key": "D",
+          "text": "加载阶段在堆中生成代表该类的 Class 对象作为方法区数据的访问入口"
+        },
+        {
+          "key": "E",
+          "text": "验证、准备、解析三个阶段统称为连接"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。解析阶段任务；Class 对象生成；连接阶段组成。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：解析阶段任务\n- **B**：错误表述：静态代码块在初始化阶段执行\n- **C**：错误表述：验证通常较耗时\n- **D**：正确表述：Class 对象生成\n- **E**：正确表述：连接阶段组成",
+      "keyPoints": [
+        "类加载过程：加载、验证、准备、解析、初始化",
+        "教材依据：第7章 虚拟机类加载机制 · 7.3",
+        "解析阶段把常量池中的符号引用替换为直接引用",
+        "加载阶段在堆中生成代表该类的 Class 对象作为方法区数据的访问入口",
+        "验证、准备、解析三个阶段统称为连接"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-048",
+      "title": "下列关于类初始化与<clinit>方法的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类初始化与<clinit>方法",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类初始化与<clinit>方法"
+      ],
+      "question": "下列关于类初始化与<clinit>方法的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "如果一个类中没有静态变量赋值也没有静态语句块，编译器不会生成 <clinit>"
+        },
+        {
+          "key": "B",
+          "text": "接口中允许定义静态语句块"
+        },
+        {
+          "key": "C",
+          "text": "多个线程同时初始化一个类时，每个线程都会各自执行一次 <clinit> 方法"
+        },
+        {
+          "key": "D",
+          "text": "虚拟机会保证子类的 <clinit> 执行前父类的 <clinit> 已执行完毕"
+        },
+        {
+          "key": "E",
+          "text": "接口中不能使用静态语句块，但可以有变量初始化的赋值操作"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。clinit 生成条件；父类优先保证；接口 clinit 特点。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：clinit 生成条件\n- **B**：错误表述：接口不允许静态语句块\n- **C**：错误表述：只有一个线程执行，其他线程等待\n- **D**：正确表述：父类优先保证\n- **E**：正确表述：接口 clinit 特点",
+      "keyPoints": [
+        "类初始化与<clinit>方法",
+        "教材依据：第7章 虚拟机类加载机制 · 7.3.5",
+        "如果一个类中没有静态变量赋值也没有静态语句块，编译器不会生成 <clinit>",
+        "虚拟机会保证子类的 <clinit> 执行前父类的 <clinit> 已执行完毕",
+        "接口中不能使用静态语句块，但可以有变量初始化的赋值操作"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-078",
+      "title": "下列关于破坏双亲委派：线程上下文类加载器的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "破坏双亲委派：线程上下文类加载器",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "破坏双亲委派：线程上下文类加载器"
+      ],
+      "question": "下列关于破坏双亲委派：线程上下文类加载器的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tomcat 等容器使用自定义类加载器架构实现应用间类隔离"
+        },
+        {
+          "key": "B",
+          "text": "JDBC 驱动类由启动类加载器直接加载"
+        },
+        {
+          "key": "C",
+          "text": "Tomcat 中所有 Web 应用共享同一个类加载器实例"
+        },
+        {
+          "key": "D",
+          "text": "JDBC 等 SPI 机制通过线程上下文类加载器加载服务提供者实现类"
+        },
+        {
+          "key": "E",
+          "text": "双亲委派模型曾通过「向下委派」的方式被破坏以实现基础类调用用户代码"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。容器中的破坏实践；SPI 破坏双亲委派；破坏方式。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：容器中的破坏实践\n- **B**：错误表述：通过上下文类加载器加载\n- **C**：错误表述：每个应用独立加载器\n- **D**：正确表述：SPI 破坏双亲委派\n- **E**：正确表述：破坏方式",
+      "keyPoints": [
+        "破坏双亲委派：线程上下文类加载器",
+        "教材依据：第7章 虚拟机类加载机制 · 7.4.3",
+        "Tomcat 等容器使用自定义类加载器架构实现应用间类隔离",
+        "JDBC 等 SPI 机制通过线程上下文类加载器加载服务提供者实现类",
+        "双亲委派模型曾通过「向下委派」的方式被破坏以实现基础类调用用户代码"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-086",
+      "title": "下列有关Java模块化系统的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "Java模块化系统",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java模块化系统"
+      ],
+      "question": "下列有关Java模块化系统的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "模块通过 requires 声明依赖、exports 声明对外暴露的包"
+        },
+        {
+          "key": "B",
+          "text": "模块之间不能声明循环依赖"
+        },
+        {
+          "key": "C",
+          "text": "模块系统允许任何代码访问所有包，不提供封装能力"
+        },
+        {
+          "key": "D",
+          "text": "module-info.java 在每个 Java 项目中都是必需文件"
+        }
+      ],
+      "answer": "A",
+      "analysis": "正确选项为 A。模块声明关键字。其余选项与《深入理解Java虚拟机（第3版）》第7章 虚拟机类加载机制 · 7.5的表述不符。\n\n**逐项辨析**\n- **A**：正确表述：模块声明关键字\n- **B**：错误表述：可以声明循环依赖\n- **C**：错误表述：提供强封装\n- **D**：错误表述：仅模块化项目需要",
+      "keyPoints": [
+        "Java模块化系统",
+        "教材依据：第7章 虚拟机类加载机制 · 7.5",
+        "模块通过 requires 声明依赖、exports 声明对外暴露的包"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-093",
+      "title": "下列关于Java模块化系统的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "Java模块化系统",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java模块化系统"
+      ],
+      "question": "下列关于Java模块化系统的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在模块化系统中类加载器职责发生变化，扩展类加载器被平台类加载器取代"
+        },
+        {
+          "key": "B",
+          "text": "jlink 只能打包源代码，不能生成可执行镜像"
+        },
+        {
+          "key": "C",
+          "text": "平台类加载器完全等同于扩展类加载器，只是改了名字"
+        },
+        {
+          "key": "D",
+          "text": "模块化系统的目标之一是实现可靠的配置与强封装"
+        },
+        {
+          "key": "E",
+          "text": "jlink 工具可以根据模块依赖创建定制的运行时镜像"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。类加载器变化；模块化目标；jlink 作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：类加载器变化\n- **B**：错误表述：可生成定制运行时\n- **C**：错误表述：行为与加载范围不同\n- **D**：正确表述：模块化目标\n- **E**：正确表述：jlink 作用",
+      "keyPoints": [
+        "Java模块化系统",
+        "教材依据：第7章 虚拟机类加载机制 · 7.5",
+        "在模块化系统中类加载器职责发生变化，扩展类加载器被平台类加载器取代",
+        "模块化系统的目标之一是实现可靠的配置与强封装",
+        "jlink 工具可以根据模块依赖创建定制的运行时镜像"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-101",
+      "title": "下列有关验证与准备阶段细节的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "验证与准备阶段细节",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "验证与准备阶段细节"
+      ],
+      "question": "下列有关验证与准备阶段细节的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "验证阶段只检查文件格式是否正确"
+        },
+        {
+          "key": "B",
+          "text": "public static int value = 123 在准备阶段 value 的值为 0"
+        },
+        {
+          "key": "C",
+          "text": "符号引用验证发生在解析阶段之后"
+        },
+        {
+          "key": "D",
+          "text": "准备阶段会直接把 static 变量设置为程序中写的初始值"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。典型例子。其余选项与《深入理解Java虚拟机（第3版）》第7章 虚拟机类加载机制 · 7.3.2、7.3.3的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：还包括多项验证\n- **B**：正确表述：典型例子\n- **C**：错误表述：在解析时发生\n- **D**：错误表述：设为零值",
+      "keyPoints": [
+        "验证与准备阶段细节",
+        "教材依据：第7章 虚拟机类加载机制 · 7.3.2、7.3.3",
+        "public static int value = 123 在准备阶段 value 的值为 0"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch07-108",
+      "title": "下列关于验证与准备阶段细节的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "验证与准备阶段细节",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "验证与准备阶段细节"
+      ],
+      "question": "下列关于验证与准备阶段细节的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "实例变量在对象实例化时随对象一起分配到 Java 堆中"
+        },
+        {
+          "key": "B",
+          "text": "实例变量在准备阶段就随类一起分配内存"
+        },
+        {
+          "key": "C",
+          "text": "被 final 修饰的常量在准备阶段仍然为零值"
+        },
+        {
+          "key": "D",
+          "text": "准备阶段为类变量分配内存并设置零值，而不是程序中指定的初值"
+        },
+        {
+          "key": "E",
+          "text": "被 final 修饰的常量在准备阶段就会被赋予指定的初始值"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。实例变量分配时机；准备阶段行为；ConstantValue 特殊处理。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：实例变量分配时机\n- **B**：错误表述：实例变量随对象分配\n- **C**：错误表述：常量在准备阶段赋值\n- **D**：正确表述：准备阶段行为\n- **E**：正确表述：ConstantValue 特殊处理",
+      "keyPoints": [
+        "验证与准备阶段细节",
+        "教材依据：第7章 虚拟机类加载机制 · 7.3.2、7.3.3",
+        "实例变量在对象实例化时随对象一起分配到 Java 堆中",
+        "准备阶段为类变量分配内存并设置零值，而不是程序中指定的初值",
+        "被 final 修饰的常量在准备阶段就会被赋予指定的初始值"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

@@ -1,0 +1,995 @@
+{
+  "schemaVersion": 1,
+  "packId": "pm-knowledge",
+  "name": "项目管理知识体系",
+  "module": "pm",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "依据 PMBOK 指南与软考高项公开资料整理改编",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "pm-knowledge-001",
+      "title": "项目与运营（操作）的区别",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "项目与运营",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "项目与运营"
+      ],
+      "question": "项目与运营（操作）的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**项目**：为创造**独特的**产品、服务或成果而进行的**临时性**工作（有明确起止时间）。\n\n**运营（Operations）**：**持续进行**、重复性的工作，维持组织正常运转（如生产、财务、客服）。\n\n**核心区别**：\n- 项目：**临时性 + 独特性 + 渐进明细**。\n- 运营：**持续性 + 重复性 + 稳定性**。\n\n**联系**：项目常为运营创造能力（建系统→系统运维）；项目成果最终移交运营。",
+      "analysis": "项目vs运营是项目管理第一课。记住：临时+独特=项目，持续+重复=运营。",
+      "keyPoints": [
+        "项目临时性独特性",
+        "运营持续性重复性",
+        "项目成果移交运营"
+      ]
+    },
+    {
+      "id": "pm-knowledge-002",
+      "title": "项目生命周期的四种类型及特点",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "项目生命周期",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "项目生命周期"
+      ],
+      "question": "项目生命周期的四种类型及特点",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**生命周期类型**：\n\n1. **预测型（瀑布）**：前期详细规划，阶段顺序执行，变更困难。适用需求明确稳定。\n2. **迭代型**：通过多次反复（迭代）逐步精炼产品，每次迭代完善功能。\n3. **增量型**：分多次增量交付可用成果，每次增量增加功能。\n4. **适应型（敏捷）**：结合迭代+增量，短周期、拥抱变化、频繁交付。\n\n**连续谱**：从预测型（左）到敏捷型（右），越靠左计划驱动、变更成本高，越靠右变化驱动、交付频繁。\n\n**共同特征**：任何生命周期都有\"启动→组织准备→执行→收尾\"的通用结构。",
+      "analysis": "生命周期四类型必考：预测/迭代/增量/敏捷。要理解迭代(精炼)与增量(分批交付)的区别及连续谱。",
+      "keyPoints": [
+        "预测/迭代/增量/适应型",
+        "迭代精炼vs增量交付",
+        "生命周期连续谱"
+      ]
+    },
+    {
+      "id": "pm-knowledge-003",
+      "title": "项目章程（Project Charter）的作用与内容",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "项目章程",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "项目章程"
+      ],
+      "question": "项目章程（Project Charter）的作用与内容",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**项目章程**：由**发起人（Sponsor）**签发，正式**批准项目成立**，并**授权项目经理**调动组织资源开展项目。\n\n**作用**：\n- 使项目合法化（正式立项）。\n- 授权项目经理。\n- 明确项目目标与高层需求，作为后续计划的依据。\n\n**主要内容**：\n- 项目目的/目标、可交付成果。\n- 高层级需求、假设条件与制约因素。\n- 高层级风险、里程碑进度、预算。\n- 关键相关方名单。\n- **项目经理的姓名与授权**。\n- 发起人签字。\n\n**要点**：章程是\"制定项目章程\"过程的输出，属于**启动过程组**；章程发布后项目才正式存在。变更章程需发起人批准。",
+      "analysis": "项目章程必考：谁签发(发起人)、作用(立项+授权PM)、主要内容、属启动过程组。",
+      "keyPoints": [
+        "发起人签发正式立项",
+        "授权PM调动资源",
+        "含目标/里程碑/预算/假设",
+        "属启动过程组"
+      ]
+    },
+    {
+      "id": "pm-knowledge-004",
+      "title": "项目管理的五大过程组是什么",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "项目管理过程组",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "项目管理过程组"
+      ],
+      "question": "项目管理的五大过程组是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**五大过程组**：\n\n1. **启动（Initiating）**：定义项目/阶段，授权开始——制定项目章程、识别相关方。\n2. **规划（Planning）**：制定项目管理计划，明确目标与行动路线（绝大多数规划工作）。\n3. **执行（Executing）**：按计划完成工作，协调人员与资源——指导与管理项目工作、管理质量、团队建设、沟通、采购等。\n4. **监控（Monitoring & Controlling）**：跟踪、审查、调整项目进展，识别偏差并采取纠正措施——监控进度成本质量、控制变更、监督风险等。\n5. **收尾（Closing）**：正式结束项目或阶段——验收、移交、释放资源、总结经验教训、归档。\n\n**要点**：\n- 过程组**贯穿项目始终**并相互交叠（不是严格顺序）。\n- 监控过程组**横跨**其他所有过程组。\n- 过程组 ≠ 生命周期阶段（阶段是时间维度，过程组是管理活动维度）。",
+      "analysis": "五大过程组必背：启动/规划/执行/监控/收尾。要点：交叠迭代、监控贯穿、过程组≠阶段。",
+      "keyPoints": [
+        "启动规划执行监控收尾",
+        "过程组相互交叠",
+        "监控贯穿始终",
+        "过程组≠生命周期阶段"
+      ]
+    },
+    {
+      "id": "pm-knowledge-005",
+      "title": "下列属于 PMBOK 十大知识领域的有哪些",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "十大知识领域",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "十大知识领域"
+      ],
+      "question": "下列属于 PMBOK 十大知识领域的有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "项目范围管理"
+        },
+        {
+          "key": "B",
+          "text": "项目进度管理"
+        },
+        {
+          "key": "C",
+          "text": "项目沟通管理"
+        },
+        {
+          "key": "D",
+          "text": "项目战略管理"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "- A、B、C 对：范围、进度（时间）、沟通都是十大知识领域之一。\n- D 错：没有\"项目战略管理\"这一知识领域。\n\n**十大知识领域**（PMBOK6）：整合、范围、进度、成本、质量、资源、沟通、风险、采购、相关方。\n\n**记忆口诀**：\"整范进成质，资沟风采相\"（整合/范围/进度/成本/质量/资源/沟通/风险/采购/相关方）。",
+      "keyPoints": [
+        "十大领域整范进成质资沟风采相",
+        "无项目战略管理"
+      ]
+    },
+    {
+      "id": "pm-knowledge-006",
+      "title": "PMO（项目管理办公室）的类型与作用",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "PMO",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "PMO"
+      ],
+      "question": "PMO（项目管理办公室）的类型与作用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**PMO**：对多个项目进行**集中、统一管理**的组织结构，负责制定标准、流程、提供支持和监督。\n\n**三种类型**（按控制程度）：\n1. **支持型（Supportive）**：提供模板、培训、信息、最佳实践——控制程度**低**。\n2. **控制型（Controlling）**：要求项目遵循标准/流程，进行合规检查——控制程度**中**。\n3. **指令型（Directive）**：直接**管理项目**，项目经理向 PMO 汇报——控制程度**高**。\n\n**作用**：\n- 标准化项目管理流程与模板。\n- 提供培训、工具、方法学。\n- 监控项目绩效、汇总报告。\n- 资源协调、经验教训沉淀（组织过程资产）。\n\n**与项目经理区别**：PMO 关注**组织级**项目整体绩效与标准，PM 关注**单个项目**目标达成。",
+      "analysis": "PMO三类型必考：支持型(低控制)/控制型(中)/指令型(高)。作用：标准化/支持/监控/资产沉淀。",
+      "keyPoints": [
+        "支持/控制/指令型",
+        "控制程度低到高",
+        "标准化+支持+监控",
+        "PMO组织级vs PM单项目"
+      ]
+    },
+    {
+      "id": "pm-knowledge-007",
+      "title": "在职能型组织结构中，项目经理的权力通常",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "组织结构",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "组织结构"
+      ],
+      "question": "在职能型组织结构中，项目经理的权力通常",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "很大，全权负责"
+        },
+        {
+          "key": "B",
+          "text": "很小或几乎没有，主要靠协调影响"
+        },
+        {
+          "key": "C",
+          "text": "与职能经理相同"
+        },
+        {
+          "key": "D",
+          "text": "不存在项目经理"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**职能型组织**中，职能经理掌握权力与资源，项目经理（若存在）多为**兼职协调者**，权力很小，靠人际关系与影响力工作。\n\n**组织结构与PM权力**（弱→强）：\n- **职能型**：PM 权力**最小**（几乎没有），全职职能经理。\n- **弱矩阵**：PM 权力小，协调者角色。\n- **平衡矩阵**：PM 权力中等。\n- **强矩阵**：PM 权力较大，全职 PM。\n- **项目型**：PM 权力**最大**，全权负责。",
+      "keyPoints": [
+        "组织结构",
+        "核心考点"
+      ]
+    },
+    {
+      "id": "pm-knowledge-008",
+      "title": "渐进明细（Progressive Elaboration）意味着项目计划一开始就应非常详细，后续不再修改",
+      "categoryId": "pm-basic",
+      "subCategoryId": null,
+      "knowledgePoint": "渐进明细",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "渐进明细"
+      ],
+      "question": "渐进明细（Progressive Elaboration）意味着项目计划一开始就应非常详细，后续不再修改",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "错误。**渐进明细**恰恰相反：项目初期信息有限，计划是**高层级、粗略**的；随着信息逐步充分、需求清晰，计划**不断细化和完善**。\n\n这是项目\"独特性\"带来的——无法一开始就把所有细节规划到位。\n\n**体现**：滚动式规划（近期详细、远期粗略）、迭代与增量开发。\n\n**注意**：渐进明细不等于\"随便改\"——基准的变更仍需走变更控制流程。",
+      "keyPoints": [
+        "渐进明细=由粗到细逐步完善",
+        "非一次到位",
+        "滚动式规划",
+        "变更基准仍需流程"
+      ]
+    },
+    {
+      "id": "pm-knowledge-009",
+      "title": "实施整体变更控制流程是怎样的",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "整体变更控制",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "整体变更控制"
+      ],
+      "question": "实施整体变更控制流程是怎样的",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**实施整体变更控制**：审查所有变更请求，批准或否决，并管理对可交付成果、基准和项目文档的变更。\n\n**流程**：\n1. **提出变更请求**（任何人可提，书面化）。\n2. **记录**（变更日志）。\n3. **评估影响**：对范围、进度、成本、质量、风险、资源的影响（全面评估）。\n4. **提交 CCB（变更控制委员会）**审批（PM 通常无权单独批准基准变更）。\n5. **决策**：批准 / 否决 / 推迟，记录原因。\n6. **实施**：批准后安排实施。\n7. **更新**：更新基准、计划、文档，通知相关方。\n8. **验证**：确认变更正确实施。\n\n**要点**：\n- **基准（Baseline）**的变更必须走正式流程。\n- 变更普遍存在，关键是\"**受控**\"。\n- 配置管理（Configuration Management）支持变更控制。",
+      "analysis": "整体变更控制流程必考：提出→记录→评估→CCB审批→实施→更新→验证。基准变更必须走流程。",
+      "keyPoints": [
+        "书面变更请求+变更日志",
+        "评估全面影响",
+        "CCB审批基准变更",
+        "更新基准并验证"
+      ]
+    },
+    {
+      "id": "pm-knowledge-010",
+      "title": "WBS（工作分解结构）是什么？分解原则",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "WBS",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "WBS"
+      ],
+      "question": "WBS（工作分解结构）是什么？分解原则",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**WBS**：把项目范围和可交付成果**逐层分解**成更小、更易管理的工作单元（面向可交付成果的层次结构）。\n\n**特点**：\n- **100% 规则**：WBS 包含项目全部工作，且只包含项目工作（不多不少）。\n- 最底层是**工作包（Work Package）**（可估算、可排期、可控制）。\n- 每层的分解都是其上一层的完整细分。\n\n**分解原则**：\n- 面向**可交付成果**（名词）而非活动（动词）。\n- 一个工作包通常由**一个责任人/团队**负责。\n- 工作包大小适度（如 8-80 小时原则，视项目而定）。\n- 分解到足以管理和控制为止（不过度分解）。\n\n**用途**：定义范围的基础、估算成本/工期、分配资源、跟踪进度。\n\n**相关**：WBS 词典（对每个工作包的详细说明）、控制账户（Control Account，高层控制点）。",
+      "analysis": "WBS必考：面向可交付成果、100%规则、工作包是最底层、WBS词典。要说清分解原则。",
+      "keyPoints": [
+        "面向可交付成果",
+        "100%规则",
+        "最底层是工作包",
+        "WBS词典+控制账户"
+      ]
+    },
+    {
+      "id": "pm-knowledge-011",
+      "title": "范围基准（Scope Baseline）由哪三部分组成",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "范围基准",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "范围基准"
+      ],
+      "question": "范围基准（Scope Baseline）由哪三部分组成",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**范围基准** = 以下三部分（经审批的版本）：\n\n1. **项目范围说明书（Project Scope Statement）**：详细描述项目范围、可交付成果、假设与制约、排除项。\n2. **WBS（工作分解结构）**：可交付成果的层次分解。\n3. **WBS 词典（WBS Dictionary）**：对每个 WBS 元素的详细说明（工作描述、负责人、资源、成本估算、验收标准等）。\n\n**作用**：\n- 作为**比较基准**，用于判断范围是否发生偏差（控制范围）。\n- 是制定进度、成本、质量计划的依据。\n\n**要点**：范围基准是**项目管理计划**的组成部分；对范围基准的变更必须走**整体变更控制流程**。",
+      "analysis": "范围基准三部分必背：范围说明书+WBS+WBS词典。是控制范围的比较基准，变更需走流程。",
+      "keyPoints": [
+        "范围说明书+WBS+WBS词典",
+        "比较基准",
+        "属项目管理计划",
+        "变更走整体控制"
+      ]
+    },
+    {
+      "id": "pm-knowledge-012",
+      "title": "需求跟踪矩阵（RTM）的作用",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "需求跟踪矩阵",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "需求跟踪矩阵"
+      ],
+      "question": "需求跟踪矩阵（RTM）的作用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**需求跟踪矩阵（RTM）**：把每条需求从其**来源**追踪到**满足它的可交付成果**的表格。\n\n**作用**：\n- **双向跟踪**：正向（需求→设计→开发→测试→交付）、反向（交付成果→需求）。\n- 确保每条需求都**被实现**（无遗漏）。\n- 确保不做**多余工作**（无镀金，每个交付都对应需求）。\n- 需求变更时，快速评估影响范围（哪些设计/代码/测试受影响）。\n- 支持验收（验证每条需求都有对应测试）。\n\n**跟踪的属性**：需求ID、描述、来源、状态、对应WBS/设计/代码/测试用例、优先级。\n\n**价值**：范围管理与质量管理的重要工具，是\"需求可追溯性\"的保障。",
+      "analysis": "需求跟踪矩阵作用：双向追踪需求到交付、防遗漏防镀金、支持变更影响分析与验收。",
+      "keyPoints": [
+        "双向跟踪需求到交付",
+        "确保不遗漏不多做",
+        "变更影响分析",
+        "支持验收"
+      ]
+    },
+    {
+      "id": "pm-knowledge-013",
+      "title": "关于确认范围（Validate Scope）和控制质量（Control Quality），下列说法正确的是",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "确认范围与控制质量",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "确认范围与控制质量"
+      ],
+      "question": "关于确认范围（Validate Scope）和控制质量（Control Quality），下列说法正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "两者是同一过程的两种叫法"
+        },
+        {
+          "key": "B",
+          "text": "控制质量关注可交付成果是否正确（内部），确认范围关注客户是否正式验收接受（外部）"
+        },
+        {
+          "key": "C",
+          "text": "确认范围在控制质量之前进行"
+        },
+        {
+          "key": "D",
+          "text": "控制质量由客户执行"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**控制质量**是内部过程，检查可交付成果是否**符合质量标准、正确无误**（输出核实的可交付成果）；**确认范围**是客户/发起人**正式验收**可交付成果的过程（输出验收的可交付成果）。\n- A 错：两者不同。\n- C 错：通常**先控制质量（内部检查），再确认范围（客户验收）**。\n- D 错：控制质量由项目团队执行，确认范围才由客户参与。",
+      "keyPoints": [
+        "控制质量内部检查正确性",
+        "确认范围客户正式验收",
+        "先控制质量后确认范围"
+      ]
+    },
+    {
+      "id": "pm-knowledge-014",
+      "title": "范围蔓延（Scope Creep）与镀金（Gold Plating）的区别",
+      "categoryId": "pm-integration-scope",
+      "subCategoryId": null,
+      "knowledgePoint": "范围蔓延与镀金",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "范围蔓延与镀金"
+      ],
+      "question": "范围蔓延（Scope Creep）与镀金（Gold Plating）的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**范围蔓延（Scope Creep）**：范围在**未经正式变更控制**的情况下**不受控地扩大**（常由客户不断加需求、需求不清、口头承诺导致）。——\"没走流程地多做\"。\n\n**镀金（Gold Plating）**：项目团队**主动**给客户**额外增加**范围/功能（自认为有价值），未走变更流程。——\"团队自己多加\"。\n\n**共同点**：都未经变更控制，都消耗资源、影响进度成本。\n\n**区别**：\n- 蔓延多由**客户/外部需求**驱动。\n- 镀金由**项目团队内部**主动发起（常出于好意或讨好客户）。\n\n**应对**：\n- 明确范围基准、需求书面化。\n- 严格执行变更控制流程（所有变更走 CCB）。\n- 教育团队：\"不加未经要求的功能\"，向客户说明额外功能的代价。",
+      "analysis": "区分：范围蔓延=客户驱动未走流程；镀金=团队主动多加。都要靠变更控制+范围基准防范。",
+      "keyPoints": [
+        "蔓延客户驱动未走流程",
+        "镀金团队主动多加",
+        "都需变更控制防范"
+      ]
+    },
+    {
+      "id": "pm-knowledge-015",
+      "title": "关键路径法（CPM）的概念与作用",
+      "categoryId": "pm-schedule",
+      "subCategoryId": null,
+      "knowledgePoint": "关键路径法",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "关键路径法"
+      ],
+      "question": "关键路径法（CPM）的概念与作用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**关键路径法（CPM）**：通过分析项目网络图中活动序列，找出**最长路径**（工期最长），即**关键路径**。\n\n**关键概念**：\n- **关键路径**决定了项目的**最短总工期**（路径最长=工期最长=决定项目多久完成）。\n- 关键路径上的活动为**关键活动**，其**总浮动时间通常为 0**。\n- 关键活动**延误 = 项目延误**。\n\n**作用**：\n- 确定项目总工期。\n- 识别哪些活动最关键（优先管理）。\n- 进度压缩时**只压缩关键路径上的活动**才有效。\n- 计算浮动时间（非关键活动的缓冲）。\n\n**要点**：\n- 一个项目**可能有多条关键路径**（风险更高）。\n- 随着项目进展，关键路径可能**变化**（非关键活动延误超过浮动时间会变成关键）。",
+      "analysis": "关键路径法必考：最长路径决定最短工期、关键活动浮动0、压缩只压关键路径、可能多条。",
+      "keyPoints": [
+        "最长路径决定总工期",
+        "关键活动浮动为0",
+        "压缩只作用关键路径",
+        "可能多条且会变化"
+      ]
+    },
+    {
+      "id": "pm-knowledge-016",
+      "title": "进度压缩的两种技术：赶工与快速跟进",
+      "categoryId": "pm-schedule",
+      "subCategoryId": null,
+      "knowledgePoint": "赶工与快速跟进",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "赶工与快速跟进"
+      ],
+      "question": "进度压缩的两种技术：赶工与快速跟进",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**进度压缩**：在不缩减范围的前提下缩短工期。\n\n1. **赶工（Crashing）**：通过**增加资源**缩短工期（加人、加班、加设备）。\n   - **代价：成本增加**。\n   - 只对关键路径活动有效，选**单位工期压缩成本最低**的活动先压缩。\n   - 注意\"人多反而慢\"（沟通成本、 Brooks 定律）。\n\n2. **快速跟进（Fast Tracking）**：把**原本顺序进行**的活动改为**并行/重叠**进行。\n   - **代价：风险增加、可能返工**。\n   - 不增加成本（或很少），但增加返工风险。\n   - 适用活动可重叠且不强制依赖的情况。\n\n**对比**：赶工=花钱买时间；快速跟进=冒险并行。\n\n**选择**：成本敏感用快速跟进（但担风险）；风险敏感/时间紧用赶工（但花钱）。常组合使用。进度压缩后若影响基准需走变更流程。",
+      "analysis": "赶工vs快速跟进必考：赶工加资源增成本、快速跟进并行增风险；先压关键路径；注意Brooks定律。",
+      "keyPoints": [
+        "赶工加资源增成本",
+        "快速跟进并行增风险",
+        "只压关键路径",
+        "先压成本增量最小的"
+      ]
+    },
+    {
+      "id": "pm-knowledge-017",
+      "title": "活动依赖关系有哪些类型",
+      "categoryId": "pm-schedule",
+      "subCategoryId": null,
+      "knowledgePoint": "前导图与依赖关系",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "前导图与依赖关系"
+      ],
+      "question": "活动依赖关系有哪些类型",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**依赖关系（Dependency）类型**：\n\n1. **强制性依赖（Mandatory）**：法律/合同/技术本身要求的硬依赖（如先设计后施工）——不可违背。\n2. **选择性依赖（Discretionary）**：基于最佳实践或偏好的软依赖——可调整优化。\n3. **外部依赖（External）**：项目与外部（供应商、政府审批）的依赖——项目团队难控制。\n4. **内部依赖（Internal）**：项目团队可控制的依赖。\n\n**逻辑关系（前导图中）**：\n- **FS（Finish-to-Start）**：前序完成→后续开始（最常用）。\n- **SS、FF、SF**：其他类型（较少用）。\n\n**提前量与滞后量**：\n- **提前量（Lead）**：让后续活动提前开始（负数）。\n- **滞后量（Lag）**：让后续活动延后开始（正数，如\"混凝土浇筑后等 7 天养护\"）。",
+      "analysis": "依赖关系必考：强制/选择/外部/内部依赖；FS最常用；提前量Lead和滞后量Lag要能区分。",
+      "keyPoints": [
+        "强制/选择/外部/内部依赖",
+        "FS最常用",
+        "提前量Lead/滞后量Lag"
+      ]
+    },
+    {
+      "id": "pm-knowledge-018",
+      "title": "关于甘特图（Gantt Chart）与里程碑图，下列说法错误的是",
+      "categoryId": "pm-schedule",
+      "subCategoryId": null,
+      "knowledgePoint": "甘特图与里程碑图",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "甘特图与里程碑图"
+      ],
+      "question": "关于甘特图（Gantt Chart）与里程碑图，下列说法错误的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "甘特图显示活动的开始/结束日期与持续时间"
+        },
+        {
+          "key": "B",
+          "text": "里程碑图只显示主要事件的计划/实际完成时间"
+        },
+        {
+          "key": "C",
+          "text": "甘特图不能显示活动之间的依赖关系（任何情况下都不行）"
+        },
+        {
+          "key": "D",
+          "text": "甘特图便于跟踪进度，里程碑图便于向高层汇报"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 错（本题选错误项）：现代甘特图**可以**用连线显示活动之间的依赖关系（虽然不如网络图清晰），说\"任何情况下都不行\"过于绝对。\n- A、B、D 均正确。\n\n**补充**：\n- **甘特图（横道图）**：条形显示活动、时间、持续时间，易读，适合进度跟踪与团队沟通。\n- **里程碑图**：只标关键事件（零工期），适合向高层/客户汇报。\n- **网络图**：突出逻辑关系与关键路径，适合分析。",
+      "keyPoints": [
+        "甘特图显示活动与工期",
+        "里程碑图关键事件",
+        "甘特图可显示依赖连线",
+        "各图适用场景"
+      ]
+    },
+    {
+      "id": "pm-knowledge-019",
+      "title": "制定进度计划的主要步骤",
+      "categoryId": "pm-schedule",
+      "subCategoryId": null,
+      "knowledgePoint": "进度计划制定",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "进度计划制定"
+      ],
+      "question": "制定进度计划的主要步骤",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**制定进度计划（Develop Schedule）**主要步骤：\n\n1. **定义活动**：把 WBS 工作包分解为具体活动。\n2. **排列活动顺序**：确定活动间的依赖关系（前导图）。\n3. **估算活动持续时间**：用类比估算、参数估算、**三点估算**等。\n4. **确定资源**：考虑资源可用性与 calendars。\n5. **制定进度模型**：用关键路径法计算 ES/EF/LS/LF、浮动时间，找出关键路径。\n6. **进度压缩/资源优化**：必要时赶工、快速跟进、资源平衡/平滑。\n7. **输出进度基准**：批准的进度模型（甘特图/网络图/里程碑图）。\n\n**要点**：\n- 是一个**渐进明细**的过程（反复迭代）。\n- 进度基准是项目管理计划组成部分，变更需走流程。\n- 储备：应急储备应对已知风险、项目总缓冲（关键链）。",
+      "analysis": "制定进度计划步骤：定义活动→排序→估时→资源→关键路径计算→压缩优化→进度基准。渐进明细迭代。",
+      "keyPoints": [
+        "定义活动→排序→估时",
+        "关键路径计算",
+        "压缩与资源优化",
+        "输出进度基准"
+      ]
+    },
+    {
+      "id": "pm-knowledge-020",
+      "title": "成本估算的常用方法有哪些",
+      "categoryId": "pm-cost",
+      "subCategoryId": null,
+      "knowledgePoint": "成本估算方法",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "成本估算方法"
+      ],
+      "question": "成本估算的常用方法有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**成本估算方法**：\n\n1. **类比估算（Analogous）**：参考类似历史项目的成本——快、粗，信息不足时用，准确性低。\n2. **参数估算（Parametric）**：用参数模型（如\"每平方米 X 元 × 面积\"）——较准确，需可靠数据与模型。\n3. **自下而上估算（Bottom-up）**：逐项估算工作包/活动成本再汇总——最准确，但耗时耗力。\n4. **三点估算（PERT）**：用乐观/最可能/悲观算 `(O+4M+P)/6`，考虑不确定性。\n\n**其他要点**：\n- **储备分析**：应急储备（已知风险，在成本基准内）+ 管理储备（未知风险，在成本基准外，含入项目总预算）。\n- **质量成本（COQ）**、**学习曲线**、**资金成本**也需考虑。\n- 估算要考虑**准确性等级**（如 +/-10%）。\n\n**选择**：信息少用类比，有模型用参数，求精确用自下而上，不确定用三点。",
+      "analysis": "成本估算方法：类比/参数/自下而上/三点；储备分析（应急vs管理储备）；估算准确性等级。",
+      "keyPoints": [
+        "类比/参数/自下而上/三点",
+        "应急储备vs管理储备",
+        "估算准确性等级"
+      ]
+    },
+    {
+      "id": "pm-knowledge-021",
+      "title": "成本基准（Cost Baseline）与项目预算的区别",
+      "categoryId": "pm-cost",
+      "subCategoryId": null,
+      "knowledgePoint": "成本基准",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "成本基准"
+      ],
+      "question": "成本基准（Cost Baseline）与项目预算的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**成本基准**：按时间分段的、经批准的项目成本预算（S 曲线），是**度量成本绩效的基准**。\n\n**构成**：\n```\n活动成本估算 + 应急储备 = 成本基准\n成本基准 + 管理储备 = 项目总预算\n```\n\n**区别**：\n- **成本基准**：包含应急储备（应对已识别风险），**不含管理储备**；用于挣值分析比较（PV/EV/AC 基于它）。\n- **项目预算（总预算）**：= 成本基准 + 管理储备（应对未知风险）。\n- **管理储备不在成本基准内**，动用需发起人批准，且动用后基准变更走流程。\n\n**要点**：\n- 成本基准是项目管理计划的一部分。\n- 只有**成本基准**部分纳入 EVM 计算。",
+      "analysis": "成本基准vs项目预算：成本基准含应急储备不含管理储备；总预算=基准+管理储备；EVM基于成本基准。",
+      "keyPoints": [
+        "基准=活动估算+应急储备",
+        "总预算=基准+管理储备",
+        "管理储备不在基准内需批准",
+        "EVM基于成本基准"
+      ]
+    },
+    {
+      "id": "pm-knowledge-022",
+      "title": "某项目 CPI=0.8，SPI=1.2，说明项目当前状态是",
+      "categoryId": "pm-cost",
+      "subCategoryId": null,
+      "knowledgePoint": "挣值管理判定",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "挣值管理判定"
+      ],
+      "question": "某项目 CPI=0.8，SPI=1.2，说明项目当前状态是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "成本节约、进度提前"
+        },
+        {
+          "key": "B",
+          "text": "成本超支、进度提前"
+        },
+        {
+          "key": "C",
+          "text": "成本超支、进度落后"
+        },
+        {
+          "key": "D",
+          "text": "成本节约、进度落后"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**CPI=0.8 < 1** → 成本**超支**（每花1元只挣0.8元价值）；**SPI=1.2 > 1** → 进度**提前**。\n\n**判定口诀**：\n- CPI / SPI **> 1 好**（节约/提前），**< 1 差**（超支/落后），**=1 符合计划**。\n- CV = EV - AC > 0 节约；SV = EV - PV > 0 提前。\n\n**注意**：指数法是比值、偏差法是差额，两者结论一致。",
+      "keyPoints": [
+        "CPI<1超支/SPI>1提前",
+        ">1好<1差=1符合",
+        "指数法与偏差法结论一致"
+      ]
+    },
+    {
+      "id": "pm-knowledge-023",
+      "title": "三种 EAC（完工估算）公式分别适用于什么情形",
+      "categoryId": "pm-cost",
+      "subCategoryId": null,
+      "knowledgePoint": "EAC选择",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "EAC选择"
+      ],
+      "question": "三种 EAC（完工估算）公式分别适用于什么情形",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**EAC（完工估算）= 完工时预计总成本**，三种情形：\n\n1. **典型偏差（当前偏差会持续）**：`EAC = BAC / CPI`。\n   - 适用：成本绩效偏差是**典型**的，未来会延续。\n\n2. **非典型偏差（当前偏差是一次性的）**：`EAC = AC + (BAC - EV)`。\n   - 适用：本次偏差是偶发（如一次性采购超支），剩余工作按原预算完成。\n\n3. **重新估算（原估算假设不成立）**：`EAC = AC + 自下而上的新 ETC`。\n   - 适用：原预算假设失效，剩余工作重新估算。\n\n**相关**：\n- **ETC（完工尚需估算）** = EAC - AC。\n- **VAC（完工偏差）** = BAC - EAC。\n- **TCPI（完工尚需绩效指数）** = (BAC-EV)/(BAC-AC)：剩余工作需达到的效率；也可用 (BAC-EV)/(EAC-AC)（用EAC时）。\n\n**选择关键**：判断当前偏差是否**典型/会持续**。",
+      "analysis": "EAC 三种公式是成本预测必考。关键是判断偏差是否典型：持续用BAC/CPI，偶发用AC+(BAC-EV)，假设失效则重估。",
+      "keyPoints": [
+        "典型BAC/CPI",
+        "非典型AC+(BAC-EV)",
+        "重估AC+新ETC",
+        "ETC=EAC-AC/VAC=BAC-EAC/TCPI"
+      ]
+    },
+    {
+      "id": "pm-knowledge-024",
+      "title": "净现值（NPV）、投资回收期、ROI 的含义",
+      "categoryId": "pm-cost",
+      "subCategoryId": null,
+      "knowledgePoint": "投资回收分析",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "项目管理知识体系",
+        "投资回收分析"
+      ],
+      "question": "净现值（NPV）、投资回收期、ROI 的含义",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**项目选择与财务评价指标**：\n\n1. **净现值（NPV）**：未来现金流折现到现在的净值 - 初始投资。\n   - **NPV > 0 可行，越大越好**。\n   - 考虑货币时间价值。\n\n2. **投资回收期（Payback Period）**：收回初始投资所需时间，越短越好。\n   - 不考虑时间价值（除非折现回收期）。\n\n3. **投资回报率（ROI）** = (收益 - 成本) / 成本 × 100%，越高越好。\n\n4. **内部收益率（IRR）**：使 NPV=0 的折现率，IRR 越大越好（高于资金成本则可行）。\n\n**选择原则**：\n- NPV 是最科学的（考虑时间价值与全部现金流）。\n- 多个项目比较：优先 **NPV 大、IRR 高、回收期短**。\n\n**折现**：未来的钱不如现在的钱值钱（通货膨胀、机会成本），折现率体现资金成本与风险。",
+      "analysis": "财务指标必考：NPV>0可行越大越好、回收期越短越好、ROI越高越好、IRR越大越好；NPV最科学。",
+      "keyPoints": [
+        "NPV>0可行越大越好",
+        "回收期越短越好",
+        "ROI/IRR越高越好",
+        "折现体现时间价值"
+      ]
+    },
+    {
+      "id": "pm-knowledge-025",
+      "title": "质量成本（COQ）的构成及预防优于检查",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "质量成本COQ",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "项目管理知识体系",
+        "质量成本COQ"
+      ],
+      "question": "质量成本（COQ）的构成及预防优于检查",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**质量成本（Cost of Quality）**：为确保质量和因质量问题产生的全部成本。\n\n**一致性成本（预防+评估）**：\n- **预防成本**：防止缺陷——培训、流程设计、代码评审、质量规划、设备维护。\n- **评估成本**：发现缺陷——测试、检查、审计、检验。\n\n**非一致性成本（失败成本）**：\n- **内部失败成本**：交付**前**发现——返工、报废、修复。\n- **外部失败成本**：交付**后**发现——客户投诉、退货、保修、赔偿、声誉损失。\n\n**核心结论**：\n- **预防成本远低于失败成本**（1:10:100 法则：预防花1元，内部失败花10元，外部失败花100元）。\n- **预防优于检查**（Prevention over Inspection）——质量是**规划和设计**出来的，不是检查出来的。\n\n**应用**：在预防上投入（培训、评审、自动化测试）可显著降低总质量成本。",
+      "analysis": "质量成本必考：一致性(预防+评估)vs非一致性(内部+外部失败)；预防远低于失败成本；预防优于检查。",
+      "keyPoints": [
+        "预防/评估/内部失败/外部失败",
+        "预防成本远低于失败成本",
+        "预防优于检查",
+        "质量是设计出来的"
+      ]
+    },
+    {
+      "id": "pm-knowledge-026",
+      "title": "\"低等级\"和\"低质量\"是一回事，都应尽力避免",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "质量vs等级",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "质量vs等级"
+      ],
+      "question": "\"低等级\"和\"低质量\"是一回事，都应尽力避免",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "错误。**质量**与**等级**是不同概念：\n\n- **质量**：满足要求的程度（是否达到标准/合适可用）——**低质量总是问题**，必须避免。\n- **等级**：功能特性的级别（如基础版/专业版，功能多少）——**低等级是可以接受的**（如经济型产品定位），不是缺陷。\n\n**例子**：一个功能简单（低等级）但稳定可靠（高质量）的软件是可以接受的；而功能很多（高等级）但bug频发（低质量）则不可接受。\n\n**PMI 观点**：项目经理和团队应明确并交付**约定等级**的**合格质量**。",
+      "keyPoints": [
+        "质量=满足要求低质量须避免",
+        "等级=功能级别低等级可接受",
+        "二者不同"
+      ]
+    },
+    {
+      "id": "pm-knowledge-027",
+      "title": "质量管理常用的七种基本工具有哪些",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "七种基本质量工具",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "七种基本质量工具"
+      ],
+      "question": "质量管理常用的七种基本工具有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**老七种质量工具（7 Basic Quality Tools）**：\n\n1. **因果图（鱼骨图/石川图）**：追溯问题根源（人、机、料、法、环、测）。\n2. **流程图**：显示过程步骤，理解工作流、找改进点。\n3. **核查表（检查表）**：收集数据的表格。\n4. **帕累托图**：按频率排序的柱状图，**80/20 法则**——80%问题来自20%原因，优先解决主要原因。\n5. **直方图**：数据分布。\n6. **控制图**：判断过程是否受控（控制界限、7点法则）。\n7. **散点图**：两变量相关性。\n\n**新七种工具**（补充）：亲和图、关联图、树状图、矩阵图、矩阵数据分析、过程决策程序图（PDPC）、箭条图。\n\n**应用**：控制质量过程用这些工具分析缺陷、找根因、监控过程稳定性。",
+      "analysis": "老七 tool：因果图/流程图/核查表/帕累托/直方图/控制图/散点图。帕累托80/20、鱼骨图找根因、控制图判受控最常考。",
+      "keyPoints": [
+        "因果图/流程图/核查表",
+        "帕累托80-20/直方图",
+        "控制图判受控/散点图"
+      ]
+    },
+    {
+      "id": "pm-knowledge-028",
+      "title": "控制图中，出现\"连续七个点位于平均值同一侧\"通常说明",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "控制图",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "控制图"
+      ],
+      "question": "控制图中，出现\"连续七个点位于平均值同一侧\"通常说明",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "过程运行正常"
+        },
+        {
+          "key": "B",
+          "text": "过程可能失控，存在非随机原因需调查"
+        },
+        {
+          "key": "C",
+          "text": "数据记录错误"
+        },
+        {
+          "key": "D",
+          "text": "应放宽控制界限"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**七点法则（Rule of Seven）**——连续 7 个点位于均值同一侧（即使都在控制界限内），属于**非随机模式**，表明过程可能受**特殊原因**影响而失控，需调查。\n\n**控制图要点**：\n- 有**控制界限**（上限/下限，通常 ±3σ）与**规格界限**（客户要求）不同。\n- 点超出控制界限 → 过程失控。\n- 点在界限内但呈现非随机模式（如连续7点同侧、趋势）→ 也可能失控。\n\n**注意**：控制界限由过程能力决定（统计得出），规格界限由客户要求决定。",
+      "keyPoints": [
+        "七点法则示非随机失控",
+        "控制界限vs规格界限",
+        "点越界或异常模式需调查"
+      ]
+    },
+    {
+      "id": "pm-knowledge-029",
+      "title": "质量审计（Quality Audit）的目的",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "质量审计",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "质量审计"
+      ],
+      "question": "质量审计（Quality Audit）的目的",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**质量审计**：对整个质量管理过程、活动、标准的**独立、结构化审查**，检查是否符合组织/项目政策与流程。\n\n**目的**：\n- 识别**低效 practices**、差距与改进机会。\n- 确认已批准的**变更请求**（含纠正、预防、缺陷修复）的实施情况。\n- 分享最佳实践、经验教训。\n- 提出**预防措施**与过程改进建议，提高质量。\n\n**特点**：\n- 通常是**预防性**的（管理质量/质量保证过程）。\n- 可由内部或外部（第三方）审计。\n- 输出：质量保证与改进的结果、变更请求、经验教训。\n\n**与质量控制区别**：审计关注**过程**（是否按标准做），控制质量关注**结果**（可交付成果是否正确）。",
+      "analysis": "质量审计目的：识别低效与改进机会、确认变更实施、分享最佳实践、过程改进。属管理质量(过程)非控制质量(结果)。",
+      "keyPoints": [
+        "审查过程符合性",
+        "识别改进机会",
+        "确认变更实施",
+        "属管理质量非控制质量"
+      ]
+    },
+    {
+      "id": "pm-knowledge-030",
+      "title": "帕累托图在质量管理中的应用",
+      "categoryId": "pm-quality",
+      "subCategoryId": null,
+      "knowledgePoint": "帕累托分析",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "项目管理知识体系",
+        "帕累托分析"
+      ],
+      "question": "帕累托图在质量管理中的应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**帕累托图**：按发生频率/影响**从高到低**排列的柱状图 + 累计百分比折线图。\n\n**原理（80/20 法则）**：约 **80% 的问题由 20% 的原因造成**（少数关键、多数次要）。\n\n**在质量管理中的应用**：\n- 分析缺陷/投诉的来源，找出**最主要**的少数原因。\n- 优先解决\"关键少数\"（累计 80% 内的主要缺陷类型），投入产出比最高。\n- 例：软件缺陷中，80% 来自 20% 的模块 → 集中资源优化这些模块。\n\n**价值**：帮助团队**聚焦重点**，避免平均用力，把有限资源用在最能有效提升质量的地方。\n\n**关联**：帕累托分析常用于控制质量过程，是一个\"排序+找重点\"的工具。",
+      "analysis": "帕累托图核心：80/20法则找关键少数；质量管理中优先解决造成大部分缺陷的少数原因，聚焦重点。",
+      "keyPoints": [
+        "80/20法则",
+        "找关键少数优先解决",
+        "集中资源提质量",
+        "控制质量工具"
+      ]
+    },
+    {
+      "id": "pm-knowledge-031",
+      "title": "干系人参与度评估矩阵的五个级别",
+      "categoryId": "pm-stakeholder",
+      "subCategoryId": null,
+      "knowledgePoint": "干系人参与度矩阵",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        "干系人参与度矩阵"
+      ],
+      "question": "干系人参与度评估矩阵的五个级别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**干系人参与度评估矩阵**用五个级别描述干系人的当前与期望参与程度：\n\n1. **不知晓（Unaware）**：不了解项目及其影响。\n2. **抵制（Resistant）**：知道项目但反对（担心利益受损）。\n3. **中立（Neutral）**：知道但不积极也不反对。\n4. **支持（Supportive）**：了解并支持项目。\n5. **领导（Leading）**：积极参与、推动项目成功。\n\n**用法**：\n- 在矩阵中标注每个干系人的**当前（C）**与**期望（D）**参与程度。\n- 找出**差距**（如当前\"抵制\"、期望\"支持\"），制定策略弥合。\n- 重点关注**抵制者**——将其转化为支持者是干系人管理的关键挑战。\n\n**输出**：用于规划/监督干系人参与，评估参与效果。",
+      "analysis": "参与度五级别必背：不知晓→抵制→中立→支持→领导。标当前C与期望D找差距，重点转化抵制者。",
+      "keyPoints": [
+        "不知晓/抵制/中立/支持/领导",
+        "标当前C与期望D找差距",
+        "转化抵制者"
+      ]
+    },
+    {
+      "id": "pm-knowledge-032",
+      "title": "干系人显著性模型（Salience Model）的三个维度",
+      "categoryId": "pm-stakeholder",
+      "subCategoryId": null,
+      "knowledgePoint": " salience模型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "项目管理知识体系",
+        " salience模型"
+      ],
+      "question": "干系人显著性模型（Salience Model）的三个维度",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 软考高项",
+      "reviewStatus": "pending",
+      "answer": "**显著性模型（Salience Model）**：用三个维度对干系人分类，判断其\"显著性\"（重要性/优先级）：\n\n1. **权力（Power）**：施加影响的能力。\n2. **合法性（Legitimacy）**：其参与是否正当、被认可（合同、法律、组织赋予的地位）。\n3. **紧迫性（Urgency）**：其需求/诉求的紧急程度、时间敏感性。\n\n**分类**：三个维度都具备的是**决定性（Definitive）干系人**（最高优先级，需重点管理）；具备两个的是**期望型/依赖型/危险型**等；具备一个的是**潜伏型/支配型/要求型**。\n\n**用途**：比权力-利益方格更细致地识别**关键干系人**，确定关注优先级。\n\n**注意**：显著性是**动态的**——干系人的维度会随项目进展变化（如某诉求变紧急）。",
+      "analysis": "显著性模型三维度：权力/合法性/紧迫性；三者兼具是决定性干系人优先级最高；是动态的。",
+      "keyPoints": [
+        "权力/合法性/紧迫性",
+        "三者兼具决定性最高",
+        "干系人显著性动态变化"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-db-pool",
+  "name": "数据库连接池专项",
+  "module": "tech",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-db-pool-001",
+      "title": "为什么生产环境必须使用数据库连接池？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "连接池原理",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "连接池原理"
+      ],
+      "question": "说明频繁创建数据库连接的代价与连接池的核心收益。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "**直连代价**：每次 `DriverManager.getConnection` 都要经历 TCP 三次握手、数据库认证、线程/内存分配，关闭时还要四次挥手；MySQL 每个连接对应独立线程，高并发下线程切换与内存开销巨大，且容易超过 max_connections。\n\n**连接池收益**：\n1. 预先建立并复用物理连接，避免握手与认证开销；\n2. 统一管控连接数量，防止把数据库打挂；\n3. 提供连接有效性检测、超时与泄漏检测、监控指标；\n4. 应用侧获得“借还”语义，close() 实际是归还连接。",
+      "analysis": "要点出“close 是归还而非真的断开”，以及连接数并非越大越好。",
+      "keyPoints": [
+        "复用连接",
+        "max_connections",
+        "借还语义",
+        "统一管控"
+      ]
+    },
+    {
+      "id": "tech-db-pool-002",
+      "title": "HikariCP 中控制连接最大空闲时间的参数是哪一个？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "HikariCP 参数",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "HikariCP 参数"
+      ],
+      "question": "下列哪个参数用于设置 HikariCP 中空闲连接被关闭前的最长空闲时间？",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "maxLifetime"
+        },
+        {
+          "key": "B",
+          "text": "idleTimeout"
+        },
+        {
+          "key": "C",
+          "text": "connectionTimeout"
+        },
+        {
+          "key": "D",
+          "text": "leakDetectionThreshold"
+        }
+      ],
+      "answer": "B",
+      "analysis": "`idleTimeout` 控制空闲连接超过该时间后被回收（仅在 minimumIdle < maximumPoolSize 时生效，默认 600000ms/10 分钟）。`maxLifetime` 是连接最大生存时间（默认 30 分钟），`connectionTimeout` 是获取连接的最长等待时间（默认 30 秒），`leakDetectionThreshold` 用于泄漏检测。",
+      "keyPoints": [
+        "idleTimeout",
+        "maxLifetime",
+        "connectionTimeout"
+      ]
+    },
+    {
+      "id": "tech-db-pool-003",
+      "title": "HikariCP 的 maxLifetime 为什么要小于数据库的 wait_timeout？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "maxLifetime",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "maxLifetime"
+      ],
+      "question": "解释连接生命周期与数据库服务端超时的关系。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "MySQL 的 `wait_timeout`（默认 8 小时）会在连接空闲超时后由服务端主动断开。若连接池的 `maxLifetime` 大于该值，池中的连接可能已被数据库关闭，应用拿到的是“僵尸连接”，执行 SQL 时报 `Communications link failure` 或 `MySQL server has gone away`。\n\n**最佳实践**：`maxLifetime` 设置为比数据库/中间件（如 ProxySQL、LB）的空闲超时小 30~60 秒，让连接池在服务端断开前主动淘汰连接。HikariCP 默认 maxLifetime = 1800000ms（30 分钟），通常远小于 wait_timeout，是安全默认值。",
+      "analysis": "这是连接池与数据库配合的经典生产问题。",
+      "keyPoints": [
+        "wait_timeout",
+        "僵尸连接",
+        "maxLifetime",
+        "主动淘汰"
+      ]
+    },
+    {
+      "id": "tech-db-pool-004",
+      "title": "连接池大小如何估算？是不是越大越好？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "连接池 sizing",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "连接池 sizing"
+      ],
+      "question": "说明连接池容量估算思路与过大带来的风险。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "**理论起点**：HikariCP 官方经验公式 `connections = ((core_count * 2) + effective_spindle_count)`。例如 4 核 + 1 块机械盘 ≈ 9，取 10 左右。现代 SSD 场景磁盘因子接近 1，CPU 核数是主要因素。\n\n**核心认知**：连接池大小取决于**并发事务数**，而不是 QPS 或线程数。多数应用 10~20 个连接即可支撑很高吞吐。\n\n**过大的风险**：\n1. MySQL 每个连接一个线程，过多连接导致线程上下文切换与内存暴涨；\n2. 连接数超过 `max_connections` 直接拒绝新连接；\n3. 更多连接意味着更多锁竞争与缓冲区压力，吞吐反而下降。\n\n**调优方法**：压测观察 `activeConnections`、等待获取连接的线程数、数据库 QPS/Threads_connected，逐步调整。",
+      "analysis": "能说出“连接数≈CPU*2+磁盘数”和“不是越大越好”即可拿分。",
+      "keyPoints": [
+        "core_count",
+        "max_connections",
+        "上下文切换",
+        "压测"
+      ]
+    },
+    {
+      "id": "tech-db-pool-005",
+      "title": "如何定位数据库连接泄漏？Druid 与 HikariCP 分别提供什么能力？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "连接泄漏",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "连接泄漏"
+      ],
+      "question": "描述连接泄漏的现象、定位手段与修复方式。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "**现象**：池内 active 连接持续接近 maximumPoolSize 且不回落，获取连接开始超时，数据库 `Threads_connected` 异常增长。\n\n**定位**：\n- HikariCP：设置 `leakDetectionThreshold=30000`（毫秒），连接借出超过阈值未归还会打印**借出时的栈追踪**，直接定位代码行。注意该值须大于最长业务事务时间。\n- Druid：开启 `removeAbandoned=true`、`removeAbandonedTimeout=180`、`logAbandoned=true`，超时未归还的连接被强制回收并记录栈；配合内置监控页面观察活跃连接与 SQL。\n- 通用手段：检查是否开启事务后未 commit/rollback、ResultSet/Statement 未关闭、异常分支漏关连接（用 try-with-resources）、异步任务跨线程持有连接。\n\n**修复**：统一用 try-with-resources 或模板回调（如 Spring JdbcTemplate），确保异常路径也归还；设置合理事务超时。",
+      "analysis": "重点是“栈追踪定位借出点”，以及 removeAbandoned 属于兜底手段而非根治。",
+      "keyPoints": [
+        "leakDetectionThreshold",
+        "removeAbandoned",
+        "栈追踪",
+        "try-with-resources"
+      ]
+    },
+    {
+      "id": "tech-db-pool-006",
+      "title": "为降低日常请求开销，连接池的有效性检测更推荐哪种配置？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "连接有效性检测",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "连接有效性检测"
+      ],
+      "question": "关于连接池连接有效性检测，最佳实践是？",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "每次借出都 testOnBorrow"
+        },
+        {
+          "key": "B",
+          "text": "每次归还都 testOnReturn"
+        },
+        {
+          "key": "C",
+          "text": "空闲时周期性 testWhileIdle 并配合校验查询"
+        },
+        {
+          "key": "D",
+          "text": "完全不检测"
+        }
+      ],
+      "answer": "C",
+      "analysis": "testOnBorrow/testOnReturn 会在每次借还时执行校验 SQL，带来额外网络往返，高并发下开销明显。推荐 testWhileIdle=true 配合 timeBetweenEvictionRunsMillis 周期性检测空闲连接，加上合理的 validationQuery（MySQL 可用 `SELECT 1`），兼顾可靠性与性能。",
+      "keyPoints": [
+        "testWhileIdle",
+        "validationQuery",
+        "开销权衡"
+      ]
+    },
+    {
+      "id": "tech-db-pool-007",
+      "title": "HikariCP 与 Druid 的主要差异与选型建议是什么？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "Hikari vs Druid",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "Hikari vs Druid"
+      ],
+      "question": "比较两个主流连接池的定位与适用场景。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "- **HikariCP**：追求极致性能与轻量，代码精简（FastStatementList、 ConcurrentBag 等优化），是 Spring Boot 2+ 默认连接池。功能聚焦，监控需借助 Micrometer/Actuator。\n- **Druid**：功能全面，内置 SQL 监控、慢 SQL 统计、防火墙、防 SQL 注入、removeAbandoned，附带监控页面，在国内企业应用广泛。\n- **选型**：优先性能、使用 Spring Boot 默认栈、监控体系完善（Prometheus + Grafana）→ HikariCP；需要开箱即用的 SQL 审计与监控后台、强依赖 Druid 特性 → Druid。\n- 二者都遵循 JDBC 数据源规范，迁移主要是配置_PROPERTY 名不同。",
+      "analysis": "不要简单说“Druid 更好”，要按场景给出理由。",
+      "keyPoints": [
+        "ConcurrentBag",
+        "SQL 监控",
+        "Spring Boot 默认",
+        "选型"
+      ]
+    },
+    {
+      "id": "tech-db-pool-008",
+      "title": "获取连接超时（Connection is not available）应如何排查？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": " borrow 超时",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        " borrow 超时"
+      ],
+      "question": "应用报 HikariPool-1 - Connection is not available 时的排查思路。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "1. **看池状态**：打印/查看 `active`、`idle`、`pendingThreads`（等待获取连接的线程数），确认是否已打满。\n2. **看等待时间**：`connectionTimeout` 默认 30s，超时说明连接长期未归还。\n3. **找慢 SQL / 长事务**：数据库侧查 `information_schema.innodb_trx`、`SHOW PROCESSLIST`，看是否有执行几分钟的事务或未提交事务占用连接。\n4. **找泄漏**：开启 leakDetectionThreshold，看是否有借出不归还的栈。\n5. **看容量与流量**：瞬时流量是否远超池容量，必要时限流/扩容，但不要盲目把 maximumPoolSize 调到几百。\n6. **看网络**：数据库代理、LB 是否主动断链导致大量无效连接。",
+      "analysis": "按“池状态 → 慢 SQL/长事务 → 泄漏 → 容量 → 网络”分层作答更清晰。",
+      "keyPoints": [
+        "connectionTimeout",
+        "pendingThreads",
+        "innodb_trx",
+        "泄漏检测"
+      ]
+    },
+    {
+      "id": "tech-db-pool-009",
+      "title": "关于数据库连接池配置，下列说法正确的有哪些？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "连接池配置",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "连接池配置"
+      ],
+      "question": "选择所有正确的说法。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "maximumPoolSize 不是越大越好，需结合数据库处理能力"
+        },
+        {
+          "key": "B",
+          "text": "minIdle 表示池中保持的最小空闲连接数"
+        },
+        {
+          "key": "C",
+          "text": "连接用完后调用 close() 会把物理连接真正关闭"
+        },
+        {
+          "key": "D",
+          "text": "maxLifetime 应小于数据库 wait_timeout"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "连接池场景下 close() 只是把连接归还池中，并非关闭物理连接，C 错误。A、B、D 均为正确实践。",
+      "keyPoints": [
+        "maximumPoolSize",
+        "minIdle",
+        "归还语义",
+        "maxLifetime"
+      ]
+    },
+    {
+      "id": "tech-db-pool-010",
+      "title": "Spring 事务是如何保证同一个事务使用同一个数据库连接的？",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "事务与连接绑定",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "事务与连接绑定"
+      ],
+      "question": "说明事务管理器与连接池协作时的连接绑定机制。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "answer": "- Spring 的 `DataSourceTransactionManager` 在事务开始时从 DataSource 借出连接，并通过 `TransactionSynchronizationManager.bindResource(dataSource, holder)` 把连接绑定到**当前线程**的 ThreadLocal。\n- 事务内的所有 DAO 调用通过 `DataSourceUtils.getConnection()` 获取连接，会优先从 ThreadLocal 拿到同一个连接，保证处于同一事务上下文。\n- 事务结束（commit/rollback）后解绑并归还连接。\n- 因此**不能在事务中切换线程**或手动 `DataSource.getConnection()`，否则会拿到另一个连接，导致事务失效或连接泄漏。",
+      "analysis": "常追问“为什么事务里开启新线程写库不回滚”。",
+      "keyPoints": [
+        "ThreadLocal",
+        "bindResource",
+        "DataSourceUtils",
+        "事务失效"
+      ]
+    },
+    {
+      "id": "tech-db-pool-011",
+      "title": "开启 PreparedStatement 缓存一定会提升性能，且缓存越大越好。",
+      "categoryId": "database",
+      "subCategoryId": "db-pool",
+      "knowledgePoint": "PreparedStatement 缓存",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "PreparedStatement 缓存"
+      ],
+      "question": "判断该说法是否正确。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "HikariCP/Druid/Tomcat JDBC/MySQL 8",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "PreparedStatementCache 可复用预编译语句、减少 SQL 解析开销，但并非越大越好：缓存过大会占用更多内存，且 SQL 变体多时命中率低（如拼接 SQL 导致每条都不同）。Druid 的 poolPreparedStatements 与 maxOpenPreparedStatements、Hikari 的 preparedStatementCacheSize 需按 SQL 模式数量合理设置；使用占位符参数化 SQL 才能提高命中率。",
+      "keyPoints": [
+        "预编译缓存",
+        "SQL 变体",
+        "命中率"
+      ]
+    }
+  ]
+}

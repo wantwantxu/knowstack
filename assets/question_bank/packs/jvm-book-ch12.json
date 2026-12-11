@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch12",
+  "name": "JVM 教材题库 · Java 内存模型与线程",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch12-001",
+      "title": "关于 Java 内存模型（JMM），下列描述正确的是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java内存模型与八种操作",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java内存模型与八种操作"
+      ],
+      "question": "关于 Java 内存模型（JMM），下列描述正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "JMM 规定所有变量都存储在主内存，每个线程有自己的工作内存，线程只能操作工作内存中的副本"
+        },
+        {
+          "key": "B",
+          "text": "JMM 就是 JVM 的堆与栈内存划分"
+        },
+        {
+          "key": "C",
+          "text": "线程对变量的修改会立即同步到主内存，无需任何同步手段"
+        },
+        {
+          "key": "D",
+          "text": "JMM 规定了 JVM 必须使用哪种 CPU 缓存一致性协议"
+        }
+      ],
+      "answer": "A",
+      "analysis": "JMM 是规范层面的抽象模型：所有变量存储在主内存，每个线程拥有自己的工作内存，线程对变量的读写都必须在工作内存中进行；八种操作（lock/unlock/read/load/use/assign/store/write）约束了主内存与工作内存的交互规则。\n\n**逐项辨析**\n- **B**：错误。JMM 是并发语义的抽象模型，与堆栈划分是两个不同维度的概念。\n- **C**：错误。普通变量的修改不会立即对其他线程可见，需要 volatile 或锁。\n- **D**：错误。JMM 不规定具体硬件实现，只约束可见性与有序性语义。",
+      "keyPoints": [
+        "Java内存模型与八种操作",
+        "教材依据：第12章 Java内存模型与线程",
+        "JMM 规定所有变量都存储在主内存，每个线程有自己的工作内存，线程只能操作工作内存中的副本"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-002",
+      "title": "多个线程同时执行 count++（count 为 volatile int），最终结果可能小于预期次数，原因是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "volatile语义与内存屏障",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "volatile语义与内存屏障"
+      ],
+      "question": "多个线程同时执行 count++（count 为 volatile int），最终结果可能小于预期次数，原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "volatile 只能保证可见性与有序性，不能保证 count++ 这种复合操作的原子性"
+        },
+        {
+          "key": "B",
+          "text": "volatile 变量无法被多线程同时读取"
+        },
+        {
+          "key": "C",
+          "text": "volatile 会导致编译器无法优化，从而丢数据"
+        },
+        {
+          "key": "D",
+          "text": "volatile 变量只能被一个线程写入"
+        }
+      ],
+      "answer": "A",
+      "analysis": "count++ 在字节码层面是「读取-加一-写回」三步操作，volatile 只保证每次读能看到最新值、写入立即可见，并禁止重排序，但不保证这三步作为一个整体不可分割，因此会出现丢失更新。应使用 AtomicInteger、LongAdder 或加锁。\n\n**逐项辨析**\n- **B**：错误。volatile 变量可以被多线程并发读取。\n- **C**：错误。volatile 不会丢数据，问题在于复合操作非原子。\n- **D**：错误。volatile 不限制写入线程数量。",
+      "keyPoints": [
+        "volatile语义与内存屏障",
+        "教材依据：第12章 Java内存模型与线程",
+        "volatile 只能保证可见性与有序性，不能保证 count++ 这种复合操作的原子性"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-003",
+      "title": "下列属于 JMM 中「天然先行发生关系」的有？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "先行发生原则（happen-before）",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "先行发生原则（happen-before）"
+      ],
+      "question": "下列属于 JMM 中「天然先行发生关系」的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "程序次序规则：同一个线程中按程序顺序执行，前面的操作先行发生于后面的操作"
+        },
+        {
+          "key": "B",
+          "text": "管程锁定规则：对一个锁的解锁操作先行发生于后续对同一个锁的加锁操作"
+        },
+        {
+          "key": "C",
+          "text": "volatile 规则：对一个 volatile 变量的写操作先行发生于后续对该变量的读操作"
+        },
+        {
+          "key": "D",
+          "text": "线程启动规则：Thread.start() 先行发生于该线程中的任何操作"
+        },
+        {
+          "key": "E",
+          "text": "时间先后规则：只要操作 A 在时间上先于操作 B 执行，A 就先行发生于 B"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "JMM 的天然先行发生关系包括程序次序、管程锁定、volatile、线程启动、线程终止、线程中断、对象终结规则，以及这些规则之间的传递性。它们是判断「一个操作的结果是否对另一个操作可见」的依据。\n\n**逐项辨析**\n- **E**：错误。时间先后与先行发生没有必然关系，这是最常见的误解。",
+      "keyPoints": [
+        "先行发生原则（happen-before）",
+        "教材依据：第12章 Java内存模型与线程",
+        "程序次序规则：同一个线程中按程序顺序执行，前面的操作先行发生于后面的操作",
+        "管程锁定规则：对一个锁的解锁操作先行发生于后续对同一个锁的加锁操作",
+        "volatile 规则：对一个 volatile 变量的写操作先行发生于后续对该变量的读操作",
+        "线程启动规则：Thread.start() 先行发生于该线程中的任何操作"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-004",
+      "title": "关于 final 字段的「安全发布」，下列说法正确的是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "原子性、可见性、有序性",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "原子性、可见性、有序性"
+      ],
+      "question": "关于 final 字段的「安全发布」，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只要字段被 final 修饰，无论对象如何发布，其他线程都能看到正确初始化的值"
+        },
+        {
+          "key": "B",
+          "text": "final 字段在构造完成后对其他线程可见，但前提是构造过程中 this 引用没有逃逸"
+        },
+        {
+          "key": "C",
+          "text": "final 字段与可见性无关，只有 volatile 才保证可见性"
+        },
+        {
+          "key": "D",
+          "text": "final 字段必须配合 synchronized 才能被其他线程看到"
+        }
+      ],
+      "answer": "B",
+      "analysis": "JMM 保证「构造函数内对 final 字段的写入，在对象引用被其他线程看到之前完成」，从而实现 final 字段的安全发布。但这一保证的前提是构造期间 this 引用没有逃逸（如在构造函数中把 this 交给其他线程），否则保证失效。\n\n**逐项辨析**\n- **A**：错误。若构造期间 this 逃逸，其他线程可能看到未初始化完成的 final 字段。\n- **C**：错误。final 字段同样提供可见性保证（针对其初始化值）。\n- **D**：错误。final 字段的可见性保证无需配合 synchronized。",
+      "keyPoints": [
+        "原子性、可见性、有序性",
+        "教材依据：第12章 Java内存模型与线程",
+        "final 字段在构造完成后对其他线程可见，但前提是构造过程中 this 引用没有逃逸"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-005",
+      "title": "线程在等待 synchronized 锁时处于什么状态？线程调用 Object.wait() 后处于什么状态？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java线程状态与调度",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java线程状态与调度"
+      ],
+      "question": "线程在等待 synchronized 锁时处于什么状态？线程调用 Object.wait() 后处于什么状态？",
+      "options": [
+        {
+          "key": "A",
+          "text": "BLOCKED；WAITING"
+        },
+        {
+          "key": "B",
+          "text": "WAITING；BLOCKED"
+        },
+        {
+          "key": "C",
+          "text": "BLOCKED；BLOCKED"
+        },
+        {
+          "key": "D",
+          "text": "TIMED_WAITING；WAITING"
+        }
+      ],
+      "answer": "A",
+      "analysis": "Java 线程状态中，BLOCKED 特指线程在等待获取 synchronized 监视器锁；调用 Object.wait()（无超时）、Thread.join()、LockSupport.park() 会进入 WAITING；带超时的 wait/sleep/join 进入 TIMED_WAITING。\n\n**逐项辨析**\n- **B**：顺序相反。\n- **C**：错误。wait() 进入的是 WAITING 而非 BLOCKED。\n- **D**：错误。无超时的 wait() 是 WAITING；带超时的才是 TIMED_WAITING。",
+      "keyPoints": [
+        "Java线程状态与调度",
+        "教材依据：第12章 Java内存模型与线程",
+        "BLOCKED；WAITING"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-017",
+      "title": "下列关于Java内存模型与八种操作的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java内存模型与八种操作",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java内存模型与八种操作"
+      ],
+      "question": "下列关于Java内存模型与八种操作的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "工作内存中的变量修改必须同步回主内存才对其他线程可见"
+        },
+        {
+          "key": "B",
+          "text": "Java 内存模型一共定义了十种内存操作"
+        },
+        {
+          "key": "C",
+          "text": "只要线程修改了变量，其他线程立即能看到变化"
+        },
+        {
+          "key": "D",
+          "text": "每个线程拥有自己的工作内存，保存变量的主内存副本"
+        },
+        {
+          "key": "E",
+          "text": "Java 内存模型定义了 lock、unlock、read、load、use、assign、store、write 八种操作"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。可见性机制；工作内存概念；八种内存操作。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：可见性机制\n- **B**：错误表述：共八种\n- **C**：错误表述：可见性需保证\n- **D**：正确表述：工作内存概念\n- **E**：正确表述：八种内存操作",
+      "keyPoints": [
+        "Java内存模型与八种操作",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.1、12.3.2",
+        "工作内存中的变量修改必须同步回主内存才对其他线程可见",
+        "每个线程拥有自己的工作内存，保存变量的主内存副本",
+        "Java 内存模型定义了 lock、unlock、read、load、use、assign、store、write..."
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-032",
+      "title": "下列关于volatile语义与内存屏障的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "volatile语义与内存屏障",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "volatile语义与内存屏障"
+      ],
+      "question": "下列关于volatile语义与内存屏障的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "volatile 适合作为状态标志位使用"
+        },
+        {
+          "key": "B",
+          "text": "volatile 会禁止所有指令重排序"
+        },
+        {
+          "key": "C",
+          "text": "volatile 变量的读写性能与普通变量完全相同"
+        },
+        {
+          "key": "D",
+          "text": "volatile 写操作会立即同步到主内存，读操作会从主内存重新加载"
+        },
+        {
+          "key": "E",
+          "text": "volatile 可以禁止指令重排序优化"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。典型应用场景；volatile 读写规则；volatile 有序性。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：典型应用场景\n- **B**：错误表述：只禁止特定类型重排序\n- **C**：错误表述：有额外开销\n- **D**：正确表述：volatile 读写规则\n- **E**：正确表述：volatile 有序性",
+      "keyPoints": [
+        "volatile语义与内存屏障",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.3",
+        "volatile 适合作为状态标志位使用",
+        "volatile 写操作会立即同步到主内存，读操作会从主内存重新加载",
+        "volatile 可以禁止指令重排序优化"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-047",
+      "title": "下列关于原子性、可见性、有序性的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "原子性、可见性、有序性",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "原子性、可见性、有序性"
+      ],
+      "question": "下列关于原子性、可见性、有序性的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "synchronized 同时保证原子性、可见性与有序性"
+        },
+        {
+          "key": "B",
+          "text": "可见性问题只会在多核 CPU 上出现"
+        },
+        {
+          "key": "C",
+          "text": "synchronized 只保证原子性，不保证可见性"
+        },
+        {
+          "key": "D",
+          "text": "可见性指一个线程修改后的结果能被其他线程及时看到"
+        },
+        {
+          "key": "E",
+          "text": "有序性指程序执行顺序按代码书写顺序进行"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。synchronized 三大特性；可见性定义；有序性定义。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：synchronized 三大特性\n- **B**：错误表述：也是内存模型的抽象问题\n- **C**：错误表述：三者都保证\n- **D**：正确表述：可见性定义\n- **E**：正确表述：有序性定义",
+      "keyPoints": [
+        "原子性、可见性、有序性",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.5",
+        "synchronized 同时保证原子性、可见性与有序性",
+        "可见性指一个线程修改后的结果能被其他线程及时看到",
+        "有序性指程序执行顺序按代码书写顺序进行"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-077",
+      "title": "下列关于Java线程状态与调度的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java线程状态与调度",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java线程状态与调度"
+      ],
+      "question": "下列关于Java线程状态与调度的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "BLOCKED 状态表示线程在等待监视器锁"
+        },
+        {
+          "key": "B",
+          "text": "设置更高优先级一定能保证线程优先获得 CPU 时间"
+        },
+        {
+          "key": "C",
+          "text": "WAITING 状态的线程会在指定时间后自动唤醒"
+        },
+        {
+          "key": "D",
+          "text": "Java 线程调度采用抢占式调度方式"
+        },
+        {
+          "key": "E",
+          "text": "线程优先级在 Java 中不能作为可靠的线程调度依据"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。BLOCKED 含义；调度方式；优先级不可靠。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：BLOCKED 含义\n- **B**：错误表述：不可靠\n- **C**：错误表述：是 TIMED_WAITING\n- **D**：正确表述：调度方式\n- **E**：正确表述：优先级不可靠",
+      "keyPoints": [
+        "Java线程状态与调度",
+        "教材依据：第12章 Java内存模型与线程 · 12.4",
+        "BLOCKED 状态表示线程在等待监视器锁",
+        "Java 线程调度采用抢占式调度方式",
+        "线程优先级在 Java 中不能作为可靠的线程调度依据"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-085",
+      "title": "下列有关long/double特殊规则与内存屏障的说法，哪一项是正确的？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "long/double特殊规则与内存屏障",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "long/double特殊规则与内存屏障"
+      ],
+      "question": "下列有关long/double特殊规则与内存屏障的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "内存屏障只有 StoreLoad 一种"
+        },
+        {
+          "key": "B",
+          "text": "x86 架构上 volatile 写通常生成带 Lock 前缀的指令"
+        },
+        {
+          "key": "C",
+          "text": "内存屏障的作用是提升 CPU 缓存命中率"
+        },
+        {
+          "key": "D",
+          "text": "所有 JVM 实现都必须保证 64 位非 volatile long 读写的原子性"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。硬件实现。其余选项与《深入理解Java虚拟机（第3版）》第12章 Java内存模型与线程 · 12.3.4、12.3.3的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：共四类\n- **B**：正确表述：硬件实现\n- **C**：错误表述：作用是禁止重排序\n- **D**：错误表述：规范允许非原子",
+      "keyPoints": [
+        "long/double特殊规则与内存屏障",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.4、12.3.3",
+        "x86 架构上 volatile 写通常生成带 Lock 前缀的指令"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-092",
+      "title": "下列关于long/double特殊规则与内存屏障的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "long/double特殊规则与内存屏障",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "long/double特殊规则与内存屏障"
+      ],
+      "question": "下列关于long/double特殊规则与内存屏障的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "StoreLoad 屏障通常是开销最大的内存屏障"
+        },
+        {
+          "key": "B",
+          "text": "LoadLoad 屏障的开销一定大于 StoreLoad"
+        },
+        {
+          "key": "C",
+          "text": "volatile 读前后不需要任何内存屏障"
+        },
+        {
+          "key": "D",
+          "text": "现代主流 JVM 实现通常把 64 位读写实现为原子操作"
+        },
+        {
+          "key": "E",
+          "text": "内存屏障分为 LoadLoad、LoadStore、StoreStore 与 StoreLoad 四类"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。StoreLoad 开销；实现现状；屏障分类。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：StoreLoad 开销\n- **B**：错误表述：StoreLoad 最大\n- **C**：错误表述：需要读屏障\n- **D**：正确表述：实现现状\n- **E**：正确表述：屏障分类",
+      "keyPoints": [
+        "long/double特殊规则与内存屏障",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.4、12.3.3",
+        "StoreLoad 屏障通常是开销最大的内存屏障",
+        "现代主流 JVM 实现通常把 64 位读写实现为原子操作",
+        "内存屏障分为 LoadLoad、LoadStore、StoreStore 与 StoreLoad 四类"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-100",
+      "title": "下列有关Java与协程的说法，哪一项是正确的？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java与协程",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java与协程"
+      ],
+      "question": "下列有关Java与协程的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "协程由操作系统内核直接调度"
+        },
+        {
+          "key": "B",
+          "text": "虚拟线程的创建成本高于传统平台线程"
+        },
+        {
+          "key": "C",
+          "text": "虚拟线程适合 I/O 密集型高并发场景"
+        },
+        {
+          "key": "D",
+          "text": "虚拟线程需要为每个线程分配一个独占的内核线程"
+        }
+      ],
+      "answer": "C",
+      "analysis": "正确选项为 C。适用场景。其余选项与《深入理解Java虚拟机（第3版）》第12章 Java内存模型与线程 · 12.5的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：由用户态调度\n- **B**：错误表述：成本更低\n- **C**：正确表述：适用场景\n- **D**：错误表述：共享载体线程",
+      "keyPoints": [
+        "Java与协程",
+        "教材依据：第12章 Java内存模型与线程 · 12.5",
+        "虚拟线程适合 I/O 密集型高并发场景"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-107",
+      "title": "下列关于Java与协程的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "Java与协程",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java与协程"
+      ],
+      "question": "下列关于Java与协程的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "虚拟线程由 JVM 调度并挂载在少量平台线程上"
+        },
+        {
+          "key": "B",
+          "text": "虚拟线程在 JDK 8 中就已经正式可用"
+        },
+        {
+          "key": "C",
+          "text": "协程可以显著提升 CPU 密集型任务的计算速度"
+        },
+        {
+          "key": "D",
+          "text": "协程的切换成本通常低于内核线程"
+        },
+        {
+          "key": "E",
+          "text": "Java 的虚拟线程在 JDK 21 中成为正式特性"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。虚拟线程调度；协程优势；虚拟线程版本。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：虚拟线程调度\n- **B**：错误表述：JDK 21 正式\n- **C**：错误表述：适合 I/O 等待\n- **D**：正确表述：协程优势\n- **E**：正确表述：虚拟线程版本",
+      "keyPoints": [
+        "Java与协程",
+        "教材依据：第12章 Java内存模型与线程 · 12.5",
+        "虚拟线程由 JVM 调度并挂载在少量平台线程上",
+        "协程的切换成本通常低于内核线程",
+        "Java 的虚拟线程在 JDK 21 中成为正式特性"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch12-112",
+      "title": "经典的双重检查锁定单例中，如果 instance 变量没有用 volatile 修饰，主要风险是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "先行发生原则（happen-before）",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "先行发生原则（happen-before）"
+      ],
+      "question": "经典的双重检查锁定单例中，如果 instance 变量没有用 volatile 修饰，主要风险是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象一定会被重复创建多个实例"
+        },
+        {
+          "key": "B",
+          "text": "指令重排序可能导致其他线程拿到「初始化未完成」的对象"
+        },
+        {
+          "key": "C",
+          "text": "synchronized 关键字会失效"
+        },
+        {
+          "key": "D",
+          "text": "编译器会直接报错无法通过编译"
+        }
+      ],
+      "answer": "B",
+      "analysis": "在 DCL 中，new 操作可分为分配内存、初始化、赋值三步，可能被重排序。没有 volatile 禁止重排序时，其他线程可能读到已赋值但尚未初始化完成的对象。这是 volatile 禁止指令重排序的典型应用。\n\n**逐项辨析**\n- **A**：synchronized 仍能保证只创建一个实例。\n- **C**：synchronized 不会失效。\n- **D**：代码可以正常编译。",
+      "keyPoints": [
+        "先行发生原则（happen-before）",
+        "教材依据：第12章 Java内存模型与线程 · 12.3.3、12.3.6",
+        "指令重排序可能导致其他线程拿到「初始化未完成」的对象"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

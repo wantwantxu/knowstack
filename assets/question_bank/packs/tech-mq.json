@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-mq",
+  "name": "消息中间件",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-mq-001",
+      "title": "为什么使用消息队列？有哪些典型场景",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "消息队列作用",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "消息队列作用"
+      ],
+      "question": "为什么使用消息队列？有哪些典型场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "使用消息队列（MQ）的核心目的是**解耦、异步、削峰填谷**。\n\n- **解耦**：生产者只把消息投递到 MQ，无需知道有哪些消费者、消费者是否在线。新增消费者不需要改生产者代码。\n- **异步**：把非核心、耗时的操作（发短信、写日志、通知）放到消费者异步执行，缩短主流程响应时间。\n- **削峰填谷**：突发流量先写入 MQ，消费者按自身能力平稳消费，避免瞬时高峰压垮数据库。\n\n**典型场景**：订单创建后通知库存/优惠券/物流；日志采集（Kafka）；秒杀削峰；事件驱动架构；数据管道与流处理。\n\n**代价**：引入复杂度——消息丢失、重复消费、顺序性、最终一致性、运维成本等问题都需要处理。",
+      "analysis": "面试高频。记住三个关键词：解耦、异步、削峰。同时要能主动说出引入 MQ 带来的副作用，体现权衡思维。",
+      "keyPoints": [
+        "解耦/异步/削峰填谷",
+        "事件驱动与日志采集",
+        "代价：丢失/重复/顺序/一致性"
+      ]
+    },
+    {
+      "id": "tech-mq-002",
+      "title": "RabbitMQ 的核心概念有哪些？消息是如何流转的",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "RabbitMQ 核心概念",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "RabbitMQ 核心概念"
+      ],
+      "question": "RabbitMQ 的核心概念有哪些？消息是如何流转的",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**核心概念**：\n- **Producer**：生产者，投递消息。\n- **Broker**：RabbitMQ 服务实例。\n- **Virtual Host**：虚拟主机，逻辑隔离，类似命名空间。\n- **Exchange（交换机）**：接收生产者消息，按路由规则转发到队列。\n- **Queue**：存储消息的队列。\n- **Binding**：Exchange 与 Queue 之间的绑定关系，带 Routing Key。\n- **Consumer**：消费者，从队列取消息。\n\n**流转**：Producer → Exchange →（按 routing key 与 binding 匹配）→ Queue → Consumer。\n\n注意：RabbitMQ 生产者**不直接投递到队列**，必须经过 Exchange；这是它与 Kafka 的重要区别。",
+      "analysis": "强调\"消息先到 Exchange 再到 Queue\"，这是 RabbitMQ 与 Kafka（直接写 Topic/Partition）的本质差异。",
+      "keyPoints": [
+        "Producer→Exchange→Queue→Consumer",
+        "Virtual Host 做隔离",
+        "Binding + Routing Key 决定路由"
+      ]
+    },
+    {
+      "id": "tech-mq-003",
+      "title": "RabbitMQ 中，哪种 Exchange 会忽略 Routing Key，把消息广播到所有绑定的队列",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "RabbitMQ 交换机类型",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "RabbitMQ 交换机类型"
+      ],
+      "question": "RabbitMQ 中，哪种 Exchange 会忽略 Routing Key，把消息广播到所有绑定的队列",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "direct"
+        },
+        {
+          "key": "B",
+          "text": "fanout"
+        },
+        {
+          "key": "C",
+          "text": "topic"
+        },
+        {
+          "key": "D",
+          "text": "headers"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**fanout** 交换机不检查 routing key，把消息广播到所有绑定的队列，速度最快。\n- A 错：direct 按 routing key **完全匹配**路由。\n- C 错：topic 按 routing key **模式匹配**（`*` 匹配一个单词，`#` 匹配零或多个单词）。\n- D 错：headers 按消息头（headers 属性）匹配，较少使用。\n\n补充：还有 default exchange（空名 direct，routing key 即队列名）。",
+      "keyPoints": [
+        "fanout=广播忽略routingkey",
+        "direct=精确匹配",
+        "topic=模式匹配 *与#"
+      ]
+    },
+    {
+      "id": "tech-mq-004",
+      "title": "Kafka 的架构由哪些部分组成？Topic、Partition、Consumer Group 的关系是什么",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "Kafka 架构",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "消息中间件",
+        "Kafka 架构"
+      ],
+      "question": "Kafka 的架构由哪些部分组成？Topic、Partition、Consumer Group 的关系是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**核心组成**：\n- **Producer**：生产消息。\n- **Broker**：Kafka 服务器节点，一个集群由多个 Broker 组成。\n- **Topic**：消息的逻辑分类（主题）。\n- **Partition**：Topic 的物理分片，每个 Partition 是一个**有序、不可变**的追加日志，分布在不同 Broker 上。\n- **Consumer Group**：消费者组，组内消费者共同消费一个 Topic。\n- **Offset**：消费者在 Partition 中的消费位置。\n- **Controller / KRaft**：集群元数据管理（新版本用 KRaft 取代 Zookeeper）。\n\n**关系**：一个 Topic 有多个 Partition；**同一个 Partition 在同一时刻只能被同一 Consumer Group 中的一个消费者消费**（保证组内分区内有序）；不同 Consumer Group 之间互不影响，各自维护 offset。\n\n**存储**：Partition 分为多个 Segment（`.log` + `.index`），支持顺序写磁盘，性能高。",
+      "analysis": "Kafka 面试必考。核心结论：分区是并行度单位；组内一个分区只归一个消费者；不同组独立消费。",
+      "keyPoints": [
+        "Topic→多个Partition",
+        "组内分区独占消费",
+        "Offset 由消费者维护",
+        "顺序写磁盘性能高"
+      ],
+      "interviewAnswer": "**一句话回答**：核心组成**：\n- **Producer**：生产消息。\n\n**展开要点**：\n1. Topic→多个Partition\n2. 组内分区独占消费\n3. Offset 由消费者维护\n4. 顺序写磁盘性能高\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-mq-005",
+      "title": "关于 Kafka 消费者组（Consumer Group），下列说法正确的是",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "Kafka 消费者组",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "Kafka 消费者组"
+      ],
+      "question": "关于 Kafka 消费者组（Consumer Group），下列说法正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "同一消费者组内，多个消费者可以同时消费同一个分区以提升吞吐"
+        },
+        {
+          "key": "B",
+          "text": "同一分区在同一时刻只能被同一消费者组中的一个消费者消费"
+        },
+        {
+          "key": "C",
+          "text": "消费者组的 offset 由 Broker 强制指定，消费者不能修改"
+        },
+        {
+          "key": "D",
+          "text": "一个 Topic 只能被一个消费者组消费"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：这是 Kafka 实现**分区内有序**的关键约束。\n- A 错：同组内一个分区只能被一个消费者消费；想提升吞吐应增加**分区数**。\n- C 错：offset 由消费者提交（可自动/手动），也可通过 `kafka-consumer-groups.sh` 重置。\n- D 错：多个消费者组可独立消费同一 Topic，各自维护 offset（发布/订阅语义）。",
+      "keyPoints": [
+        "分区独占",
+        "消费者数>分区数会空闲",
+        "多组独立消费",
+        "offset可提交与重置"
+      ]
+    },
+    {
+      "id": "tech-mq-006",
+      "title": "RocketMQ 的核心架构组件有哪些？与 Kafka 有何主要区别",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "RocketMQ 架构",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "RocketMQ 架构"
+      ],
+      "question": "RocketMQ 的核心架构组件有哪些？与 Kafka 有何主要区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**核心组件**：\n- **NameServer**：轻量级的元数据/路由注册中心，无状态、节点间互不通信（对比 Kafka 依赖 Controller/ZK）。\n- **Broker**：消息存储与转发节点，分 Master/Slave。\n- **Producer / Consumer**：支持生产组、消费组。\n- **Topic / MessageQueue**：一个 Topic 在多个 Broker 上 distributed 为多个 MessageQueue（类似 Kafka 分区）。\n\n**与 Kafka 的主要区别**：\n- 路由中心：RocketMQ 用 NameServer（简单、无选举），Kafka 新版用 KRaft、旧版用 Zookeeper。\n- 事务消息：RocketMQ 原生支持**事务消息**（半消息 + 本地事务回查），Kafka 靠事务 API 实现较复杂。\n- 延迟消息：RocketMQ 支持**指定延迟级别**，Kafka 需自行实现。\n- 顺序消息：RocketMQ 支持分区顺序（MessageQueueSelector）与全局顺序。\n- 语言与生态：Kafka 生态（流处理）更强，RocketMQ 在电商/交易场景的可靠性特性更丰富。",
+      "analysis": "对比类问题要能说出\"路由中心、事务消息、延迟消息\"三个关键差异点。",
+      "keyPoints": [
+        "NameServer 无状态",
+        "原生事务消息",
+        "延迟消息级别",
+        "对比Kafka流处理生态"
+      ]
+    },
+    {
+      "id": "tech-mq-007",
+      "title": "队列模型（RabbitMQ）与发布订阅模型（Kafka）有什么区别",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "消息模型对比",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "消息模型对比"
+      ],
+      "question": "队列模型（RabbitMQ）与发布订阅模型（Kafka）有什么区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**队列模型（Queue）**：\n- 消息投递到队列，多个消费者竞争消费，**一条消息只被一个消费者消费**（点对点）。\n- 适合任务分发、工作队列场景。\n\n**发布/订阅模型（Topic）**：\n- 消息发布到 Topic，多个订阅者**各自收到一份完整消息**。\n- Kafka 用 Consumer Group 统一两种模型：\n  - 组内 = 队列模型（竞争消费，一条消息只给组内一个消费者）；\n  - 组间 = 发布订阅（每个组都收到全量）。\n\n**RabbitMQ** 通过不同类型的 Exchange（fanout/topic/direct）实现发布订阅；**Kafka** 天然基于 Topic + 分区日志模型。",
+      "analysis": "Kafka 用消费者组统一了队列与发布订阅两种模型，这是常被追问的点。",
+      "keyPoints": [
+        "队列=点对点",
+        "发布订阅=多副本",
+        "Kafka用消费者组统一",
+        "RabbitMQ靠Exchange类型"
+      ]
+    },
+    {
+      "id": "tech-mq-008",
+      "title": "Apache Pulsar 的架构有什么特点？它与 Kafka 的核心差异是什么",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "Pulsar 架构",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 2,
+      "tags": [
+        "消息中间件",
+        "Pulsar 架构"
+      ],
+      "question": "Apache Pulsar 的架构有什么特点？它与 Kafka 的核心差异是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**Pulsar 特点**：\n- **存算分离**：Broker（无状态计算层）+ Apache BookKeeper（分布式存储层），扩容计算与存储互不影响。\n- **分层存储**：冷数据自动下沉到对象存储（S3 等），降低成本。\n- **多租户**：原生支持租户、命名空间隔离。\n- **统一模型**：同时支持队列（Shared/Key_Shared订阅）和流（Exclusive/Failover订阅）语义。\n- **Geo 复制**：原生跨地域复制。\n\n**与 Kafka 的核心差异**：Kafka 是**存算一体**（Broker 本地磁盘存储分区），扩容需要数据迁移（rebalance）；Pulsar 存算分离，扩容更灵活但架构更复杂、组件更多（Broker/BookKeeper/Zookeeper）。",
+      "analysis": "Pulsar 属于加分项。抓住\"存算分离 + BookKeeper + 分层存储\"三个关键词即可。",
+      "keyPoints": [
+        "存算分离",
+        "BookKeeper 存储",
+        "分层存储降成本",
+        "多租户/Geo复制"
+      ]
+    },
+    {
+      "id": "tech-mq-009",
+      "title": "消息可能在哪些环节丢失？如何保证消息不丢失",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "消息丢失",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "消息中间件",
+        "消息丢失"
+      ],
+      "question": "消息可能在哪些环节丢失？如何保证消息不丢失",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "消息丢失可能发生在**三个阶段**：\n\n**1. 生产阶段**（Producer → Broker）\n- RabbitMQ：开启 **publisher confirm**（生产者确认）/ 事务机制。\n- Kafka：`acks=all` + `min.insync.replicas>=2` + 重试（`retries`）+ 幂等生产者。\n\n**2. 存储阶段**（Broker）\n- RabbitMQ：队列/交换机/消息设置**持久化**（durable），消息投递模式设为 persistent。\n- Kafka：副本机制（replication.factor>1），**刷盘策略**，关闭 `unclean.leader.election`。\n- 注意：RabbitMQ 仅持久化队列不够，消息本身也要持久化；且写入后未刷盘宕机仍可能丢（可用镜像队列/Quorum Queue）。\n\n**3. 消费阶段**（Broker → Consumer）\n- 关闭**自动 ACK**，改为业务处理成功后**手动 ACK**。\n- Kafka 关闭 `enable.auto.commit`，手动提交 offset。\n- 处理失败要重试或投递到死信队列，不能直接 ACK。",
+      "analysis": "三段论是标准答法：生产确认、存储持久化+副本、消费手动ACK。要能说出具体配置参数。",
+      "keyPoints": [
+        "生产:confirm/acks=all",
+        "存储:持久化+副本",
+        "消费:手动ACK",
+        "失败重试/死信"
+      ],
+      "interviewAnswer": "**一句话回答**：消息丢失可能发生在**三个阶段**：\n\n**1. 生产阶段**（Producer → Broker）\n- RabbitMQ：开启 **publisher confirm**（生产者确认）/ 事务机制。\n\n**展开要点**：\n1. 生产:confirm/acks=all\n2. 存储:持久化+副本\n3. 消费:手动ACK\n4. 失败重试/死信\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-mq-010",
+      "title": "为什么会出现消息重复消费？如何保证消费幂等",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "重复消费与幂等",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "消息中间件",
+        "重复消费与幂等"
+      ],
+      "question": "为什么会出现消息重复消费？如何保证消费幂等",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**重复原因**：\n- 网络抖动导致 ACK 丢失，Broker 重投。\n- 消费者处理成功但宕机，offset 未提交，重启后重投。\n- 生产者重试（如未收到 confirm 而重发）。\n\n**幂等方案**：\n- **全局唯一消息 ID**：生产者为每条消息生成唯一 ID，消费者用 Redis `SETNX` 或数据库唯一索引去重，处理前先判断是否已消费。\n- **数据库唯一键约束**：利用业务主键/唯一索引，重复插入会失败（如订单号唯一）。\n- **状态机/条件更新**：`UPDATE ... WHERE status=预期状态`，只有状态匹配才处理（CAS 思想）。\n- **去重表**：记录已处理的消息 ID，与业务处理在**同一事务**中提交，保证原子性。\n- 数据库天然幂等操作：按主键查、按唯一键删。\n\n**关键点**：去重判断与业务处理必须**原子化**，否则并发下仍可能重复。",
+      "analysis": "重复消费不可避免（至少一次投递语义），重点是业务幂等。要强调\"去重与业务在同一事务\"。",
+      "keyPoints": [
+        "重复因ACK丢失/重试",
+        "唯一消息ID+SETNX",
+        "唯一键/状态机/去重表",
+        "去重与业务同事务"
+      ],
+      "interviewAnswer": "**一句话回答**：重复原因**：\n- 网络抖动导致 ACK 丢失，Broker 重投。\n\n**展开要点**：\n1. 重复因ACK丢失/重试\n2. 唯一消息ID+SETNX\n3. 唯一键/状态机/去重表\n4. 去重与业务同事务\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-mq-011",
+      "title": "如何保证消息的顺序性？局部有序与全局有序有何区别",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "消息顺序性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "消息顺序性"
+      ],
+      "question": "如何保证消息的顺序性？局部有序与全局有序有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**顺序性保证**：\n\n**RabbitMQ**：单个队列天然 FIFO，但多个消费者并发消费会乱序。方案：\n- 把需要顺序的消息发到**同一个队列**，用**单一消费者**消费；\n- 或对消息按 key 分组，同一 key 路由到同一队列（类似分区）。\n\n**Kafka**：\n- **分区内有序**：同一 Partition 内消息有序。把同一业务 key（如订单 ID）的消息发到**同一 Partition**（指定 key 或自定义分区器），且分区内单消费者顺序处理。\n- **全局有序**：只能设置 **1 个 Partition**（牺牲并发度）。\n\n**注意**：一旦引入**失败重试**或**并发消费**，顺序可能被破坏——重试消息应保证仍进入同一分区/队列；消费端可用内存队列按 key 分发 + 单线程处理。\n\n**结论**：多数业务只需**局部有序**（同一订单、同一用户内有序），通过\"业务 key 分区 + 分区内串行\"实现。",
+      "analysis": "顺序性的核心是\"业务 key 分区 + 分区内单线程\"。全局有序=单分区，代价是低吞吐。",
+      "keyPoints": [
+        "分区内有序",
+        "业务key定分区",
+        "全局有序=单分区",
+        "重试不破坏顺序"
+      ]
+    },
+    {
+      "id": "tech-mq-012",
+      "title": "Kafka 生产者 acks 参数，哪个设置可靠性最高（牺牲吞吐）",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "Kafka acks",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "Kafka acks"
+      ],
+      "question": "Kafka 生产者 acks 参数，哪个设置可靠性最高（牺牲吞吐）",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "acks=0"
+        },
+        {
+          "key": "B",
+          "text": "acks=1"
+        },
+        {
+          "key": "C",
+          "text": "acks=all"
+        },
+        {
+          "key": "D",
+          "text": "acks=-1 表示不确认"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：`acks=all`（等价于 `-1`）要求所有 ISR 副本都确认写入，可靠性最高，延迟也最高。\n- A 错：`acks=0` 不等待任何确认，吞吐最高但可能丢消息。\n- B 错：`acks=1` 只要 Leader 确认，Leader 宕机且副本未同步时会丢消息。\n- D 错：`acks=-1` 等价于 `all`，不是\"不确认\"。\n\n补充：应配合 `min.insync.replicas>=2` 使用，否则 ISR 只有 Leader 时 `acks=all` 退化为 `acks=1`。",
+      "keyPoints": [
+        "acks=all最可靠",
+        "acks=0最快易丢",
+        "配合min.insync.replicas",
+        "-1等价all"
+      ]
+    },
+    {
+      "id": "tech-mq-013",
+      "title": "下列关于消息可靠性的说法，正确的有哪些",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "可靠性多选题",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "可靠性多选题"
+      ],
+      "question": "下列关于消息可靠性的说法，正确的有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "RabbitMQ 开启 publisher confirm 可确认消息是否到达 Broker"
+        },
+        {
+          "key": "B",
+          "text": "消费者使用自动 ACK 更可靠，能避免消息丢失"
+        },
+        {
+          "key": "C",
+          "text": "Kafka 的 acks=all 配合 min.insync.replicas 可提升可靠性"
+        },
+        {
+          "key": "D",
+          "text": "消费失败直接 ACK 会造成消息丢失"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "analysis": "- A 对：publisher confirm 是 RabbitMQ 的生产者确认机制。\n- B 错：自动 ACK 在业务处理失败时消息已被确认，会**丢消息**；应改为手动 ACK。\n- C 对：两者配合避免 ISR 退化的丢消息风险。\n- D 对：失败还 ACK，Broker 认为消费成功，消息无法重试，确实丢失。",
+      "keyPoints": [
+        "自动ACK易丢消息",
+        "confirm/acks=all提升可靠",
+        "失败不ACK或进死信"
+      ]
+    },
+    {
+      "id": "tech-mq-014",
+      "title": "RabbitMQ 如何实现消息持久化？仅持久化队列够吗",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "RabbitMQ 持久化",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "RabbitMQ 持久化"
+      ],
+      "question": "RabbitMQ 如何实现消息持久化？仅持久化队列够吗",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**不够。** RabbitMQ 要实现消息持久化需三要素同时满足：\n\n1. **Exchange 持久化**：声明时 `durable=true`。\n2. **Queue 持久化**：声明时 `durable=true`。\n3. **Message 持久化**：发布时 `delivery_mode=2`（persistent）。\n\n只持久化队列，消息本身仍是瞬时的，Broker 重启后消息丢失。\n\n**更深一层**：即使都持久化，消息写入后若未刷盘就宕机，仍可能丢失。解决方案：\n- 使用 **Quorum Queue**（仲裁队列，基于 Raft，替代老的镜像队列）；\n- 等待 confirm 后再认为写入成功；\n- 权衡性能：强制刷盘（`fsync`）降低吞吐。\n\n**结论**：持久化是\"尽力而为\"，配合生产者 confirm + 消费者手动 ACK + 集群副本，才能构建高可靠链路。",
+      "analysis": "常考陷阱：\"设了 durable=true 就不丢消息\"是错的。要答出三要素和刷盘的局限。",
+      "keyPoints": [
+        "Exchange/Queue/Message 三持久化",
+        "delivery_mode=2",
+        "Quorum Queue 副本",
+        "confirm+手动ACK"
+      ]
+    },
+    {
+      "id": "tech-mq-015",
+      "title": "消息中间件本身天然保证 Exactly-Once（恰好一次）投递，业务无需做任何处理",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "Exactly-Once",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "Exactly-Once"
+      ],
+      "question": "消息中间件本身天然保证 Exactly-Once（恰好一次）投递，业务无需做任何处理",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "错误。主流 MQ 默认提供的是 **At-Least-Once（至少一次）**或 **At-Most-Once（至多一次）**语义：\n- Kafka 支持幂等生产者和事务，可实现**流处理层面**的 Exactly-Once；\n- RabbitMQ 不提供端到端 Exactly-Once。\n\n真正的业务 Exactly-Once 通常需要**业务层幂等**（唯一 ID/去重表/状态机）配合，且去重与业务处理要在同一事务中，才能保证效果上\"恰好一次\"。",
+      "keyPoints": [
+        "Exactly-Once",
+        "核心考点"
+      ]
+    },
+    {
+      "id": "tech-mq-016",
+      "title": "线上出现消息积压（消费跟不上生产）如何处理",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "消息积压",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "消息积压"
+      ],
+      "question": "线上出现消息积压（消费跟不上生产）如何处理",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**排查**：先定位是生产突增、消费变慢（下游 DB 慢、消费逻辑重），还是消费者挂了。\n\n**应急处理**：\n1. **扩容消费者**：增加消费者实例数（不超过分区数/队列数），提升并发。\n2. **扩容分区**：Kafka 增加 Topic 分区数（会触发重平衡，需评估）。\n3. **临时绕过**：把积压消息**转发到新 Topic**，用更多消费者\"暴力\"消费，原业务慢慢处理。\n4. **优化消费逻辑**：批量消费、批量写库、异步化处理、去掉非必要调用。\n5. **限流生产者**：必要时对生产端降级/限流，从源头减量。\n6. **跳过非关键消息**：对可丢失的消息（如日志）直接重置 offset 跳过。\n\n**事后**：监控 lag（消费延迟）设置告警，容量规划，消费幂等保证扩容安全。\n\n**注意**：扩容消费者时若消费逻辑非幂等，重复处理风险上升，务必先确认幂等。",
+      "analysis": "积压处理的核心思路：\"扩消费端 + 临时 Topics 分流 + 优化下游 + 生产端限流\"。要提监控 lag。",
+      "keyPoints": [
+        "扩消费者/分区",
+        "临时Topic分流",
+        "优化消费逻辑",
+        "生产限流+监控lag"
+      ]
+    },
+    {
+      "id": "tech-mq-017",
+      "title": "什么是死信队列（DLX）？消息在哪些情况下会进入死信队列",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "死信队列",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "死信队列"
+      ],
+      "question": "什么是死信队列（DLX）？消息在哪些情况下会进入死信队列",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**死信（Dead Letter）**：消息因某种原因无法被正常消费，被投递到专门的交换机/队列（死信交换机 DLX + 死信队列 DLQ）。\n\n**进入死信的三种情况**：\n1. **消息被拒绝**：消费者 `basic.reject` / `basic.nack` 且 `requeue=false`。\n2. **消息过期**：消息或队列设置了 TTL，超时未被消费。\n3. **队列满**：队列达到最大长度（`x-max-length`），新消息被丢弃时进入死信。\n\n**典型应用**：\n- **延迟队列**：消息设置 TTL + 过期后进死信交换机，消费者监听死信队列实现延迟处理（如订单 30 分钟未支付取消）。\n- **异常隔离**：处理失败的消息进入死信队列，人工排查或专门补偿，避免阻塞主流程。\n\n**注意**：RocketMQ 用 `%DLQ%` 重试死信机制，Kafka 通常靠业务实现（重试 Topic + DLQ Topic）。",
+      "analysis": "死信三种原因要记牢：拒收、过期、队列满。延迟队列是死信队列的经典应用。",
+      "keyPoints": [
+        "拒收nack/过期TTL/队列满",
+        "DLX+DLQ",
+        "延迟队列实现",
+        "异常隔离"
+      ]
+    },
+    {
+      "id": "tech-mq-018",
+      "title": "实现延迟消息有哪些方案？各自优缺点",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "延迟消息",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "延迟消息"
+      ],
+      "question": "实现延迟消息有哪些方案？各自优缺点",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**常见方案**：\n\n1. **RabbitMQ：TTL + 死信交换机**\n   - 消息设 TTL，过期后进入 DLX，消费者监听死信队列。\n   - 缺点：队列级 TTL 会有**队头阻塞**（前面的长 TTL 消息挡住后面短 TTL 的）；要精确到每条消息需独立队列或用插件。\n\n2. **RabbitMQ：延迟消息插件**（rabbitmq-delayed-message-exchange）\n   - 支持按消息设置延迟时间，基于交换机实现，无队头阻塞。\n\n3. **RocketMQ：定时/延迟消息**\n   - 原生支持固定延迟级别（1s~2h），新版支持任意时间定时。实现：定时器扫描 + 投递到真实 Topic。\n   - 优点：简单可靠；缺点：延迟级别固定（旧版）。\n\n4. **Kafka：延迟 Topic + 时间轮**\n   - 写延迟 Topic，由定时任务/时间轮扫描到期后投递到业务 Topic。\n\n5. **Redis：ZSet（有序集合）**\n   - score = 到期时间戳，轮询 `ZRANGEBYSCORE` 取出到期任务。\n   - 简单但需自己实现可靠性与分布式。\n\n6. **数据库轮询**：扫描到期记录，简单但性能差。\n\n**选择**：RabbitMQ 场景用插件或 TTL+DLX；RocketMQ 原生最省心；Redis ZSet 适合中小规模定时任务。",
+      "analysis": "要能对比方案。关键区分：TTL+DLX 的队头阻塞问题、RocketMQ 延迟级别、Redis ZSet 轮询。",
+      "keyPoints": [
+        "TTL+DLX有队头阻塞",
+        "延迟插件更精确",
+        "RocketMQ原生延迟级别",
+        "Redis ZSet轮询"
+      ]
+    },
+    {
+      "id": "tech-mq-019",
+      "title": "RocketMQ 事务消息的原理是什么？如何解决本地事务与消息发送的一致性问题",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "事务消息",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "事务消息"
+      ],
+      "question": "RocketMQ 事务消息的原理是什么？如何解决本地事务与消息发送的一致性问题",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**要解决的问题**：本地事务执行成功但消息发送失败，或消息发出但本地事务回滚 —— 导致数据不一致。\n\n**RocketMQ 事务消息流程（两阶段提交 + 回查）**：\n1. **发送半消息（Half Message）**：消息先投递到 Broker，但对消费者**不可见**。\n2. **执行本地事务**： Producer 执行本地 DB 事务。\n3. **提交/回滚**：根据本地事务结果向 Broker 发送 Commit（消息变为可消费）或 Rollback（删除半消息）。\n4. **事务回查**：若 Producer 在第 3 步宕机，Broker 会**定时回查** Producer 本地事务状态（通过 TransactionListener.checkLocalTransaction），再决定提交或回滚。\n\n**关键点**：\n- 半消息对消费者不可见，避免本地事务未完成就被消费。\n- 回查机制保证宕机场景的一致性兜底。\n- 消费者仍需保证幂等（消息可能重复投递）。\n\n**适用**：分布式事务的最终一致性方案（如订单创建 + 扣库存通知）。",
+      "analysis": "事务消息 = 半消息 + 本地事务 + 提交/回滚 + 回查。回查机制是区别于普通两阶段的关键。",
+      "keyPoints": [
+        "半消息对消费者不可见",
+        "本地事务后提交/回滚",
+        "Broker回查兜底",
+        "消费端仍需幂等"
+      ]
+    },
+    {
+      "id": "tech-mq-020",
+      "title": "RocketMQ 事务消息中，半消息（Half Message）的状态是",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "事务消息流程",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "事务消息流程"
+      ],
+      "question": "RocketMQ 事务消息中，半消息（Half Message）的状态是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "立即对消费者可见"
+        },
+        {
+          "key": "B",
+          "text": "对消费者不可见，等待本地事务结果后再决定提交或回滚"
+        },
+        {
+          "key": "C",
+          "text": "直接丢弃"
+        },
+        {
+          "key": "D",
+          "text": "进入死信队列"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：半消息投递后存储在 Broker，但对消费者**不可见**，直到生产者根据本地事务结果发送 Commit 才变为可消费。\n- A 错：若立即可见，本地事务未完成时就被消费，会导致不一致。\n- C、D 错：半消息既不会直接丢弃也不会进死信，需等待 Commit/Rollback 或回查。\n\n补充：若长时间未确认，Broker 会发起事务回查。",
+      "keyPoints": [
+        "半消息不可见",
+        "Commit后才可消费",
+        "超时回查"
+      ]
+    },
+    {
+      "id": "tech-mq-021",
+      "title": "RabbitMQ 中，消息被消费者 basic.nack 且 requeue=true 时，会直接进入死信队列",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "死信队列判断",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "死信队列判断"
+      ],
+      "question": "RabbitMQ 中，消息被消费者 basic.nack 且 requeue=true 时，会直接进入死信队列",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "错误。消息进入死信队列的条件之一是被 `basic.reject`/`basic.nack` 且 **requeue=false**（不重新入队）。\n\n若 `requeue=true`，消息会被**重新放回原队列**，等待再次投递，不会进入死信队列。\n\n死信的三种条件：拒收且 requeue=false、TTL 过期、队列满。",
+      "keyPoints": [
+        "死信队列判断",
+        "核心考点"
+      ]
+    },
+    {
+      "id": "tech-mq-022",
+      "title": "RocketMQ 如何保证顺序消息？全局顺序与分区顺序有何区别",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "顺序消息实现",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "消息中间件",
+        "顺序消息实现"
+      ],
+      "question": "RocketMQ 如何保证顺序消息？全局顺序与分区顺序有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "RabbitMQ 3.12 / RocketMQ 5.x / Kafka 3.x",
+      "reviewStatus": "pending",
+      "answer": "**分区顺序（默认说的顺序消息）**：\n- 生产端：实现 `MessageQueueSelector`，把**同一业务 key**（如订单 ID）的消息投递到**同一个 MessageQueue**。\n- 消费端：使用 `MessageListenerOrderly`（顺序监听）， RocketMQ 对同一队列加锁，保证单线程顺序消费。\n- 特点：不同队列之间并行，吞吐较高；同一 key 内有序。\n\n**全局顺序**：\n- 把 Topic 的**读写队列数都设为 1**，所有消息进入同一队列，消费端顺序消费。\n- 特点：严格全局有序，但吞吐极低（单分区），生产环境慎用。\n\n**注意**：\n- 顺序消费时，消费失败不能简单 requeue 到队尾（会乱序），RocketMQ 会挂起该队列等待重试。\n- 异步发送消息不保证顺序，要用同步发送。",
+      "analysis": "分区顺序=同key同队列+MessageListenerOrderly；全局顺序=单队列。要提顺序消费失败的处理差异。",
+      "keyPoints": [
+        "同key同MessageQueue",
+        "MessageListenerOrderly",
+        "全局顺序=单队列",
+        "同步发送"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "RabbitMQ"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-mq-023",
+      "title": "RabbitTemplate 发送与确认的基本用法",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "RabbitTemplate",
+      "question": "Spring AMQP 中 RabbitTemplate 发送消息时如何保证到达 Broker？",
+      "answer": "使用 `rabbitTemplate.convertAndSend(exchange, routingKey, msg)`；开启 **publisher confirm** 与 **mandatory + return** 回调，区分「到 Broker」与「无法路由到队列」。消费端配合手动 ack 与幂等。",
+      "keyPoints": [
+        "convertAndSend",
+        "publisher confirm",
+        "return callback"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "Kafka"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-mq-024",
+      "title": "KafkaProducer 关键参数与发送方式",
+      "categoryId": "mq",
+      "subCategoryId": "mq-basics",
+      "knowledgePoint": "KafkaProducer",
+      "question": "KafkaProducer 发送消息时 acks、retries、幂等分别怎么理解？",
+      "answer": "- `acks=all`：所有 ISR 确认，更可靠\n- `retries`：可重试瞬时失败\n- `enable.idempotence=true`：防经纪人侧重试导致重复\n- 发送可用同步 `get()` 或异步 callback；注意线程安全——一个 producer 可多线程共享",
+      "keyPoints": [
+        "acks=all",
+        "idempotence",
+        "异步回调",
+        "Producer 线程安全"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch01",
+  "name": "JVM 教材题库 · JVM 体系与规范",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch01-001",
+      "title": "关于 Java 虚拟机规范与 JVM 实现的关系，下列说法正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java技术体系与JDK/JRE/JVM",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java技术体系与JDK/JRE/JVM"
+      ],
+      "question": "关于 Java 虚拟机规范与 JVM 实现的关系，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 虚拟机规范规定了虚拟机的具体实现方式，所有 JVM 实现必须完全一致"
+        },
+        {
+          "key": "B",
+          "text": "规范只描述虚拟机「应该做什么」，具体实现由厂商决定，HotSpot 只是其中一个实现"
+        },
+        {
+          "key": "C",
+          "text": "HotSpot 就是 Java 虚拟机的官方规范本身"
+        },
+        {
+          "key": "D",
+          "text": "不同 JVM 实现无法运行同一份 Class 文件，因此 Java 无法跨平台"
+        }
+      ],
+      "answer": "B",
+      "analysis": "《Java Virtual Machine Specification》只描述虚拟机应具备的行为，不限定实现方式。HotSpot、OpenJ9、Zing、GraalVM 都是符合规范的不同实现，它们都能运行符合规范的 Class 文件，这才是「一次编写，到处运行」的基础。\n\n**逐项辨析**\n- **A**：规范不规定实现细节，实现之间在内存布局、GC 算法上可以有很大差异。\n- **C**：HotSpot 是 Sun/Oracle 的实现产品，不是规范。\n- **D**：只要 Class 文件符合规范，任何 JVM 实现都能执行，跨平台正来源于此。",
+      "keyPoints": [
+        "Java技术体系与JDK/JRE/JVM",
+        "教材依据：第1章 走近Java",
+        "规范只描述虚拟机「应该做什么」，具体实现由厂商决定，HotSpot 只是其中一个实现"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch01-002",
+      "title": "HotSpot 虚拟机名称的由来与其执行模式密切相关，下列描述准确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java虚拟机家族与HotSpot",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java虚拟机家族与HotSpot"
+      ],
+      "question": "HotSpot 虚拟机名称的由来与其执行模式密切相关，下列描述准确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "因为它只使用即时编译器执行代码，名称来自「热点编译」"
+        },
+        {
+          "key": "B",
+          "text": "因为它能探测热点代码，采用解释器与即时编译器协同的混合模式"
+        },
+        {
+          "key": "C",
+          "text": "因为它为热点数据做了专门的内存预热"
+        },
+        {
+          "key": "D",
+          "text": "因为它只用于服务器端高性能场景"
+        }
+      ],
+      "answer": "B",
+      "analysis": "HotSpot 的「热点」指的是热点代码探测能力：程序启动时由解释器执行，同时统计方法调用与循环次数，达到阈值后由即时编译器把热点代码编译为本地机器码，兼顾启动速度与峰值性能。\n\n**逐项辨析**\n- **A**：它并非只用编译器，默认是混合模式（-Xmixed）。\n- **C**：名称与数据预热无关。\n- **D**：HotSpot 既用于客户端也用于服务端，名称不来源于此。",
+      "keyPoints": [
+        "Java虚拟机家族与HotSpot",
+        "教材依据：第1章 走近Java",
+        "因为它能探测热点代码，采用解释器与即时编译器协同的混合模式"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch01-014",
+      "title": "下列关于Java技术体系与JDK/JRE/JVM的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java技术体系与JDK/JRE/JVM",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java技术体系与JDK/JRE/JVM"
+      ],
+      "question": "下列关于Java技术体系与JDK/JRE/JVM的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Class 文件是 Java 实现平台无关性的中间载体"
+        },
+        {
+          "key": "B",
+          "text": "不同 JVM 实现无法运行同一份 Class 文件"
+        },
+        {
+          "key": "C",
+          "text": "Java 的跨平台能力依赖于源代码而非字节码"
+        },
+        {
+          "key": "D",
+          "text": "JDK 包含 JRE 以及 javac、jar、javadoc 等开发工具"
+        },
+        {
+          "key": "E",
+          "text": "Java 技术体系由语言、Class 文件、JVM、API 类库和第三方类库构成"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。字节码面向虚拟机；JDK = JRE + 工具；教材对体系的划分。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：字节码面向虚拟机\n- **B**：错误表述：遵守规范即可运行\n- **C**：错误表述：依赖 Class 文件\n- **D**：正确表述：JDK = JRE + 工具\n- **E**：正确表述：教材对体系的划分",
+      "keyPoints": [
+        "Java技术体系与JDK/JRE/JVM",
+        "教材依据：第1章 走近Java · 1.2",
+        "Class 文件是 Java 实现平台无关性的中间载体",
+        "JDK 包含 JRE 以及 javac、jar、javadoc 等开发工具",
+        "Java 技术体系由语言、Class 文件、JVM、API 类库和第三方类库构成"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch01-029",
+      "title": "下列关于Java虚拟机家族与HotSpot的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java虚拟机家族与HotSpot",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java虚拟机家族与HotSpot"
+      ],
+      "question": "下列关于Java虚拟机家族与HotSpot的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "OpenJ9 是 IBM 贡献的 Java 虚拟机实现"
+        },
+        {
+          "key": "B",
+          "text": "JRockit 是由微软公司开发的虚拟机"
+        },
+        {
+          "key": "C",
+          "text": "HotSpot 只包含解释器，不包含即时编译器"
+        },
+        {
+          "key": "D",
+          "text": "HotSpot 默认采用解释器与即时编译器协同的混合模式"
+        },
+        {
+          "key": "E",
+          "text": "-Xint 强制纯解释执行，-Xcomp 强制纯编译执行"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。虚拟机家族成员；-Xmixed 为默认模式；执行模式参数作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：虚拟机家族成员\n- **B**：错误表述：JRockit 来自 BEA\n- **C**：错误表述：两者协同工作\n- **D**：正确表述：-Xmixed 为默认模式\n- **E**：正确表述：执行模式参数作用",
+      "keyPoints": [
+        "Java虚拟机家族与HotSpot",
+        "教材依据：第1章 走近Java · 1.4",
+        "OpenJ9 是 IBM 贡献的 Java 虚拟机实现",
+        "HotSpot 默认采用解释器与即时编译器协同的混合模式",
+        "-Xint 强制纯解释执行，-Xcomp 强制纯编译执行"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch01-037",
+      "title": "下列有关Java发展史与版本演进的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java发展史与版本演进",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java发展史与版本演进"
+      ],
+      "question": "下列有关Java发展史与版本演进的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "元空间在 Java 7 中就已经取代永久代"
+        },
+        {
+          "key": "B",
+          "text": "Java 21 将虚拟线程转为正式特性"
+        },
+        {
+          "key": "C",
+          "text": "Java 9 是最新的长期支持版本且与 Java 8 完全二进制兼容"
+        },
+        {
+          "key": "D",
+          "text": "Java 8 之后的版本号是 1.9"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。虚拟线程正式可用。其余选项与《深入理解Java虚拟机（第3版）》第1章 走近Java · 1.3的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：元空间自 Java 8 引入\n- **B**：正确表述：虚拟线程正式可用\n- **C**：错误表述：模块化带来兼容问题\n- **D**：错误表述：从 Java 9 起改为纯数字",
+      "keyPoints": [
+        "Java发展史与版本演进",
+        "教材依据：第1章 走近Java · 1.3",
+        "Java 21 将虚拟线程转为正式特性"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch01-044",
+      "title": "下列关于Java发展史与版本演进的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-overview",
+      "knowledgePoint": "Java发展史与版本演进",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java发展史与版本演进"
+      ],
+      "question": "下列关于Java发展史与版本演进的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 11 是长期支持版本，并停止单独分发 JRE"
+        },
+        {
+          "key": "B",
+          "text": "ZGC 在 Java 8 中就已经是生产可用的收集器"
+        },
+        {
+          "key": "C",
+          "text": "局部变量类型推断 var 在 Java 8 中引入"
+        },
+        {
+          "key": "D",
+          "text": "Java 8 引入了 Lambda 表达式和 Stream API"
+        },
+        {
+          "key": "E",
+          "text": "Java 9 引入了 JPMS 模块系统"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。LTS 与发布方式变化；函数式编程支持；模块化是 Java 9 特性。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：LTS 与发布方式变化\n- **B**：错误表述：Java 15 才转生产可用\n- **C**：错误表述：var 自 Java 10 引入\n- **D**：正确表述：函数式编程支持\n- **E**：正确表述：模块化是 Java 9 特性",
+      "keyPoints": [
+        "Java发展史与版本演进",
+        "教材依据：第1章 走近Java · 1.3",
+        "Java 11 是长期支持版本，并停止单独分发 JRE",
+        "Java 8 引入了 Lambda 表达式和 Stream API",
+        "Java 9 引入了 JPMS 模块系统"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

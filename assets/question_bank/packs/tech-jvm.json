@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-jvm",
+  "name": "JVM",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "Snailclimb/JavaGuide",
+    "url": "https://github.com/Snailclimb/JavaGuide",
+    "license": "Apache-2.0"
+  },
+  "questions": [
+    {
+      "id": "tech-jvm-001",
+      "title": "JVM 运行时数据区有哪些",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "运行时数据区",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "内存区域",
+        "线程私有",
+        "线程共享"
+      ],
+      "question": "JVM 运行时数据区包含哪几块？哪些是线程私有的，哪些是线程共享的？",
+      "answer": "**线程私有**：\n- **程序计数器**：记录当前线程执行到的字节码行号，是唯一不会发生 `OutOfMemoryError` 的区域；\n- **虚拟机栈**：每次方法调用创建一个栈帧，存放局部变量表、操作数栈、动态链接、方法出口；\n- **本地方法栈**：为 native 方法服务。\n\n**线程共享**：\n- **堆**：存放对象实例和数组，是 GC 的主战场；\n- **方法区**：存放类信息、常量、静态变量、即时编译器编译后的代码；HotSpot 在 JDK 8 用**元空间（Metaspace，基于本地内存）**实现方法区，JDK 7 及之前用**永久代**；\n- **运行时常量池**：方法区的一部分，存放 class 文件常量池的运行时表示；\n- **字符串常量池**：JDK 7 起移入堆中。\n\n此外还有不属于运行时数据区但常被一起讨论的**直接内存**（堆外内存）。",
+      "analysis": "面试要点：JDK 8 把永久代替换为元空间，原因是永久代大小固定容易 OOM，且 GC 回收类元数据效率低；元空间使用本地内存，默认只受本机物理内存限制，可用 `-XX:MaxMetaspaceSize` 限制。",
+      "keyPoints": [
+        "程序计数器/虚拟机栈/本地方法栈线程私有",
+        "堆与方法区线程共享",
+        "JDK8 元空间替代永久代",
+        "字符串常量池 JDK7 起在堆"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：线程私有**：\n\n\n**展开要点**：\n1. 程序计数器/虚拟机栈/本地方法栈线程私有\n2. 堆与方法区线程共享\n3. JDK8 元空间替代永久代\n4. 字符串常量池 JDK7 起在堆\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-002",
+      "title": "堆的作用与分代结构",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "堆",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "堆",
+        "分代"
+      ],
+      "question": "堆在 JVM 中起什么作用？为什么要分代？",
+      "answer": "**作用**：堆是 JVM 中最大的一块内存，**几乎所有对象实例和数组都在堆上分配**，是垃圾回收的主要区域。堆是线程共享的，因此需要考虑线程安全问题。\n\n**分代结构**（JDK 8 及之前的经典分代）：\n- **新生代（Young）**：占堆的 1/3（默认 `-XX:NewRatio=2`），内部按 8:1:1 分为 Eden、From Survivor、To Survivor；\n- **老年代（Old）**：占堆的 2/3，存放长期存活对象和大对象。\n\n**为什么要分代**：绝大多数对象「朝生夕死」，少量对象长期存活。把新生代单独划分出来后，可以用**复制算法**只对少量存活对象做拷贝，成本极低；而老年代对象存活率高，用标记-整理算法更合适。分代让 GC 只需处理「最可能产生垃圾」的区域，从而提高回收效率。",
+      "analysis": "JDK 8 之后默认的 G1 收集器虽然保留了分代概念，但把堆划分为多个大小相等的 Region；ZGC（JDK 23 起默认分代模式）也采用分代思想。分代不是 JVM 规范强制要求，而是 HotSpot 的实现选择。",
+      "keyPoints": [
+        "对象实例几乎都在堆",
+        "新生代 8:1:1",
+        "老年代存放长期存活对象",
+        "分代提升回收效率"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：作用**：堆是 JVM 中最大的一块内存，**几乎所有对象实例和数组都在堆上分配**，是垃圾回收的主要区域。\n\n**展开要点**：\n1. 对象实例几乎都在堆\n2. 新生代 8:1:1\n3. 老年代存放长期存活对象\n4. 分代提升回收效率\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-003",
+      "title": "方法区、永久代与元空间的区别",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "方法区",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "方法区",
+        "元空间",
+        "永久代"
+      ],
+      "question": "方法区、永久代、元空间三者是什么关系？JDK 8 为什么要用元空间替换永久代？",
+      "answer": "- **方法区**是 JVM 规范中定义的一块**逻辑区域**，存放类信息、常量、静态变量、运行时常量池、即时编译后的代码等，线程共享。\n- **永久代（PermGen）**是 HotSpot 在 **JDK 7 及之前**对方法区的实现，位于堆中（但不属于堆的逻辑分代），大小由 `-XX:PermSize`/`-XX:MaxPermSize` 控制。\n- **元空间（Metaspace）**是 HotSpot 在 **JDK 8 及之后**的实现，使用**本地内存（堆外）**，由 `-XX:MetaspaceSize`/`-XX:MaxMetaspaceSize` 控制。\n\n**替换原因**：\n1. 永久代大小固定，动态类加载（如大量使用 CGLIB 代理、JSP）容易触发 `OutOfMemoryError: PermGen space`；\n2. 元空间默认只受本机内存限制，弹性更大；\n3. 永久代中的类元数据回收效率低，合并到元空间后便于与堆统一管理。",
+      "analysis": "注意：字符串常量池在 JDK 7 就已经从永久代移到了堆中，JDK 8 移除永久代主要影响的是类元数据。运行时常量池仍然属于方法区逻辑概念。",
+      "keyPoints": [
+        "方法区是规范概念",
+        "永久代是 JDK7- 实现",
+        "元空间用本地内存",
+        "避免 PermGen OOM"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-004",
+      "title": "字符串常量池的位置变化",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "字符串常量池",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "常量池",
+        "String",
+        "intern"
+      ],
+      "question": "字符串常量池在不同 JDK 版本中位于哪里？为什么要移动？",
+      "answer": "- **JDK 6 及之前**：字符串常量池在**永久代**中；\n- **JDK 7**：字符串常量池被**移入堆中**（方法区的其他内容仍在永久代）；\n- **JDK 8**：永久代被元空间取代，字符串常量池**依然在堆中**。\n\n**移动原因**：\n1. 永久代空间有限且回收效率低，大量字符串（如日志、缓存 key）容易撑爆永久代；\n2. 堆中的对象可以被正常的 GC 回收，常量池中的字符串不再「永久」驻留；\n3. `String.intern()` 的语义随之变化：JDK 7+ 不再复制对象，而是记录堆中已有对象的引用。\n\n同时，class 文件中的**运行时常量池**（含符号引用）仍属于方法区（元空间）。",
+      "analysis": "注意区分「字符串常量池」与「运行时常量池」：前者专门存字符串字面量（堆），后者是 class 文件常量池的运行时表示（方法区/元空间）。",
+      "keyPoints": [
+        "JDK6 在永久代",
+        "JDK7 起移入堆",
+        "便于 GC 回收",
+        "intern 语义随之变化"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 7+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-005",
+      "title": "直接内存与 NIO 的关系",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "直接内存",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "直接内存",
+        "堆外内存",
+        "NIO"
+      ],
+      "question": "什么是直接内存？它和 NIO 有什么关系？使用时要小心什么？",
+      "answer": "**直接内存（Direct Memory）**不属于 JVM 运行时数据区，是通过 `ByteBuffer.allocateDirect()` 在**堆外**分配的内存，通过 `Unsafe`/`DirectByteBuffer` 访问。\n\n**与 NIO 的关系**：传统 BIO 需要把数据从内核缓冲区拷贝到 JVM 堆中的 `byte[]`；NIO 使用 `Channel` + `DirectByteBuffer`，数据直接在内核缓冲区和堆外内存之间传输，**少一次拷贝**，显著提升 IO 性能。\n\n**注意事项**：\n- 直接内存的分配和释放成本较高（走系统调用），适合**长期复用的大缓冲区**，不适合频繁分配小对象；\n- 回收依赖 `DirectByteBuffer` 的 `Cleaner`（虚引用），只有当堆内的 DirectByteBuffer 对象被 GC 回收时才释放堆外内存，容易造成堆外内存泄漏；\n- 用 `-XX:MaxDirectMemorySize` 限制大小，超出会抛 `OutOfMemoryError`；\n- 容器环境下堆外内存不计入 `-Xmx`，容易导致容器被 OOM Killer 杀掉。",
+      "analysis": "常见生产事故：使用 Netty 或 NIO 时堆内存很空闲，但进程 RSS 持续增长，最终被容器 OOM Kill。排查时用 `arthas`/`jcmd VM.native_memory` 或 `NMT`（Native Memory Tracking）查看堆外内存占用。",
+      "keyPoints": [
+        "堆外内存不属于运行时数据区",
+        "减少一次数据拷贝",
+        "依赖 Cleaner 回收易泄漏",
+        "MaxDirectMemorySize 限制"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-006",
+      "title": "程序计数器为什么不会 OOM",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "程序计数器",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "程序计数器",
+        "内存区域"
+      ],
+      "question": "下列关于程序计数器（PC Register）的说法，**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "它是线程共享的，记录所有线程的字节码执行位置"
+        },
+        {
+          "key": "B",
+          "text": "它是线程私有的，存放当前线程正在执行的字节码指令地址，执行 native 方法时值为 undefined"
+        },
+        {
+          "key": "C",
+          "text": "它存储的是当前方法的局部变量表，深度递归时会抛出 OutOfMemoryError"
+        },
+        {
+          "key": "D",
+          "text": "它会在每次方法调用时创建，方法返回后销毁"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- A 错：程序计数器是**线程私有**的，每条线程独立计数。\n- B 对：它记录当前线程执行到的字节码指令地址；执行 native 方法时 JVM 不需要跟踪，值为 undefined；它是唯一没有规定 `OutOfMemoryError` 的区域。\n- C 错：局部变量表属于**虚拟机栈帧**；深度递归导致的是 `StackOverflowError`。\n- D 错：描述的是栈帧的行为，不是程序计数器。",
+      "keyPoints": [
+        "线程私有",
+        "记录字节码指令地址",
+        "native 方法时 undefined",
+        "唯一不 OOM 的区域"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-007",
+      "title": "对象创建的完整过程",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "对象创建",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "对象创建",
+        "内存分配",
+        "TLAB"
+      ],
+      "question": "执行 `new Object()` 时，JVM 内部发生了什么？",
+      "answer": "1. **类加载检查**：检查指令参数对应的类是否已被加载、解析和初始化，没有则先执行类加载过程。\n2. **分配内存**：对象所需内存大小在类加载完成后即可确定，从堆中划分空间。分配方式：\n   - **指针碰撞**：堆中内存规整（用标记-整理/复制算法），用一个指针分界，`Serial`、`ParNew` 使用；\n   - **空闲列表**：堆中内存不规整（标记-清除算法），维护可用块列表，`CMS` 使用。\n   并发安全靠 **CAS + 失败重试** 或 **TLAB（Thread Local Allocation Buffer）**：每个线程预先从堆中划一块私有区域，在 TLAB 内分配无需加锁。\n3. **内存清零**：把分配到的内存（除对象头）初始化为 0 值，保证字段默认值生效。\n4. **设置对象头**：写入 Mark Word（哈希码、GC 年龄、锁标志）、类型指针、数组长度等。\n5. **执行构造方法**：`<init>` 初始化字段为程序指定的值。\n\n最后把引用压入栈帧的局部变量表。",
+      "analysis": "面试常追问「分配内存时如何保证线程安全」：一是 CAS + 重试，二是 TLAB（`-XX:+UseTLAB` 默认开启）。TLAB 空间不足时再走公共堆分配路径。",
+      "keyPoints": [
+        "类加载检查",
+        "指针碰撞/空闲列表分配",
+        "TLAB 保证线程安全",
+        "清零 + 对象头 + 构造方法"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-008",
+      "title": "对象的内存布局与访问定位",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "对象内存布局",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "对象头",
+        "Mark Word",
+        "句柄"
+      ],
+      "question": "对象在内存中的布局由哪几部分组成？JVM 是如何定位对象的？",
+      "answer": "**对象布局**（HotSpot）：\n1. **对象头（Header）**：\n   - **Mark Word**：存储哈希码、GC 分代年龄、锁状态标志、偏向线程 ID 等，32 位/64 位下长度不同，会随锁状态复用位；\n   - **类型指针（Klass Pointer）**：指向对象所属类的元数据；\n   - 数组对象还有**数组长度**。\n2. **实例数据**：对象的字段内容，包括继承自父类的字段；相同宽度的字段会被分配在一起以减少填充。\n3. **对齐填充**：JVM 要求对象大小是 8 字节的整数倍（`-XX:ObjectAlignmentInBytes`，默认 8），不足部分补齐。\n\n**访问定位**（栈上的 reference 找到堆中对象）：\n- **句柄方式**：堆中维护句柄池，reference 存句柄地址，句柄中存实例数据地址和类型数据地址；对象移动时只需改句柄，reference 不用变。\n- **直接指针方式**（HotSpot 默认）：reference 直接存对象地址，少一次间接寻址，访问更快；对象移动时需要更新 reference（靠栈上更新的安全点保证）。",
+      "analysis": "Mark Word 是 synchronized 锁升级的物理基础：偏向锁、轻量级锁、重量级锁的状态都记录在 Mark Word 里（偏向锁已在 JDK 15 废弃、JDK 18 移除）。",
+      "keyPoints": [
+        "对象头+实例数据+对齐填充",
+        "Mark Word 存锁与 GC 信息",
+        "HotSpot 用直接指针",
+        "对象大小 8 字节对齐"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/memory-area.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-009",
+      "title": "什么情况下会抛出 StackOverflowError",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "虚拟机栈",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "虚拟机栈",
+        "StackOverflowError"
+      ],
+      "question": "下列哪种情况**最典型**地会导致 `StackOverflowError`？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在方法中不断创建大数组并放入集合"
+        },
+        {
+          "key": "B",
+          "text": "方法无限递归调用自身且没有终止条件"
+        },
+        {
+          "key": "C",
+          "text": "加载了非常多的类"
+        },
+        {
+          "key": "D",
+          "text": "大量线程同时阻塞在 synchronized 上"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：每次方法调用都会在虚拟机栈上压入一个栈帧，无限递归会一直消耗栈深度，超过 `-Xss` 限制后抛 `StackOverflowError`。\n- A 错：这是堆内存不足，抛 `OutOfMemoryError: Java heap space`。\n- C 错：类元数据不足抛 `OutOfMemoryError: Metaspace`。\n- D 错：锁竞争导致的是吞吐下降/死锁，不会直接抛 StackOverflowError。",
+      "keyPoints": [
+        "栈帧压栈消耗栈深度",
+        "-Xss 控制栈大小",
+        "无限递归最典型",
+        "与堆 OOM 区分"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-010",
+      "title": "堆和方法区是否线程共享",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "内存区域线程模型",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "线程共享",
+        "内存区域"
+      ],
+      "question": "判断：堆和方法区是线程共享的，因此存放在其中的数据都需要考虑线程安全问题；虚拟机栈和程序计数器是线程私有的。",
+      "answer": "true",
+      "analysis": "正确。堆（对象实例）、方法区/元空间（类信息、静态变量、常量）是所有线程共享的，并发访问时需要考虑可见性和原子性；虚拟机栈、本地方法栈、程序计数器是线程私有的，随线程创建而创建、随线程销毁而销毁。",
+      "keyPoints": [
+        "堆与方法区线程共享",
+        "静态变量存在线程安全风险",
+        "栈与程序计数器线程私有",
+        "私有区域随线程生命周期"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-011",
+      "title": "哪些内存区域会发生 OutOfMemoryError",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "内存溢出",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "OOM",
+        "内存区域"
+      ],
+      "question": "下列哪些 JVM 内存区域在空间不足时会抛出 `OutOfMemoryError`？",
+      "options": [
+        {
+          "key": "A",
+          "text": "堆（Java heap space）"
+        },
+        {
+          "key": "B",
+          "text": "元空间（Metaspace）"
+        },
+        {
+          "key": "C",
+          "text": "虚拟机栈（StackOverflowError / 无法申请栈空间）"
+        },
+        {
+          "key": "D",
+          "text": "程序计数器"
+        },
+        {
+          "key": "E",
+          "text": "直接内存（Direct buffer memory）"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "- A 对：堆满抛 `OutOfMemoryError: Java heap space`。\n- B 对：元空间不足抛 `OutOfMemoryError: Metaspace`。\n- C 对：虚拟机栈深度超限抛 `StackOverflowError`；线程数过多导致无法申请栈空间时抛 `OutOfMemoryError: unable to create new native thread`。\n- D 错：程序计数器是唯一没有规定 OOM 的区域。\n- E 对：直接内存超过 `-XX:MaxDirectMemorySize` 抛 `OutOfMemoryError: Direct buffer memory`。",
+      "keyPoints": [
+        "堆/元空间/直接内存会 OOM",
+        "栈深度超限是 SOE",
+        "线程过多无法创建栈",
+        "程序计数器不会 OOM"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-012",
+      "title": "类加载的完整过程",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载过程",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "类加载",
+        "生命周期"
+      ],
+      "question": "类的生命周期是什么？类加载过程包含哪几个阶段？",
+      "answer": "类的完整生命周期：**加载 → 验证 → 准备 → 解析 → 初始化 → 使用 → 卸载**。\n\n类加载过程（加载到初始化）：\n1. **加载**：通过类的全限定名获取二进制字节流，将其转换为方法区的运行时数据结构，并在堆中生成一个 `Class` 对象作为访问入口。\n2. **验证**：确保字节流符合 JVM 规范且不会危害虚拟机自身安全，包括文件格式验证、元数据验证、字节码验证、符号引用验证。\n3. **准备**：为**静态变量**分配内存并设置**零值**（不是代码里的初始值），例如 `static int a = 5;` 准备阶段后 a 为 0；被 `final static` 修饰的基本类型常量在准备阶段就赋真实值。\n4. **解析**：把常量池中的符号引用替换为直接引用。\n5. **初始化**：执行类构造器 `<clinit>()`，按代码顺序为静态变量赋真实值并执行静态代码块；由 JVM 保证线程安全。",
+      "analysis": "注意：解析阶段在某些情况下可以在初始化之后（支持动态绑定），但**加载、验证、准备必须在初始化之前**完成。`<clinit>()` 是编译器自动生成的，收集类中所有静态变量的赋值语句和静态代码块。",
+      "keyPoints": [
+        "加载-验证-准备-解析-初始化",
+        "准备阶段静态变量赋零值",
+        "final static 常量准备阶段赋值",
+        "初始化执行 clinit 且线程安全"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/class-loading-process.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：类的完整生命周期：**加载 → 验证 → 准备 → 解析 → 初始化 → 使用 → 卸载**。\n\n**展开要点**：\n1. 加载-验证-准备-解析-初始化\n2. 准备阶段静态变量赋零值\n3. final static 常量准备阶段赋值\n4. 初始化执行 clinit 且线程安全\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-013",
+      "title": "双亲委派模型及其好处",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "双亲委派",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "双亲委派",
+        "类加载器"
+      ],
+      "question": "什么是双亲委派模型？它解决了什么问题？",
+      "answer": "**双亲委派模型**：类加载器在加载某个类时，先把请求**委派给父加载器**去尝试加载，父加载器加载不了才由自己加载。\n\n**加载器层次**（JDK 8）：\n- **Bootstrap ClassLoader（启动类加载器）**：加载 `JAVA_HOME/lib` 下的核心类（如 `java.lang.*`），用 C/C++ 实现，Java 中为 null；\n- **Extension ClassLoader（扩展类加载器）**：加载 `lib/ext` 下的类；\n- **Application ClassLoader（应用类加载器）**：加载 classpath 上的类，是默认的类加载器。\n\n**好处**：\n1. **避免重复加载**：同一个类只会被加载一次，保证类在 JVM 中的唯一性；\n2. **保证核心类安全**：用户自定义的 `java.lang.String` 无法覆盖 JDK 自带的 String，防止恶意代码替换核心类。",
+      "analysis": "注意：JDK 9 引入模块化（JPMS）后，扩展类加载器被 **Platform ClassLoader（平台类加载器）** 取代，加载逻辑有所调整，但双亲委派的核心思想不变。",
+      "keyPoints": [
+        "先委派父加载器",
+        "Bootstrap/Platform/Application",
+        "避免重复加载",
+        "保护核心类不被篡改"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/classloader.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：双亲委派模型**：类加载器在加载某个类时，先把请求**委派给父加载器**去尝试加载，父加载器加载不了才由自己加载。\n\n**展开要点**：\n1. 先委派父加载器\n2. Bootstrap/Platform/Application\n3. 避免重复加载\n4. 保护核心类不被篡改\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-014",
+      "title": "如何打破双亲委派模型",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "打破双亲委派",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "双亲委派",
+        "SPI",
+        "Tomcat"
+      ],
+      "question": "有哪些场景需要打破双亲委派模型？具体是怎么实现的？",
+      "answer": "**1. 自定义类加载器重写 `loadClass()`**\n`ClassLoader.loadClass()` 默认实现就是双亲委派；自定义加载器重写 `loadClass()`（而不是只重写 `findClass()`）即可打破，例如先自己尝试加载，失败再委派父加载器。\n\n**2. SPI 机制**\nJDBC 的 `DriverManager` 由 Bootstrap 加载，但具体的 Driver 实现类在 classpath 上，Bootstrap 加载不到。JDK 使用**线程上下文类加载器（Thread Context ClassLoader）**打破委派，让 `ServiceLoader` 用应用类加载器去加载实现类。\n\n**3. Tomcat**\nTomcat 需要隔离同一 JVM 中不同 Web 应用的类库（不同应用可能依赖不同版本的同名类），因此自定义了 `WebappClassLoader`，**先尝试自己加载，找不到再委派父加载器**，并且对 JDK 核心类保持委派。\n\n**4. OSGi / 模块化热部署**\n每个模块（Bundle）有自己的类加载器，形成网状委派关系，实现模块的动态安装与卸载。",
+      "analysis": "记住：重写 `findClass()` **不会**打破双亲委派（它是在父加载器失败后被调用的），只有重写 `loadClass()` 才会。",
+      "keyPoints": [
+        "重写 loadClass 打破委派",
+        "SPI 用线程上下文类加载器",
+        "Tomcat 应用隔离",
+        "findClass 不破坏委派"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/classloader.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-015",
+      "title": "JDK 内置的类加载器有哪些",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类加载器",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "类加载器",
+        "Bootstrap"
+      ],
+      "question": "JDK 提供了哪几种内置类加载器？它们各自负责加载什么？",
+      "answer": "- **Bootstrap ClassLoader（启动类加载器）**：由 C/C++ 实现（Java 中获取为 null），负责加载 `JAVA_HOME/lib` 目录下的核心类库，如 `java.lang`、`java.util` 等。\n- **Extension ClassLoader（扩展类加载器，JDK 8）**：加载 `JAVA_HOME/lib/ext` 目录以及 `java.ext.dirs` 指定路径下的类；**JDK 9+ 被 Platform ClassLoader（平台类加载器）取代**，负责加载平台模块。\n- **Application ClassLoader（应用/系统类加载器）**：加载 classpath 下的类，是程序中**默认**的类加载器，`ClassLoader.getSystemClassLoader()` 返回它。\n- 此外还有 **Custom ClassLoader（自定义类加载器）**：继承 `ClassLoader` 并重写 `findClass()`，用于加载网络、加密字节码、热部署等场景。\n\n通过 `getParent()` 可以看到加载器层级，但 Bootstrap 的 `getParent()` 返回 null。",
+      "analysis": "同一个 class 文件被**不同的类加载器**加载，会得到两个互不相等的 Class 对象，这就是「类的唯一性由类加载器 + 类名共同决定」，也是 Tomcat 类隔离和热部署的原理。",
+      "keyPoints": [
+        "Bootstrap 加载核心类",
+        "JDK9 起 Platform 取代 Extension",
+        "Application 加载 classpath",
+        "类唯一性=类名+类加载器"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/classloader.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-016",
+      "title": "哪些操作会触发类的初始化",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类初始化",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "类初始化",
+        "clinit"
+      ],
+      "question": "下列操作中，**一定会触发类初始化**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过子类引用父类的静态字段"
+        },
+        {
+          "key": "B",
+          "text": "创建该类的实例（new）"
+        },
+        {
+          "key": "C",
+          "text": "通过类名访问该类的 static final 编译期常量"
+        },
+        {
+          "key": "D",
+          "text": "使用 Class.forName(\"com.Foo\", false, loader) 加载类"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`new`、`getstatic`/`putstatic`（非常量）、`invokestatic`、反射调用、初始化子类时先初始化父类，这些都会触发初始化。\n- A 错：通过子类访问**父类**的静态字段，只初始化父类，子类不会被初始化。\n- C 错：`static final` 的编译期常量在准备阶段就赋值，访问它不会触发初始化（值已内联到调用方）。\n- D 错：`Class.forName(name, initialize=false, loader)` 显式指定不初始化；只有 `initialize=true`（`Class.forName(name)` 默认）才初始化。",
+      "keyPoints": [
+        "new/getstatic/invokestatic 触发",
+        "父类静态字段只初始化父类",
+        "static final 编译期常量不触发",
+        "forName 可指定不初始化"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-017",
+      "title": "类卸载的条件",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类卸载",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "类卸载",
+        "元空间"
+      ],
+      "question": "什么情况下类会被卸载？自定义类加载器有什么作用？",
+      "answer": "类的卸载必须**同时满足**三个条件：\n1. 该类的所有**实例**都已被 GC 回收；\n2. 加载该类的 **ClassLoader** 已被 GC 回收；\n3. 该类对应的 `java.lang.Class` 对象没有被任何地方引用（包括反射）。\n\n因为 Bootstrap、Platform、Application 类加载器在 JVM 运行期间几乎不会被回收，所以**由它们加载的类基本不会被卸载**；只有**自定义类加载器**加载的类才可能卸载。\n\n```java\n// 典型用法：每次创建新的加载器加载类，用完丢弃加载器，类即可被卸载\nClassLoader loader = new URLClassLoader(new URL[]{jarUrl}, null);\nClass<?> clazz = loader.loadClass(\"com.example.Plugin\");\nObject obj = clazz.newInstance();\nloader = null; // 断开引用，等 GC 回收加载器和类\n```\n\n这也是 Tomcat 热部署、OSGi 模块动态卸载的实现基础。",
+      "analysis": "频繁生成类（如 CGLIB 代理、JSP 编译）如果类加载器无法回收，会导致元空间持续增长并最终 OOM，需要注意及时断开对 ClassLoader 的引用。",
+      "keyPoints": [
+        "实例全部回收",
+        "ClassLoader 被回收",
+        "Class 对象无引用",
+        "只有自定义加载器的类可卸载"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/class-loading-process.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-018",
+      "title": "准备阶段静态变量的值",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "准备阶段",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "类加载",
+        "静态变量"
+      ],
+      "question": "判断：对于 `static int value = 123;`，在类加载的**准备阶段**结束时，`value` 的值已经是 123。",
+      "answer": "false",
+      "analysis": "错误。准备阶段只给静态变量**分配内存并设置零值**（int 为 0），`value = 123` 的赋值要等到**初始化阶段**执行 `<clinit>()` 才完成。例外是 `static final int value = 123;`（编译期常量），会在准备阶段直接赋真实值（因为它被编译成常量）。",
+      "keyPoints": [
+        "准备阶段赋零值",
+        "初始化阶段才赋真实值",
+        "static final 常量例外",
+        "常量在准备阶段赋值"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-019",
+      "title": "如何自定义类加载器",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "自定义类加载器",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "类加载器",
+        "热部署",
+        "加密"
+      ],
+      "question": "如何实现一个自定义类加载器？典型应用场景有哪些？",
+      "answer": "**实现步骤**：继承 `ClassLoader`，重写 `findClass(String name)`（推荐）或 `loadClass`；在 `findClass` 中读取字节码并调用 `defineClass(name, bytes, 0, bytes.length)` 生成 Class 对象。\n\n```java\npublic class MyClassLoader extends ClassLoader {\n    @Override\n    protected Class<?> findClass(String name) throws ClassNotFoundException {\n        byte[] bytes = loadBytes(name); // 从文件/网络/加密源读取\n        return defineClass(name, bytes, 0, bytes.length);\n    }\n}\n```\n\n**应用场景**：\n- 从网络或数据库加载类（远程代码、插件）；\n- **类隔离**：不同模块加载同名不同版本的类（Tomcat、OSGi、SOFAArk）；\n- **热部署**：同一个类名用新加载器重新加载，实现不停机更新；\n- **代码加密**：对 class 文件解密后加载，防止反编译；\n- 实现「同一个类被两个加载器加载，得到两个不同的 Class 对象」。",
+      "analysis": "重写 `findClass()` 保留了双亲委派语义；只有重写 `loadClass()` 才会破坏双亲委派。此外要注意 `defineClass` 不会重复定义同名类（同一加载器中同名类只能定义一次）。",
+      "keyPoints": [
+        "继承 ClassLoader 重写 findClass",
+        "defineClass 生成 Class",
+        "类隔离与热部署",
+        "重写 loadClass 才会破坏委派"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/classloader.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-020",
+      "title": "不会触发类初始化的操作",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "类初始化",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "类初始化",
+        "被动引用"
+      ],
+      "question": "下列哪些操作**不会**触发类的初始化？",
+      "options": [
+        {
+          "key": "A",
+          "text": "通过子类引用父类的静态字段"
+        },
+        {
+          "key": "B",
+          "text": "创建该类的数组，如 new MyClass[10]"
+        },
+        {
+          "key": "C",
+          "text": "读取该类的 static final 基本类型常量"
+        },
+        {
+          "key": "D",
+          "text": "调用该类的静态方法"
+        },
+        {
+          "key": "E",
+          "text": "访问该类的静态非常量字段"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "analysis": "- A 对（不触发子类初始化）：只初始化父类。\n- B 对：数组类型由 JVM 自动生成的 `MyClass[]` 类表示，不会触发 `MyClass` 的初始化。\n- C 对：编译期常量已内联到调用方，不触发初始化。\n- D 错：`invokestatic` 会触发初始化。\n- E 错：`getstatic` 访问非常量静态字段会触发初始化。",
+      "keyPoints": [
+        "父类静态字段不初始化子类",
+        "数组不触发元素类初始化",
+        "编译期常量不触发",
+        "静态方法/字段触发"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-021",
+      "title": "如何判断对象已经死亡",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "死亡对象判断",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "可达性分析",
+        "引用计数",
+        "GC Roots"
+      ],
+      "question": "JVM 是如何判断一个对象是否可以被回收的？为什么不用引用计数法？",
+      "answer": "**引用计数法**：给对象维护一个引用计数，计数为 0 即回收。优点是简单、回收及时；缺点是**无法回收循环引用**的对象（A 引用 B、B 引用 A，计数都不为 0 但都已不可达），且每次引用变化都要更新计数有开销。\n\n**可达性分析算法**（HotSpot 采用）：从一组 **GC Roots** 出发，沿引用链遍历，所有不可达的对象即为可回收对象。\n\n**GC Roots 包括**：\n- 虚拟机栈中引用的对象（方法参数、局部变量）；\n- 本地方法栈中 JNI 引用的对象；\n- 方法区中类静态属性引用的对象；\n- 方法区中常量引用的对象；\n- JVM 内部引用（Class 对象、异常对象、类加载器）。\n\n对象被判为可回收后，还要经过**两次标记**：第一次标记后若对象没有覆盖 `finalize()` 或已执行过，则直接回收；否则进入 F-Queue，由 Finalizer 线程执行 `finalize()`，期间若对象重新与 GC Roots 关联则「逃脱」。",
+      "analysis": "`finalize()` 已被官方废弃（JDK 9 标记过时、JDK 18 移除），实际开发中不要依赖它做资源释放，应使用 try-with-resources 或显式 close。",
+      "keyPoints": [
+        "引用计数无法回收循环引用",
+        "可达性分析从 GC Roots 出发",
+        "GC Roots 四类来源",
+        "两次标记与 finalize 已废弃"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：引用计数法**：给对象维护一个引用计数，计数为 0 即回收。\n\n**展开要点**：\n1. 引用计数无法回收循环引用\n2. 可达性分析从 GC Roots 出发\n3. GC Roots 四类来源\n4. 两次标记与 finalize 已废弃\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-022",
+      "title": "Java 的四种引用类型",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "引用类型",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "强引用",
+        "软引用",
+        "弱引用",
+        "虚引用"
+      ],
+      "question": "Java 有哪几种引用类型？它们在垃圾回收时的行为有什么区别？",
+      "answer": "- **强引用**（`Object o = new Object()`）：只要强引用还在，GC 绝不回收，即使内存不足也会抛 OOM。\n- **软引用**（`SoftReference`）：内存**充足时不回收**，内存不足（即将 OOM）时**回收**。常用于缓存（图片缓存、页面缓存）。\n- **弱引用**（`WeakReference`）：只要发生 GC（无论内存是否充足）就**一定回收**。典型应用是 `ThreadLocalMap` 的 Entry（key 用弱引用）以及 `WeakHashMap`。\n- **虚引用**（`PhantomReference`）：最弱引用，无法通过它获取对象；必须与 `ReferenceQueue` 联合使用，在对象被回收时收到通知，用于跟踪对象回收时机、管理堆外内存（如 `DirectByteBuffer` 的 Cleaner）。\n\n引用强度：**强 > 软 > 弱 > 虚**。",
+      "analysis": "面试追问：`ThreadLocal` 为什么用弱引用做 key？——为了在 ThreadLocal 对象没有外部强引用时能被 GC 回收，避免 key 永远无法释放；但 value 仍可能泄漏，所以用完必须 `remove()`。",
+      "keyPoints": [
+        "强引用永不回收",
+        "软引用内存不足才回收",
+        "弱引用 GC 即回收",
+        "虚引用配合 ReferenceQueue"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-023",
+      "title": "垃圾收集算法有哪些",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "垃圾收集算法",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "标记-清除",
+        "复制算法",
+        "标记-整理",
+        "分代"
+      ],
+      "question": "常见的垃圾收集算法有哪几种？各自优缺点是什么？",
+      "answer": "- **标记-清除（Mark-Sweep）**：标记存活对象后清除未标记对象。**缺点**：效率不高（两遍遍历），会产生**内存碎片**，可能导致大对象分配失败而提前触发 GC。\n- **复制算法（Copying）**：把内存分成两块，把存活对象复制到另一块，然后整体清空原来那块。**优点**：无碎片、只需复制存活对象（新生代存活率低，效率高）；**缺点**：内存利用率只有一半。HotSpot 用 **8:1:1 的 Eden:Survivor** 折中，当 Survivor 装不下时用**分配担保**把对象送入老年代。\n- **标记-整理（Mark-Compact）**：标记存活对象后，把它们向一端移动，然后清理边界外的内存。**优点**：无碎片、不浪费内存；**缺点**：移动对象成本高。\n- **分代收集**：把堆分为新生代和老年代，新生代用复制算法，老年代用标记-清除或标记-整理，是 HotSpot 的实际组合策略。",
+      "analysis": "补充：G1 整体上是标记-整理，局部（Region 之间）是标记-复制；CMS 用标记-清除所以有碎片（可用 `-XX:+UseCMSCompactAtFullCollection` 缓解）。",
+      "keyPoints": [
+        "标记-清除有碎片",
+        "复制算法无碎片但浪费内存",
+        "标记-整理需移动对象",
+        "分代收集是组合策略"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **标记-清除（Mark-Sweep）**：标记存活对象后清除未标记对象。\n\n**展开要点**：\n1. 标记-清除有碎片\n2. 复制算法无碎片但浪费内存\n3. 标记-整理需移动对象\n4. 分代收集是组合策略\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-024",
+      "title": "对象分配与晋升老年代的原则",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "内存分配原则",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "新生代",
+        "老年代",
+        "晋升"
+      ],
+      "question": "HotSpot 中对象在堆中的分配和晋升遵循哪些原则？",
+      "answer": "1. **对象优先在 Eden 区分配**：Eden 空间不足时触发 Minor GC。\n2. **大对象直接进入老年代**：需要大量连续空间的对象（如超长数组、大字符串）直接在老年代分配，避免在 Eden 与 Survivor 之间来回复制；阈值由 `-XX:PretenureSizeThreshold` 控制（只对 Serial/ParNew 有效）。\n3. **长期存活的对象进入老年代**：对象每熬过一次 Minor GC 年龄 +1（记录在对象头 Mark Word），年龄达到 `-XX:MaxTenuringThreshold`（默认 15）时晋升老年代。\n4. **动态对象年龄判定**：如果 Survivor 中**相同年龄**的对象总大小超过 Survivor 的一半，则年龄大于等于该年龄的对象直接晋升，无需等到 15。\n5. **空间分配担保**：Minor GC 前检查老年代最大可用连续空间是否大于新生代所有对象总大小（或历次晋升的平均大小）；不满足则先触发 Full GC（`-XX:HandlePromotionFailure` 可关闭）。",
+      "analysis": "调优启示：新生代过小会导致对象过早晋升、老年代迅速被填满，进而频繁 Full GC；`-XX:MaxTenuringThreshold` 调大可以减少过早晋升，但会增大复制成本。",
+      "keyPoints": [
+        "Eden 优先分配",
+        "大对象直接进老年代",
+        "年龄阈值 MaxTenuringThreshold",
+        "动态年龄判定与分配担保"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-025",
+      "title": "CMS 收集器的原理与缺点",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "CMS",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "CMS",
+        "并发收集",
+        "老年代"
+      ],
+      "question": "CMS 收集器的运作过程和优缺点是什么？现在还推荐使用吗？",
+      "answer": "CMS（Concurrent Mark Sweep）是以**最短回收停顿时间**为目标的收集器，基于**标记-清除**算法，是 HotSpot 第一个真正并发的收集器。\n\n**四个阶段**：\n1. **初始标记**（STW）：标记 GC Roots 直接关联的对象，停顿很短；\n2. **并发标记**：与用户线程并发，做可达性分析；\n3. **重新标记**（STW）：修正并发标记期间因用户线程继续运行而变动的标记，停顿比初始标记稍长；\n4. **并发清除**：与用户线程并发清理未标记区域。\n\n**缺点**：\n- **对 CPU 资源敏感**：并发阶段会占用 CPU，核数少时影响应用吞吐；\n- **无法处理浮动垃圾**：并发清除期间新产生的垃圾只能等下次 GC，可能出现「Concurrent Mode Failure」而退化为 Full GC；\n- **内存碎片**：标记-清除算法产生碎片，可能导致大对象分配失败。\n\n**现状**：CMS 在 **JDK 9 被标记为过时（deprecated）**，**JDK 14 中被移除**，推荐使用 G1 或 ZGC。",
+      "analysis": "面试要点：CMS 的 STW 只发生在初始标记和重新标记两个阶段；它的碎片问题可以用 `-XX:+UseCMSCompactAtFullCollection`（Full GC 时整理）和 `-XX:CMSFullGCsBeforeCompaction` 缓解。",
+      "keyPoints": [
+        "初始标记与重新标记 STW",
+        "并发标记并发清除",
+        "CPU 敏感与浮动垃圾",
+        "JDK9 过时 JDK14 移除"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-026",
+      "title": "G1 收集器的原理与特点",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "G1",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "G1",
+        "Region",
+        "默认收集器"
+      ],
+      "question": "G1 收集器有什么特点？它的运作过程是怎样的？",
+      "answer": "**特点**：\n- **并行与并发**：能利用多核缩短 STW，部分工作与应用线程并发执行；\n- **分代收集**：仍然区分新生代和老年代，但把堆划分为若干**大小相等的 Region**（每个 Region 可以是 Eden/Survivor/Old/Humongous）；\n- **空间整合**：整体是标记-整理，局部（Region 间）是标记-复制，**不会产生内存碎片**；\n- **可预测的停顿**：维护优先列表，按 `-XX:MaxGCPauseMillis` 目标选择回收价值最高的 Region（Garbage-First 名字的由来）。\n\n**运作过程**：初始标记（STW）→ 并发标记 → 最终标记（STW，处理残留引用变更）→ 筛选回收（STW，把存活对象复制到新 Region）。\n\n**默认情况**：从 **JDK 9 开始，G1 是 HotSpot 的默认垃圾收集器**；适合 4GB 以上堆、多核服务器。",
+      "analysis": "G1 的停顿时间是**软目标**，不保证每次都不超过；`MaxGCPauseMillis` 设得过小会导致每次回收的 Region 变少、GC 频率上升、吞吐量下降。超过 Region 一半大小的对象会作为 Humongous 对象直接分配在老年代 Region。",
+      "keyPoints": [
+        "Region 化内存",
+        "整体标记整理局部复制",
+        "可预测停顿时间",
+        "JDK9 起为默认收集器"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：特点**：\n\n\n**展开要点**：\n1. Region 化内存\n2. 整体标记整理局部复制\n3. 可预测停顿时间\n4. JDK9 起为默认收集器\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-027",
+      "title": "ZGC 收集器的原理与版本演进",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "ZGC",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "ZGC",
+        "低延迟",
+        "染色指针"
+      ],
+      "question": "ZGC 是如何做到低延迟的？不同 JDK 版本下 ZGC 有什么差异？",
+      "answer": "**原理**：ZGC 把标记、对象转移等主要工作与**应用线程并发**执行，通过**染色指针（colored pointers）**和**读屏障（load barrier）**保证对象移动后仍能被正确访问，因此 STW 暂停非常短，且基本不随堆大小、存活对象数量或线程数量增长。\n\n**版本演进**：\n- **JDK 11~14**：以实验特性引入，需 `-XX:+UnlockExperimentalVMOptions -XX:+UseZGC`；\n- **JDK 15~20**：正式特性，**非分代模式**，`-XX:+UseZGC`；\n- **JDK 21、22**：新增分代模式，默认仍为非分代，需 `-XX:+ZGenerational`；\n- **JDK 23**：选择 ZGC 后**默认使用分代模式**；\n- **JDK 24 起**：移除非分代模式。\n\n**注意**：ZGC 不是 JVM 默认收集器（典型 Server 环境默认仍是 G1），需要显式配置。",
+      "analysis": "低延迟不等于接口一定更快：如果慢请求来自数据库、锁竞争或下游服务，换 ZGC 对 P99 几乎没帮助；并发 GC 还会占用 CPU，CPU 配额紧张时可能影响吞吐。此外对象分配过快、并发回收跟不上时会出现 **Allocation Stall（分配停顿）**，堆要为并发回收期间的新分配预留空间。",
+      "keyPoints": [
+        "并发标记与转移",
+        "染色指针 + 读屏障",
+        "JDK23 起默认分代",
+        "非 JVM 默认收集器"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 11+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-028",
+      "title": "Minor GC、Major GC 与 Full GC 的区别",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "GC 类型",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Minor GC",
+        "Full GC",
+        "STW"
+      ],
+      "question": "关于 Minor GC、Major GC 和 Full GC，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minor GC 回收整个堆，包括老年代"
+        },
+        {
+          "key": "B",
+          "text": "Major GC 通常指老年代 GC，很多实现中与 Full GC 等价；Full GC 会回收整个堆和方法区，STW 时间最长"
+        },
+        {
+          "key": "C",
+          "text": "Minor GC 一定会触发 Full GC"
+        },
+        {
+          "key": "D",
+          "text": "Full GC 可以与用户线程完全并发执行，没有停顿"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- A 错：Minor GC（Young GC）只回收**新生代**（Eden + Survivor），因为新生代对象存活率低，通常很快。\n- B 对：Major GC 一般指老年代回收（不同收集器实现不同，常与 Full GC 混用）；Full GC 回收**整个堆 + 方法区**，STW 时间最长，应尽量避免。\n- C 错：Minor GC 后对象若能放入 Survivor 或老年代有足够空间，就不会触发 Full GC。\n- D 错：即使 CMS、G1、ZGC 有并发阶段，Full GC（退化）仍然是 STW 的。",
+      "keyPoints": [
+        "Minor GC 只回收新生代",
+        "Major GC 指老年代",
+        "Full GC 回收整堆且 STW 最长",
+        "尽量避免 Full GC"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-029",
+      "title": "Serial、ParNew 与 Parallel Scavenge 的区别",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "新生代收集器",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "Serial",
+        "ParNew",
+        "Parallel Scavenge"
+      ],
+      "question": "新生代收集器 Serial、ParNew、Parallel Scavenge 有什么区别？",
+      "answer": "- **Serial**：**单线程**收集器，回收时必须暂停所有用户线程（STW），复制算法。优点是简单高效、没有线程交互开销，适合**客户端模式**或单核 CPU、堆较小的场景（`-XX:+UseSerialGC`）。\n- **ParNew**：Serial 的**多线程**版本，同样是复制算法，可以配合 CMS 使用（`-XX:+UseParNewGC`）；JDK 9 之后已被 G1 取代，逐步废弃。\n- **Parallel Scavenge**：多线程收集器，复制算法，**关注吞吐量**（CPU 用于用户代码的时间占比）而非停顿时间，可通过 `-XX:MaxGCPauseMillis`（停顿目标）和 `-XX:GCTimeRatio`（吞吐量目标）调节，且支持**自适应调节策略**（`-XX:+UseAdaptiveSizePolicy`）。它与 **Parallel Old** 搭配使用（`-XX:+UseParallelGC`，JDK 8 默认）。",
+      "analysis": "选型口诀：单核/小堆用 Serial；需要与 CMS 搭配用 ParNew；后台批处理、追求吞吐量用 Parallel Scavenge + Parallel Old；大堆、低延迟用 G1；超大堆、极致低延迟用 ZGC。",
+      "keyPoints": [
+        "Serial 单线程 STW",
+        "ParNew 是 Serial 多线程版",
+        "Parallel Scavenge 关注吞吐",
+        "JDK8 默认 ParallelGC"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-030",
+      "title": "如何判断一个类是无用的类",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "类回收",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "类卸载",
+        "方法区回收"
+      ],
+      "question": "方法区（元空间）中，一个类要被回收需要**同时满足**哪些条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "该类的所有实例已被回收，且加载该类的 ClassLoader 已被回收，且该类对应的 Class 对象没有被任何地方引用"
+        },
+        {
+          "key": "B",
+          "text": "该类没有任何子类，且该类的所有方法都没有被调用"
+        },
+        {
+          "key": "C",
+          "text": "该类没有被 @Component 注解修饰，且没有任何静态变量"
+        },
+        {
+          "key": "D",
+          "text": "只要该类的所有实例都被回收，类就可以被卸载"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：类卸载必须同时满足「实例全部回收 + ClassLoader 被回收 + Class 对象无引用」三个条件。\n- B 错：与子类数量、方法调用无关。\n- C 错：与注解和静态变量无关。\n- D 错：仅实例回收不够，ClassLoader 和 Class 对象仍被引用时类无法卸载。",
+      "keyPoints": [
+        "实例全部回收",
+        "ClassLoader 被回收",
+        "Class 对象无引用",
+        "三者必须同时满足"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-031",
+      "title": "调用 System.gc() 是否一定触发 Full GC",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "GC 触发",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "System.gc",
+        "Full GC"
+      ],
+      "question": "判断：在代码中调用 `System.gc()` 一定会立即触发一次 Full GC。",
+      "answer": "false",
+      "analysis": "错误。`System.gc()` 只是向 JVM **建议**执行一次 Full GC，是否执行由 JVM 决定；`-XX:+DisableExplicitGC` 可以完全屏蔽显式 GC 调用（常用于防止第三方库（如某些 NIO 框架）乱调 `System.gc()` 导致长停顿）。另外 `System.runFinalization()` 也只是建议执行终结方法，生产代码中应避免依赖它们。",
+      "keyPoints": [
+        "只是建议不是保证",
+        "DisableExplicitGC 可屏蔽",
+        "第三方库乱调用需注意",
+        "不要依赖显式 GC"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-032",
+      "title": "常见的内存泄漏场景",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "内存泄漏",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "内存泄漏",
+        "排查"
+      ],
+      "question": "下列哪些是 Java 中**常见的内存泄漏**场景？",
+      "options": [
+        {
+          "key": "A",
+          "text": "静态集合中不断 add 对象且从不清理"
+        },
+        {
+          "key": "B",
+          "text": "ThreadLocal 使用后没有调用 remove()，且线程长期存活（线程池）"
+        },
+        {
+          "key": "C",
+          "text": "注册的监听器/回调没有在对象销毁时注销"
+        },
+        {
+          "key": "D",
+          "text": "在方法内部创建局部变量并随方法返回而释放"
+        },
+        {
+          "key": "E",
+          "text": "内部类（如非静态内部类、匿名类）隐式持有外部类引用，且被长期持有"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "- A 对：静态集合生命周期与类相同，对象只增不减会一直无法回收。\n- B 对：线程池中的线程长期存活，ThreadLocal 的 value 会一直挂在 ThreadLocalMap 上。\n- C 对：监听器持有被监听对象的引用，不注销会阻止对象回收。\n- D 错：方法返回后栈帧出栈，局部变量引用自然释放，属于正常回收。\n- E 对：非静态内部类隐式持有外部类实例引用，若内部类对象被长期持有（如放到静态集合或线程中），外部类也无法回收。",
+      "keyPoints": [
+        "静态集合只增不减",
+        "ThreadLocal 未 remove",
+        "监听器未注销",
+        "内部类持有外部类引用"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-033",
+      "title": "常用的 JVM 内存参数",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "JVM 参数",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "JVM 参数",
+        "堆",
+        "元空间"
+      ],
+      "question": "生产环境常用的 JVM 内存相关参数有哪些？",
+      "answer": "**堆**：\n- `-Xms`：初始堆大小；`-Xmx`：最大堆大小（**生产建议两者设为相同**，避免运行时反复扩缩容带来的性能抖动）；\n- `-Xmn`：新生代大小（或用 `-XX:NewRatio` 设置老年代/新生代比例，默认 2）；\n- `-XX:SurvivorRatio`：Eden 与 Survivor 的比例，默认 8。\n\n**元空间**：\n- `-XX:MetaspaceSize`：触发 Full GC 的初始阈值；\n- `-XX:MaxMetaspaceSize`：元空间上限（不设则只受本机内存限制）。\n\n**栈与堆外**：\n- `-Xss`：线程栈大小（默认 1MB 左右）；\n- `-XX:MaxDirectMemorySize`：直接内存上限。\n\n**GC 相关**：\n- 收集器选择：`-XX:+UseSerialGC` / `-XX:+UseParallelGC` / `-XX:+UseG1GC` / `-XX:+UseZGC`；\n- `-XX:MaxGCPauseMillis`：G1 停顿目标；\n- `-XX:+PrintGCDetails`、`-Xloggc:/path/gc.log`（JDK 9+ 统一用 `-Xlog:gc*`）。",
+      "analysis": "容器化部署时还要注意：JDK 8u191 之前 JVM 不会自动感知容器内存限制，容易被 OOM Killer 杀掉，需设置 `-XX:+UseContainerSupport` 或手动限定 `-Xmx` 为容器内存的 60%~70%。",
+      "keyPoints": [
+        "-Xms 与 -Xmx 设为一致",
+        "-Xmn/-XX:NewRatio 新生代",
+        "MetaspaceSize/MaxMetaspaceSize",
+        "容器环境注意内存限制"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-parameters-intro.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：堆**：\n\n\n**展开要点**：\n1. -Xms 与 -Xmx 设为一致\n2. -Xmn/-XX:NewRatio 新生代\n3. MetaspaceSize/MaxMetaspaceSize\n4. 容器环境注意内存限制\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-034",
+      "title": "如何选择合适的垃圾收集器",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "收集器选型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "GC 选型",
+        "G1",
+        "ZGC"
+      ],
+      "question": "生产环境应该如何选择垃圾收集器？",
+      "answer": "- **堆 < 100MB、单核或客户端应用**：`Serial`（`-XX:+UseSerialGC`）。\n- **吞吐量优先**（后台批处理、离线计算、对延迟不敏感）：`Parallel Scavenge + Parallel Old`（`-XX:+UseParallelGC`，JDK 8 默认）。\n- **响应时间优先、堆 4GB~数百 GB**：`G1`（`-XX:+UseG1GC`，JDK 9+ 默认），可设置 `-XX:MaxGCPauseMillis`。\n- **超大堆（TB 级）或极致低延迟**：`ZGC`（`-XX:+UseZGC`），JDK 23 起默认分代模式。\n- **CMS**：JDK 9 过时、JDK 14 移除，新项目不要再用。\n\n**选型步骤**：先确定业务目标（吞吐还是延迟）→ 用默认收集器跑压测 → 观察 GC 日志（暂停分布、GC 频率、分配速率）→ 再决定是否切换。**不要同时改变 JDK 版本和收集器**，否则无法归因。",
+      "analysis": "判断标准参考：若 Full GC 频率高、STW 过长影响 SLA，考虑调大堆或换 G1/ZGC；若 CPU 被 GC 线程占用过多影响吞吐，考虑增大新生代或换 Parallel GC。",
+      "keyPoints": [
+        "按吞吐与延迟目标选",
+        "G1 是 JDK9+ 默认",
+        "ZGC 用于超大堆低延迟",
+        "压测对比后再切换"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-parameters-intro.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-035",
+      "title": "为什么建议 -Xms 和 -Xmx 设置相同",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "堆参数",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "-Xms",
+        "-Xmx",
+        "调优"
+      ],
+      "question": "生产环境通常建议把 `-Xms` 和 `-Xmx` 设置成相同的值，主要原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "JVM 规定两者必须相等，否则启动失败"
+        },
+        {
+          "key": "B",
+          "text": "避免运行期堆内存反复扩缩容造成的系统调用和性能抖动"
+        },
+        {
+          "key": "C",
+          "text": "可以完全避免 Full GC"
+        },
+        {
+          "key": "D",
+          "text": "为了让元空间也使用相同的大小"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：堆扩容/缩容需要向操作系统申请或归还内存（系统调用 + 页表操作），并可能触发额外 GC，设置为相同值可以让堆大小在启动时就固定下来。\n- A 错：两者可以不同，JVM 会按需扩容。\n- C 错：Full GC 由对象分配与回收情况决定，与堆初始大小无关。\n- D 错：元空间大小由 `-XX:MetaspaceSize`/`MaxMetaspaceSize` 单独控制。",
+      "keyPoints": [
+        "避免运行时扩缩容",
+        "减少系统调用开销",
+        "两者可以不同但建议一致",
+        "与元空间无关"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-036",
+      "title": "如何开启并分析 GC 日志",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "GC 日志",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "GC 日志",
+        "排查"
+      ],
+      "question": "如何开启 GC 日志？日志里要重点关注哪些信息？",
+      "answer": "**开启方式**：\n- JDK 8：`-XX:+PrintGCDetails -XX:+PrintGCTimeStamps -Xloggc:/var/log/gc.log`；\n- JDK 9+：统一日志框架，`-Xlog:gc*:file=/var/log/gc.log:time,uptime,level,tags:filecount=10,filesize=100m`。\n\n**关注点**：\n1. **GC 频率**：Young GC 过于频繁说明新生代太小或对象分配速率过高；\n2. **STW 时长**：单次暂停是否超过业务容忍度（如 200ms）；\n3. **Full GC 次数与原因**：日志中的 `Allocation Failure`、`Metadata GC Threshold`、`Concurrent Mode Failure` 等；\n4. **回收前后堆大小**：如 `524288K->123456K(1048576K)`，可计算存活量与晋升速率；\n5. **分配速率**（allocation rate）与**晋升失败**。\n\n分析工具：GCEasy、GCViewer、GCPlot。",
+      "analysis": "建议生产环境必须开启 GC 日志（开销很小），并配合告警：Full GC 次数、GC 总耗时占比、堆使用率。JDK 9+ 的 `-Xlog:gc*` 支持按 tag 精细过滤，比 JDK 8 的参数更灵活。",
+      "keyPoints": [
+        "JDK8 PrintGCDetails",
+        "JDK9+ -Xlog:gc*",
+        "关注频率/STW/Full GC 原因",
+        "用 GCEasy 等工具分析"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-parameters-intro.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-037",
+      "title": "不设置 MaxMetaspaceSize 的风险",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "元空间参数",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "元空间",
+        "参数",
+        "容器"
+      ],
+      "question": "判断：如果不设置 `-XX:MaxMetaspaceSize`，元空间会无限制增长直到耗尽容器/本机内存，因此生产环境通常建议显式设置上限。",
+      "answer": "true",
+      "analysis": "正确。元空间使用**本地内存**，默认没有上限（只受本机或容器内存限制），动态类加载（CGLIB 代理、JSP、反射生成类、频繁热部署）会持续消耗元空间，最终触发容器 OOM Kill 或 `OutOfMemoryError: Metaspace`。建议设置 `-XX:MaxMetaspaceSize=256m~512m` 之类的上限，并配合监控告警。",
+      "keyPoints": [
+        "元空间用本地内存",
+        "默认无上限",
+        "动态类加载是主因",
+        "生产建议显式设置上限"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-038",
+      "title": "新生代与老年代的比例如何设置",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "分代调优",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "新生代",
+        "Survivor",
+        "调优"
+      ],
+      "question": "新生代、老年代、Survivor 的比例如何设置？调优时依据什么？",
+      "answer": "- **老年代 : 新生代**：`-XX:NewRatio=n`（默认 2，即新生代占堆的 1/3）；新生代可用 `-Xmn` 直接指定。\n- **Eden : Survivor**：`-XX:SurvivorRatio=n`（默认 8，即 Eden:From:To = 8:1:1）。\n- **晋升年龄**：`-XX:MaxTenuringThreshold`（默认 15）。\n\n**调优依据**：\n1. 如果 **Young GC 过于频繁**，说明新生代太小，可适当调大 `-Xmn`；\n2. 如果 **对象过早晋升**（Minor GC 后老年代增长很快），说明 Survivor 太小或晋升阈值太低，可调大 `SurvivorRatio` 或 `MaxTenuringThreshold`；\n3. 如果 **Full GC 频繁且老年代存活量不大**，说明堆整体偏小；\n4. 如果 **存活对象多、复制成本高**，可适当减小新生代。\n\n使用 Parallel GC 时可以打开 `-XX:+UseAdaptiveSizePolicy` 让 JVM 自动调整。",
+      "analysis": "注意 Survivor 也不是越大越好：Survivor 过大意味着 Eden 变小，Young GC 频率上升。核心目标是「让短命对象在新生代内消亡，让长命对象尽快晋升」，减少跨代复制。",
+      "keyPoints": [
+        "NewRatio 默认 2",
+        "SurvivorRatio 默认 8",
+        "MaxTenuringThreshold 默认 15",
+        "依据 GC 日志调整"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-intro.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-039",
+      "title": "JDK 自带的监控与故障排查工具",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "JDK 工具",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "jps",
+        "jstack",
+        "jmap",
+        "jstat"
+      ],
+      "question": "JDK 自带哪些监控和故障排查工具？各自用来做什么？",
+      "answer": "- **`jps`**：查看当前机器上的 Java 进程及主类名、进程号。\n- **`jstat`**：监视 JVM 各种运行状态，如 `-gcutil <pid> 1000` 每秒打印各区使用率、GC 次数与耗时；`-gc` 查看容量。\n- **`jinfo`**：查看/动态修改 JVM 参数，如 `jinfo -flags <pid>`、`jinfo -flag MaxHeapSize <pid>`。\n- **`jmap`**：生成堆转储快照，`jmap -dump:format=b,file=heap.hprof <pid>`；也可 `jmap -histo <pid>` 查看对象分布。\n- **`jstack`**：生成当前时刻的线程快照，`jstack <pid>`，用于排查**死锁**、**CPU 100%**、线程阻塞。\n- **`jhat`**：分析 heapdump 文件（功能弱，已不推荐，用 MAT 代替）。\n- **可视化**：`JConsole`、`VisualVM`、`MAT（Memory Analyzer Tool）`。\n- **JDK 9+**：`jcmd` 是统一的诊断入口，如 `jcmd <pid> Thread.print`、`jcmd <pid> GC.heap_dump`、`jcmd <pid> VM.native_memory`。",
+      "analysis": "生产常用组合：`jps` 找进程 → `jstat` 看 GC → `jstack` 看线程 → `jmap`/`jcmd` 导堆 → MAT 分析。JDK 9 之后很多 `jmap -heap` 功能被 `jcmd` 取代。",
+      "keyPoints": [
+        "jps 查进程",
+        "jstat 查 GC 状态",
+        "jstack 查线程与死锁",
+        "jmap/jcmd 导堆快照"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jdk-monitoring-and-troubleshooting-tools.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **`jps`**：查看当前机器上的 Java 进程及主类名、进程号。\n\n**展开要点**：\n1. jps 查进程\n2. jstat 查 GC 状态\n3. jstack 查线程与死锁\n4. jmap/jcmd 导堆快照\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-040",
+      "title": "线上 OOM 的排查流程",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "OOM 排查",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "OOM",
+        "排查",
+        "MAT"
+      ],
+      "question": "线上服务出现 `OutOfMemoryError`，完整的排查流程是什么？",
+      "answer": "**1. 保留现场**（最重要）：启动参数加上\n```bash\n-XX:+HeapDumpOnOutOfMemoryError\n-XX:HeapDumpPath=/var/log/dump\n```\n这样 OOM 时自动导出堆快照；也可以手动 `jmap -dump:live,format=b,file=heap.hprof <pid>`。\n\n**2. 区分 OOM 类型**：\n- `Java heap space`：堆不足（内存泄漏或容量不足）；\n- `Metaspace`：类加载过多；\n- `Direct buffer memory`：堆外内存泄漏；\n- `unable to create new native thread`：线程数过多。\n\n**3. 分析堆快照**：用 MAT 打开 hprof，看 **Leak Suspects**、**Dominator Tree**（按 Retained Heap 排序），定位占用最大的对象及其引用链，判断是**内存泄漏**（对象本该回收却一直被引用）还是**容量不足**（确实是活对象太多）。\n\n**4. 验证修复**：定位到泄漏点（如静态集合、ThreadLocal、监听器未注销）后修复，压测验证。",
+      "analysis": "注意：导出的堆快照文件可能很大（数 GB），要确保磁盘空间充足；`jmap -dump` 会造成一段时间停顿，生产高峰期要谨慎，优先使用 `-XX:+HeapDumpOnOutOfMemoryError` 自动导出。",
+      "keyPoints": [
+        "HeapDumpOnOutOfMemoryError 保留现场",
+        "区分 heap/metaspace/direct",
+        "MAT 看 Leak Suspects",
+        "判断泄漏还是容量不足"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jdk-monitoring-and-troubleshooting-tools.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：1. 保留现场**（最重要）：启动参数加上\n\n\n**展开要点**：\n1. HeapDumpOnOutOfMemoryError 保留现场\n2. 区分 heap/metaspace/direct\n3. MAT 看 Leak Suspects\n4. 判断泄漏还是容量不足\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-041",
+      "title": "线上 CPU 100% 的排查流程",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "CPU 飙高排查",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "CPU 100%",
+        "jstack",
+        "排查"
+      ],
+      "question": "线上 Java 服务 CPU 飙到 100%，怎么定位到具体代码？",
+      "answer": "**步骤**：\n```bash\n# 1. 找到 CPU 占用最高的 Java 进程\ntop -c\n# 2. 找到该进程中 CPU 占用最高的线程（-H 显示线程）\ntop -Hp <pid>\n# 3. 把线程号转成 16 进制\nprintf \"%x\\n\" <tid>\n# 4. 导出线程快照并搜索该线程\njstack <pid> | grep -A 20 <tid的16进制>\n```\n\n从线程栈顶的**栈帧**就能看出是哪个方法在空转或死循环。\n\n**常见原因**：\n- **死循环**（如 HashMap 并发扩容、错误重试逻辑）；\n- **频繁 GC**（用 `jstat -gcutil` 确认，GC 线程占满 CPU）；\n- **正则回溯**（复杂正则 + 恶意输入）；\n- **序列化/加解密**等 CPU 密集计算；\n- **频繁创建对象导致内存抖动**。\n\n也可以用 `arthas` 的 `thread -n 3` 直接打印最忙的 3 个线程栈。",
+      "analysis": "若 `jstack` 里看到 `VM Thread` 或 GC 线程占 CPU，多半是 GC 问题，应结合 GC 日志和堆快照一起分析；如果看到业务线程，多半是代码死循环或计算密集。",
+      "keyPoints": [
+        "top -Hp 找线程",
+        "线程号转十六进制",
+        "jstack 定位栈顶方法",
+        "区分死循环与频繁 GC"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：步骤**：\n\n\n**展开要点**：\n1. top -Hp 找线程\n2. 线程号转十六进制\n3. jstack 定位栈顶方法\n4. 区分死循环与频繁 GC\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-jvm-042",
+      "title": "内存泄漏与内存溢出的区别",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "内存泄漏与溢出",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "内存泄漏",
+        "OOM",
+        "概念辨析"
+      ],
+      "question": "内存泄漏（Memory Leak）和内存溢出（OOM）有什么区别？两者有什么关系？",
+      "answer": "- **内存泄漏**：程序中**不再使用的对象仍然被引用**，无法被 GC 回收，导致可用内存逐渐减少。泄漏是**原因**，是一个长期累积的过程。\n- **内存溢出（OutOfMemoryError）**：申请内存时**没有足够空间**，JVM 抛出错误。溢出是**结果**。\n\n**两者关系**：内存泄漏最终会导致内存溢出；但内存溢出不一定由泄漏引起——堆容量本身设置得太小、瞬间大量对象分配（如一次性查询百万条数据）也会 OOM。\n\n**典型泄漏场景**：静态集合只增不减、ThreadLocal 未 remove、监听器/回调未注销、非静态内部类持有外部类引用、`String.substring` 旧版本（JDK 6 及之前）导致的泄漏（已被修复）、数据库连接/IO 流未关闭。",
+      "analysis": "排查思路：先看堆快照中占比最大的对象 → 看它的引用链（GCRoot 到对象的路径）→ 判断这个引用是「必要」还是「意外残留」，后者即为泄漏点。",
+      "keyPoints": [
+        "泄漏是原因溢出是结果",
+        "泄漏不一定立刻 OOM",
+        "OOM 也可能只是容量不足",
+        "定位看引用链"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-jvm-043",
+      "title": "jstack 中的线程状态含义",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "线程状态",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "jstack",
+        "线程状态",
+        "BLOCKED"
+      ],
+      "question": "在 `jstack` 输出中，线程状态 `BLOCKED` 与 `WAITING` 的区别是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "BLOCKED 表示线程在等待获取 synchronized 锁；WAITING 表示线程主动调用 wait()/join()/park() 等待被唤醒"
+        },
+        {
+          "key": "B",
+          "text": "BLOCKED 表示线程正在执行耗时计算；WAITING 表示线程被挂起"
+        },
+        {
+          "key": "C",
+          "text": "两者完全等价，只是不同 JDK 版本的命名差异"
+        },
+        {
+          "key": "D",
+          "text": "BLOCKED 表示线程已终止；WAITING 表示线程等待 CPU 调度"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：`BLOCKED` 是**等待进入 synchronized 临界区**（锁被其他线程占用）；`WAITING` 是线程**主动**调用 `Object.wait()`、`Thread.join()`、`LockSupport.park()` 后等待其他线程唤醒，唤醒后重新竞争锁。\n- B 错：耗时计算对应 `RUNNABLE`，被挂起（sleep/park 带超时）对应 `TIMED_WAITING`。\n- C 错：两者语义不同。\n- D 错：已终止对应 `TERMINATED`，等待 CPU 调度属于 `RUNNABLE` 状态（就绪/运行）。",
+      "keyPoints": [
+        "BLOCKED 等待 synchronized 锁",
+        "WAITING 主动 wait/join/park",
+        "TIMED_WAITING 带超时等待",
+        "RUNNABLE 含就绪与运行"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-044",
+      "title": "jmap 导出堆快照是否会造成停顿",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "堆快照",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jmap",
+        "STW",
+        "生产风险"
+      ],
+      "question": "判断：在生产环境执行 `jmap -dump:live,format=b,file=heap.hprof <pid>` 会触发一次 Full GC 并造成较长的应用停顿。",
+      "answer": "true",
+      "analysis": "正确。`-dump:live` 会**只保留存活对象**，需要先触发一次 Full GC 来清理不可达对象，然后遍历堆并把对象写入文件，这个过程会造成明显的 STW 停顿（堆越大越久）。因此生产环境应避免在高峰期手动导出，优先配置 `-XX:+HeapDumpOnOutOfMemoryError` 让 JVM 在 OOM 时自动导出，或使用低开销的采样分析工具（如 `jcmd GC.heap_info`、Arthas 的 `heapdump` 之外的采样功能）。",
+      "keyPoints": [
+        "live 会触发 Full GC",
+        "导出过程 STW",
+        "堆越大停顿越久",
+        "优先用 HeapDumpOnOutOfMemoryError"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-jvm-045",
+      "title": "JVM 调优的一般思路与步骤",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "调优方法论",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "调优",
+        "方法论",
+        "压测"
+      ],
+      "question": "JVM 调优的一般思路和步骤是什么？什么时候才需要调优？",
+      "answer": "**前提**：先保证代码和架构没有问题，JVM 调优是**最后手段**。如果业务本身有慢 SQL、无界集合、频繁远程调用，换 GC 解决不了问题。\n\n**步骤**：\n1. **明确目标**：吞吐优先还是延迟优先？目标停顿时间是多少？\n2. **建立基线**：在压测环境用当前参数跑出基线指标（QPS、P99、GC 频率、STW 时长、堆使用率）。\n3. **收集数据**：开启 GC 日志，用 `jstat`、`jmap`、Arthas 观察运行时状态。\n4. **定位瓶颈**：是 Young GC 频繁、Full GC 频繁、单次 STW 过长，还是内存泄漏。\n5. **调整参数**：优先调堆大小和分代比例，其次选收集器；**每次只改一个变量**。\n6. **回归验证**：同样的压测条件对比指标，确认改善后再灰度上线。\n\n**常见经验值**：堆一般设置为容器内存的 50%~70%；`-Xms=-Xmx`；`-XX:MaxGCPauseMillis` 不要设得过于激进。",
+      "analysis": "调优中最大的误区是「照抄别人的参数」。不同应用的对象分配速率、存活率、堆大小差异巨大，必须基于自己的压测数据调整。",
+      "keyPoints": [
+        "先优化代码再调 JVM",
+        "明确吞吐或延迟目标",
+        "每次只改一个参数",
+        "压测验证后再灰度"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "GC",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-047"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-046",
+      "title": "如何判断对象可以被回收？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "可达性分析",
+      "question": "JVM 如何判断一个对象「已死」可以被回收？引用计数为什么不够用？",
+      "answer": "HotSpot 使用**可达性分析**：从 GC Roots 出发沿引用链遍历，不可达对象判定为可回收。\n\n引用计数法给每个对象计引用数，为 0 即回收，但无法解决**循环引用**（A↔B 互相引用但都不可达），因此 Java 不采用它作为主算法。",
+      "analysis": "入口题。下一步自然追问：GC Roots 包含哪些？",
+      "keyPoints": [
+        "可达性分析",
+        "GC Roots",
+        "引用计数循环引用问题"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "GC",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-048",
+        "tech-jvm-022"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-047",
+      "title": "GC Roots 包含哪些对象？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "GC Roots",
+      "question": "可达性分析的起点 GC Roots 通常包括哪些？",
+      "answer": "常见 GC Roots：\n1. 虚拟机栈中引用的对象（局部变量表）\n2. 本地方法栈中 JNI 引用的对象\n3. 方法区/元空间中类静态属性引用的对象\n4. 方法区中常量引用的对象（如字符串常量池）\n5. 被同步锁持有的对象\n6. JVM 内部引用（类加载器、异常对象等）",
+      "analysis": "追问：不可达就一定立刻回收吗？四种引用如何影响？",
+      "keyPoints": [
+        "栈帧局部变量",
+        "静态字段",
+        "常量",
+        "JNI",
+        "锁对象"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "GC",
+        "finalize",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-049"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-048",
+      "title": "对象不可达后一定会立刻被回收吗？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "对象回收过程",
+      "question": "可达性分析判定对象不可达后，回收是否立即发生？finalize 还值得依赖吗？",
+      "answer": "不一定立刻回收。经典流程中，对象会先被标记，若重写了 `finalize()` 且未执行过，有机会在 F-Queue 中「自救」一次；之后再次不可达才会真正回收。\n\n**实践上**：`finalize` 已过时且不确定，不要依赖它释放资源；请用 try-with-resources / Cleaner。",
+      "keyPoints": [
+        "两次标记",
+        "finalize 不可依赖",
+        "用 try-with-resources"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "分代",
+        "Survivor",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-050",
+        "tech-jvm-024"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-049",
+      "title": "新生代为什么是 8:1:1？两个 Survivor 的作用是什么？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "分代与 Survivor",
+      "question": "经典 HotSpot 新生代 Eden:From:To 为什么默认约 8:1:1？为什么需要两个 Survivor？",
+      "answer": "**8:1:1 的原因**：新生代用复制算法，必须预留一块 Survivor 放存活对象。绝大多数对象朝生夕死，Eden 占大头可提高分配吞吐；两个 Survivor 各约 10%，保证复制时有空间。\n\n**两个 Survivor**：Minor GC 时把 Eden + From 的存活对象复制到 To，然后清空 Eden/From，再交换 From/To 角色。只有一块 Survivor 无法在复制过程中同时充当「源」和「目标」。",
+      "analysis": "追问：对象何时晋升老年代？与年龄阈值、动态年龄判定的关系？",
+      "keyPoints": [
+        "复制算法需预留空间",
+        "朝生夕死",
+        "From/To 角色互换"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "晋升",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-049"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-050",
+      "title": "对象什么时候会晋升到老年代？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "对象晋升",
+      "question": "哪些情况下对象会进入老年代？",
+      "answer": "1. **年龄阈值**：在 Survivor 中熬过多次 Minor GC，年龄达到 `-XX:MaxTenuringThreshold`（默认 15）\n2. **动态年龄**：同龄对象大小总和超过 Survivor 一半，年龄 ≥ 该值的对象提前晋升\n3. **大对象**：直接在老年代分配（`-XX:PretenureSizeThreshold`，Serial/ParNew）\n4. **空间担保失败**等分配策略导致直接进老年代",
+      "keyPoints": [
+        "年龄阈值",
+        "动态年龄判定",
+        "大对象直接进老年代"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "类加载",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-052",
+        "tech-jvm-014"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-051",
+      "title": "双亲委派是什么，为什么需要它？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "双亲委派",
+      "question": "用自己的话解释双亲委派模型，并说明它解决了什么问题。",
+      "answer": "类加载器收到加载请求时，**先委派给父加载器**，父加载器无法完成才自己加载。\n\n**好处**：\n1. 避免核心类被篡改（如自定义 `java.lang.String` 不会由 AppClassLoader 加载）\n2. 保证类的唯一性：同一类由同一加载器加载，避免多份核心类并存",
+      "analysis": "追问：如何打破？哪些场景必须打破？",
+      "keyPoints": [
+        "先父后子",
+        "保护核心类",
+        "保证唯一性"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "类加载",
+        "SPI",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-051"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-052",
+      "title": "哪些场景需要打破双亲委派？怎么破？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "打破双亲委派",
+      "question": "举出需要打破双亲委派的典型场景，并说明常见做法。",
+      "answer": "**场景**：\n1. **JDBC/SPI**：核心库（Bootstrap/Platform）要加载应用层实现类 → **线程上下文类加载器（TCCL）**\n2. **热部署 / 模块化**（OSGi、Tomcat 隔离）：子优先或平行加载器\n3. **自定义加密 Class 文件**：重写 `findClass`/`loadClass`\n\n**做法**：重写 `loadClass` 改变委派顺序，或使用 TCCL 反向委派。",
+      "keyPoints": [
+        "SPI + TCCL",
+        "热部署",
+        "重写 loadClass"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "调优",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-034",
+        "tech-jvm-054"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-053",
+      "title": "为什么建议 -Xms 与 -Xmx 设成一样？由此引出什么问题？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "堆参数",
+      "question": "生产环境为什么常把 -Xms 和 -Xmx 设为相同？若堆过大又会带来什么新问题？",
+      "answer": "**相同的原因**：避免运行期反复向 OS 申请/释放堆内存，减少伸缩带来的停顿与碎片；启动即按最大堆分配，行为更稳定。\n\n**堆过大的代价**：Full GC 停顿可能更长、内存浪费、容器环境下易被 OOM Killer。因此还要结合吞吐、延迟目标与 GC 类型（G1/ZGC）继续调。",
+      "keyPoints": [
+        "避免堆伸缩",
+        "稳定可预期",
+        "过大增加 GC 压力"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "G1",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-jvm-026"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-054",
+      "title": "G1 的 Region 与「停顿可预测」是怎么联系起来的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "G1",
+      "question": "G1 如何通过 Region 与回收集合实现相对可预测的停顿？",
+      "answer": "G1 把堆切成等大 Region，跟踪每个 Region 的「回收收益」（垃圾占比）。Mixed GC 时按停顿目标挑选收益最高的 Region 进入 CSet 回收，从而在吞吐与停顿之间折中，而不是整堆扫描清理。",
+      "keyPoints": [
+        "Region",
+        "CSet",
+        "停顿目标",
+        "按收益回收"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "StringTable",
+        "常用类关联"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-jvm-055",
+      "title": "StringTable 与堆内存的关系（JDK 7+）",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "字符串常量池",
+      "question": "JDK 7 之后字符串常量池在哪里？大量 intern 可能引发什么问题？",
+      "answer": "JDK 7 起 **StringTable 移到堆**。`intern()` 会把首次出现的字符串放入池中复用。\n\n大量动态 `intern` 可能让堆中驻留过多字符串，引发内存占用升高甚至 OOM；应用中应谨慎 intern 无界输入。",
+      "keyPoints": [
+        "JDK7 起在堆",
+        "intern 复用",
+        "无界 intern 风险"
+      ]
+    }
+  ]
+}

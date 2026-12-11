@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "packId": "ruankao-exam",
+  "name": "软考高项",
+  "module": "ruankao",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "PMBOK / 软考高项公开大纲与知识体系",
+    "url": "https://www.pmi.org/ / 软考官方大纲",
+    "license": "依据公开考试大纲与知识体系原创改编，非官方真题"
+  },
+  "questions": [
+    {
+      "id": "ruankao-exam-001",
+      "title": "信息系统项目的特点",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "信息化基础",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "信息化基础"
+      ],
+      "question": "与一般工程项目相比，信息系统工程项目的特点不包括以下哪项？",
+      "answer": "C",
+      "analysis": "- C 是正确答案（\"不包括\"）：信息系统项目以**无形的软件/信息产品**为主，交付成果是逻辑产品，可见性差，难以像工程项目那样直观检查。\n- A、B、D 都是信息系统项目的典型特点：可见性差、需求易变、知识密集、人员依赖高。\n\n**软考高频**：信息系统项目的特点——无形性、渐进明细、需求多变、知识密集、团队年轻化、用户参与重要。",
+      "keyPoints": [
+        "无形性",
+        "需求易变",
+        "知识密集",
+        "可见性差"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "可见性较差，进度与质量难以度量"
+        },
+        {
+          "key": "B",
+          "text": "需求容易变更，范围控制难度大"
+        },
+        {
+          "key": "C",
+          "text": "有形的实体产品为主，交付成果易于直观检查"
+        },
+        {
+          "key": "D",
+          "text": "知识密集型，对人员依赖度高"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-002",
+      "title": "EVM 案例计算",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-case",
+      "knowledgePoint": "挣值管理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "软考高项",
+        "挣值管理"
+      ],
+      "question": "某信息系统项目总预算 100 万元，工期 10 个月。第 6 个月末检查：计划完成 60%，实际完成 50%，实际花费 65 万元。以下说法正确的是？",
+      "answer": "B",
+      "analysis": "- PV = 100×60% = 60 万元\n- EV = 100×50% = 50 万元\n- AC = 65 万元\n- **CV = EV−AC = 50−65 = −15 万元**（成本超支，A 错）\n- **SV = EV−PV = 50−60 = −10 万元**（进度落后）\n- **CPI = EV/AC = 50/65 ≈ 0.77**（成本超支，C 错）\n- SPI = 50/60 ≈ 0.83（进度落后，D 错）\n\n故 B 正确。",
+      "keyPoints": [
+        "PV=60,EV=50,AC=65",
+        "CV=-15超支",
+        "SV=-10落后",
+        "CPI≈0.77"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "CV=+15 万元，成本节约"
+        },
+        {
+          "key": "B",
+          "text": "SV=-10 万元，进度落后；CPI≈0.77，成本超支"
+        },
+        {
+          "key": "C",
+          "text": "CPI=1.3，成本绩效良好"
+        },
+        {
+          "key": "D",
+          "text": "项目进度提前、成本节约"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-003",
+      "title": "软件生命周期模型",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "开发模型",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "开发模型"
+      ],
+      "question": "需求明确、技术成熟、项目规模较大的信息系统项目，最适合采用哪种生命周期模型？",
+      "answer": "A",
+      "analysis": "- A 对：**瀑布模型**（预测型）阶段分明、文档驱动，适合**需求明确稳定、技术成熟、规模较大**的项目。\n- B 错：原型法适合需求不明确、需可视化确认的场景。\n- C 错：螺旋模型强调风险分析，适合高风险大型项目。\n- D 错：敏捷适合需求变化快、需快速响应的项目。",
+      "keyPoints": [
+        "瀑布=需求明确稳定",
+        "原型=需求不清",
+        "螺旋=高风险",
+        "敏捷=变化快"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "瀑布模型"
+        },
+        {
+          "key": "B",
+          "text": "原型法"
+        },
+        {
+          "key": "C",
+          "text": "螺旋模型"
+        },
+        {
+          "key": "D",
+          "text": "敏捷开发"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-004",
+      "title": "项目章程的作用",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "立项管理",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "立项管理"
+      ],
+      "question": "判断：项目章程由项目经理编写并签发，用于详细规定项目的进度计划和成本预算。",
+      "answer": "false",
+      "analysis": "错误。项目章程应由**项目发起人（或更高级管理层）签发**，用于**正式批准项目立项**并授权项目经理动用组织资源。章程内容是**高层级**的（项目目标、里程碑、总体预算、关键干系人、项目经理权责等），不包括详细的进度计划与成本预算——那是项目管理计划的内容。",
+      "keyPoints": [
+        "发起人或高层签发",
+        "正式立项授权",
+        "高层级内容",
+        "非详细计划"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "ruankao-exam-005",
+      "title": "需求分析层次",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "需求管理",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "需求管理"
+      ],
+      "question": "软件需求分析通常分为哪几个层次？各层次分别关注什么？",
+      "answer": "软件需求分析一般分为四个层次：\n\n1. **业务需求**：组织/客户对系统的高层次目标与期望，说明\"为什么要做这个系统\"，通常体现在项目章程与可行性研究中。\n2. **用户需求**：用户使用系统要完成的任务，描述\"用户能用系统做什么\"，常用用例、用户故事表达。\n3. **功能需求**：系统必须提供的具体功能与服务，说明\"系统应该做什么\"，是设计与开发的核心依据。\n4. **非功能需求**：系统的质量属性与约束，如性能、安全性、可靠性、可用性、可维护性、兼容性等（\"做得多好\"）。\n\n此外还有**接口需求**、**设计约束**等。需求分析的产出是需求规格说明书（SRS），并经评审确认形成需求基线。",
+      "analysis": "软考高频：业务需求（为什么）→用户需求（用户做什么）→功能需求（系统做什么）→非功能需求（质量属性）。需求基线是需求变更管理的基准。",
+      "keyPoints": [
+        "业务/用户/功能/非功能需求",
+        "需求规格说明书",
+        "需求基线"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "ruankao-exam-006",
+      "title": "关键路径与总时差",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-case",
+      "knowledgePoint": "进度管理",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "进度管理"
+      ],
+      "question": "某项目网络计划中，活动 A 的最早开始时间为第 3 天，最迟开始时间为第 5 天，则活动 A 的总时差为？",
+      "answer": "A",
+      "analysis": "- **总时差 = 最迟开始时间 − 最早开始时间 = 5 − 3 = 2 天**。\n\n总时差是在不影响项目总工期的前提下，活动可以推迟的时间。总时差为 0 的活动位于关键路径上。",
+      "keyPoints": [
+        "总时差=LS−ES",
+        "2天",
+        "总时差0即关键活动"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 天"
+        },
+        {
+          "key": "B",
+          "text": "8 天"
+        },
+        {
+          "key": "C",
+          "text": "3 天"
+        },
+        {
+          "key": "D",
+          "text": "5 天"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-007",
+      "title": "软件测试层次",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "测试管理",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "测试管理"
+      ],
+      "question": "主要验证模块之间接口与交互正确性的测试是？",
+      "answer": "B",
+      "analysis": "- B 对：**集成测试**将模块组装后测试，重点验证模块之间的**接口与交互**是否正确。\n- A 错：单元测试针对单个模块/函数的内部逻辑。\n- C 错：系统测试针对整个系统是否满足需求规格（功能与非功能）。\n- D 错：验收测试由用户执行，验证系统是否满足验收标准与业务需求。\n\n**测试层次**：单元 → 集成 → 系统 → 验收（由内到外、由开发方到用户）。",
+      "keyPoints": [
+        "单元/集成/系统/验收",
+        "集成测接口",
+        "系统测需求",
+        "验收用户执行"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "单元测试"
+        },
+        {
+          "key": "B",
+          "text": "集成测试"
+        },
+        {
+          "key": "C",
+          "text": "系统测试"
+        },
+        {
+          "key": "D",
+          "text": "验收测试"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-008",
+      "title": "配置管理",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "配置管理",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "配置管理"
+      ],
+      "question": "信息系统项目配置管理的主要活动包括哪些？配置库如何划分？",
+      "answer": "**配置管理主要活动**：\n1. **制定配置管理计划**；\n2. **配置项识别**：确定哪些工作产品作为配置项，赋予唯一标识与版本；\n3. **配置库管理**：建立并维护配置库；\n4. **版本控制**：管理配置项的版本演变；\n5. **变更控制**：对配置项的变更进行评估与审批；\n6. **配置审计**：验证配置项的完整性与一致性（功能配置审计、物理配置审计）；\n7. **状态报告**：记录并报告配置项状态。\n\n**配置库的三种类型**：\n- **开发库（动态库）**：开发人员日常使用，变更不受控；\n- **受控库（主库）**：存放已通过评审的配置项，变更需走流程；\n- **产品库（静态库/发行库）**：存放已发布的产品版本，变更需严格审批。",
+      "analysis": "软考高频：配置项、配置库三库（开发/受控/产品）、配置审计、基线。受控库的变更必须走变更控制流程。",
+      "keyPoints": [
+        "配置项识别",
+        "版本控制",
+        "三库：开发/受控/产品",
+        "配置审计"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "ruankao-exam-009",
+      "title": "论文写作结构",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-essay",
+      "knowledgePoint": "论文写作",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "软考高项",
+        "论文写作"
+      ],
+      "question": "信息系统项目管理师论文的一般写作结构是怎样的？应该注意哪些要点？",
+      "answer": "**论文标准结构（约 2500~3000 字）**：\n\n1. **摘要（约 200~300 字）**：概述项目背景、自己的角色、所论述的知识领域与主要做法、项目成果。\n2. **正文**：\n   - **项目背景与概述**：项目名称、客户、合同金额、工期、技术架构、团队规模，自己的角色与职责（真实、具体、可量化）。\n   - **理论概述**：简述所论述知识领域（如进度管理）的概念、过程与相关技术。\n   - **实践过程（重点）**：结合项目具体论述如何规划、执行、控制该知识领域——用了什么方法、工具，遇到什么问题，如何解决，体现\"理论+实践\"。\n   - **结果与总结**：项目成效、经验教训、后续改进。\n3. **结尾**：总结全文，升华主题。\n\n**评分要点**：\n- **切合题意**：紧扣试题给出的知识领域；\n- **项目真实可信**：前后一致，数据合理，细节具体；\n- **理论与实践结合**：不能只背理论，要有具体的项目实践描述；\n- **逻辑清晰、表达流畅**；\n- **篇幅达标**、书写工整。\n\n**建议**：平时准备 2~3 个不同背景的\"万能项目案例\"，熟悉各知识领域的写作框架，考场上灵活套用。",
+      "analysis": "软考论文关键：项目背景要真实具体、理论与实践结合、紧扣题意。忌空谈理论或脱离题目。",
+      "keyPoints": [
+        "摘要+正文+结尾",
+        "项目背景真实具体",
+        "理论结合实践",
+        "紧扣题意"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "ruankao-exam-010",
+      "title": "合同类型",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "合同管理",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "合同管理"
+      ],
+      "question": "对于需求明确、范围清晰、工期较短的信息系统项目，最适合采用哪种合同类型？",
+      "answer": "C",
+      "analysis": "- C 对：**固定总价合同**价格固定，买方风险低，卖方承担成本超支风险，适合**范围明确、需求清晰**的项目。\n- A、D 错：成本补偿合同（成本加酬金）买方承担成本风险，适合范围不明确、探索性强的项目。\n- B 错：工料合同按工时与材料计费，适合规模小、需快速签约或无法明确范围的项目。\n\n**风险分担**：固定总价——卖方风险大；成本补偿——买方风险大；工料——居中。",
+      "keyPoints": [
+        "固定总价=范围明确",
+        "成本补偿=范围不清",
+        "工料=小项目快速"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "成本补偿合同"
+        },
+        {
+          "key": "B",
+          "text": "工料合同"
+        },
+        {
+          "key": "C",
+          "text": "固定总价合同"
+        },
+        {
+          "key": "D",
+          "text": "成本加酬金合同"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-011",
+      "title": "信息安全三要素",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-comprehensive",
+      "knowledgePoint": "信息安全",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "软考高项",
+        "信息安全"
+      ],
+      "question": "信息安全的三个基本要素（CIA 三要素）是指？",
+      "answer": "A",
+      "analysis": "- A 对：信息安全三要素（CIA）——**保密性（Confidentiality）**：信息不泄露给未授权者；**完整性（Integrity）**：信息不被篡改；**可用性（Availability）**：授权者可按需使用。\n- B、D 中的真实性、不可否认性、可审计性等是安全机制的目标，但不属于经典 CIA 三要素。\n- C 是软件质量属性。",
+      "keyPoints": [
+        "CIA：保密性/完整性/可用性"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "保密性、完整性、可用性"
+        },
+        {
+          "key": "B",
+          "text": "真实性、不可否认性、可控性"
+        },
+        {
+          "key": "C",
+          "text": "可靠性、可维护性、可扩展性"
+        },
+        {
+          "key": "D",
+          "text": "机密性、认证性、审计性"
+        }
+      ]
+    },
+    {
+      "id": "ruankao-exam-012",
+      "title": "风险定量分析技术",
+      "categoryId": "ruankao",
+      "subCategoryId": "ruankao-case",
+      "knowledgePoint": "风险管理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "软考高项",
+        "风险管理"
+      ],
+      "question": "以下哪种技术属于风险定量分析（而非定性分析）？",
+      "answer": "B",
+      "analysis": "- B 对：**蒙特卡洛模拟**（以及决策树分析、敏感性分析、影响图、预期货币价值 EMV 分析）属于**定量**风险分析技术，用数据与模型量化风险对项目目标的影响。\n- A、C、D 错：概率影响矩阵、风险分类、风险优先级排序属于**定性**风险分析。\n\n**区分**：定性分析——主观评估、排序、分类；定量分析——数值模拟与建模。",
+      "keyPoints": [
+        "定量：蒙特卡洛/决策树/EMV",
+        "定性：概率影响矩阵/分类/排序"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "信息系统项目管理师（第 4 版教材）/ 公开考试大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "风险概率与影响矩阵"
+        },
+        {
+          "key": "B",
+          "text": "蒙特卡洛模拟"
+        },
+        {
+          "key": "C",
+          "text": "风险分类"
+        },
+        {
+          "key": "D",
+          "text": "风险优先级排序"
+        }
+      ]
+    }
+  ]
+}

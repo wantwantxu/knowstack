@@ -1,0 +1,755 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch02",
+  "name": "JVM 教材题库 · Java 内存区域与 OOM",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch02-001",
+      "title": "下列运行时数据区域中，属于线程私有的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "运行时数据区域划分",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "运行时数据区域划分"
+      ],
+      "question": "下列运行时数据区域中，属于线程私有的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 堆"
+        },
+        {
+          "key": "B",
+          "text": "方法区"
+        },
+        {
+          "key": "C",
+          "text": "程序计数器"
+        },
+        {
+          "key": "D",
+          "text": "运行时常量池"
+        }
+      ],
+      "answer": "C",
+      "analysis": "程序计数器、虚拟机栈、本地方法栈是线程私有的，随线程创建而创建；Java 堆与方法区（含运行时常量池）是所有线程共享的。\n\n**逐项辨析**\n- **A**：Java 堆是线程共享的，也是垃圾收集器管理的主要区域。\n- **B**：方法区是线程共享的，存放类型信息、常量与静态变量。\n- **D**：运行时常量池是方法区的一部分，同样线程共享。",
+      "keyPoints": [
+        "运行时数据区域划分",
+        "教材依据：第2章 Java内存区域与内存溢出异常",
+        "程序计数器"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-002",
+      "title": "关于方法区、永久代与元空间，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "方法区、运行时常量池与元空间",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法区、运行时常量池与元空间"
+      ],
+      "question": "关于方法区、永久代与元空间，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方法区是 JVM 规范中的概念，永久代是 HotSpot 在 JDK 7 及以前对它的实现"
+        },
+        {
+          "key": "B",
+          "text": "JDK 8 起使用元空间实现方法区，元空间使用本地内存"
+        },
+        {
+          "key": "C",
+          "text": "JDK 8 之后方法区不会再出现内存溢出"
+        },
+        {
+          "key": "D",
+          "text": "运行时常量池是方法区的一部分"
+        },
+        {
+          "key": "E",
+          "text": "元空间默认大小受 -Xmx 限制"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "方法区是规范概念，永久代是 HotSpot 的实现，JDK 8 起被元空间取代并使用本地内存；运行时常量池属于方法区的一部分。JDK 8 之后仍可能抛出 java.lang.OutOfMemoryError: Metaspace，元空间大小由 -XX:MaxMetaspaceSize 控制，而非 -Xmx。\n\n**逐项辨析**\n- **C**：错误。元空间同样会溢出，例如大量动态生成类时抛出 OutOfMemoryError: Metaspace。\n- **E**：错误。元空间使用本地内存，默认只受本机内存限制，不受 -Xmx 约束。",
+      "keyPoints": [
+        "方法区、运行时常量池与元空间",
+        "教材依据：第2章 Java内存区域与内存溢出异常",
+        "方法区是 JVM 规范中的概念，永久代是 HotSpot 在 JDK 7 及以前对它的实现",
+        "JDK 8 起使用元空间实现方法区，元空间使用本地内存",
+        "运行时常量池是方法区的一部分"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-003",
+      "title": "HotSpot 中遇到 new 指令创建对象时，正确的处理顺序是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "HotSpot对象的创建过程",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "HotSpot对象的创建过程"
+      ],
+      "question": "HotSpot 中遇到 new 指令创建对象时，正确的处理顺序是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分配内存 → 类加载检查 → 设置对象头 → 初始化零值 → 执行 <init>"
+        },
+        {
+          "key": "B",
+          "text": "类加载检查 → 分配内存 → 初始化零值 → 设置对象头 → 执行 <init>"
+        },
+        {
+          "key": "C",
+          "text": "类加载检查 → 初始化零值 → 分配内存 → 执行 <init> → 设置对象头"
+        },
+        {
+          "key": "D",
+          "text": "类加载检查 → 分配内存 → 执行 <init> → 设置对象头 → 初始化零值"
+        }
+      ],
+      "answer": "B",
+      "analysis": "创建对象共五步：①类加载检查（确认类是否已加载、解析、初始化）；②分配内存（指针碰撞或空闲列表）；③初始化零值（保证字段不赋初值也能直接使用）；④设置对象头（哈希码、GC 年龄、锁状态、类型指针）；⑤执行 <init> 方法按构造函数初始化。\n\n**逐项辨析**\n- **A**：顺序错误，必须先做类加载检查再分配内存。\n- **C**：零值初始化发生在分配内存之后，且对象头要在 <init> 之前设置。\n- **D**：<init> 是最后一步，对象头与零值初始化都必须在它之前完成。",
+      "keyPoints": [
+        "HotSpot对象的创建过程",
+        "教材依据：第2章 Java内存区域与内存溢出异常",
+        "类加载检查 → 分配内存 → 初始化零值 → 设置对象头 → 执行 <init>"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-005",
+      "title": "HotSpot 对象头（Object Header）中的 Mark Word 可能记录下列哪些信息？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "对象内存布局与访问定位",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "对象内存布局与访问定位"
+      ],
+      "question": "HotSpot 对象头（Object Header）中的 Mark Word 可能记录下列哪些信息？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象的哈希码"
+        },
+        {
+          "key": "B",
+          "text": "GC 分代年龄"
+        },
+        {
+          "key": "C",
+          "text": "锁状态标志与持有的锁记录指针"
+        },
+        {
+          "key": "D",
+          "text": "偏向线程 ID 与偏向时间戳"
+        },
+        {
+          "key": "E",
+          "text": "对象所有字段的值"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "Mark Word 是一段「弹性」的数据结构，在不同锁状态下复用同一块空间：无锁时存哈希码、GC 年龄；偏向锁时存偏向线程 ID、偏向时间戳、年龄；轻量级锁时存指向栈中锁记录的指针；重量级锁时存指向 monitor 的指针。实例字段的值存放在「实例数据」部分，不在对象头中。\n\n**逐项辨析**\n- **E**：错误。字段值位于对象的「实例数据」部分，对象头只存放运行时元数据。",
+      "keyPoints": [
+        "对象内存布局与访问定位",
+        "教材依据：第2章 Java内存区域与内存溢出异常",
+        "对象的哈希码",
+        "GC 分代年龄",
+        "锁状态标志与持有的锁记录指针",
+        "偏向线程 ID 与偏向时间戳"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-006",
+      "title": "某服务在一次请求中抛出 StackOverflowError，最合理的首要排查方向是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "OutOfMemoryError与StackOverflowError排查",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "OutOfMemoryError与StackOverflowError排查"
+      ],
+      "question": "某服务在一次请求中抛出 StackOverflowError，最合理的首要排查方向是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "堆内存不足，应立即调大 -Xmx"
+        },
+        {
+          "key": "B",
+          "text": "存在过深的递归或方法调用链，检查递归终止条件与调用栈深度"
+        },
+        {
+          "key": "C",
+          "text": "元空间不足，应调大 -XX:MaxMetaspaceSize"
+        },
+        {
+          "key": "D",
+          "text": "直接内存泄漏，应调大 -XX:MaxDirectMemorySize"
+        }
+      ],
+      "answer": "B",
+      "analysis": "StackOverflowError 来自虚拟机栈：线程请求的栈深度超过虚拟机允许的最大深度（由 -Xss 决定），典型原因是无限递归或极深的调用链。调大 -Xss 只能暂时缓解，正确做法是找到并修复递归。\n\n**逐项辨析**\n- **A**：堆不足抛的是 OutOfMemoryError: Java heap space，与栈溢出无关。\n- **C**：元空间不足抛的是 OutOfMemoryError: Metaspace。\n- **D**：直接内存不足抛的是 OutOfMemoryError: Direct buffer memory。",
+      "keyPoints": [
+        "OutOfMemoryError与StackOverflowError排查",
+        "教材依据：第2章 Java内存区域与内存溢出异常",
+        "存在过深的递归或方法调用链，检查递归终止条件与调用栈深度"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-019",
+      "title": "下列关于运行时数据区域划分的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "运行时数据区域划分",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "运行时数据区域划分"
+      ],
+      "question": "下列关于运行时数据区域划分的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "虚拟机栈描述的是 Java 方法执行的内存模型"
+        },
+        {
+          "key": "B",
+          "text": "程序计数器在多线程切换后会抛出内存溢出异常"
+        },
+        {
+          "key": "C",
+          "text": "本地方法栈为 Java 方法服务"
+        },
+        {
+          "key": "D",
+          "text": "Java 堆和方法区是所有线程共享的区域"
+        },
+        {
+          "key": "E",
+          "text": "程序计数器是唯一一个不会抛出 OutOfMemoryError 的区域"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。每个方法对应一个栈帧；共享数据区；规范未规定其异常。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：每个方法对应一个栈帧\n- **B**：错误表述：它是唯一不会 OOM 的区域\n- **C**：错误表述：它为 native 方法服务\n- **D**：正确表述：共享数据区\n- **E**：正确表述：规范未规定其异常",
+      "keyPoints": [
+        "运行时数据区域划分",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2",
+        "虚拟机栈描述的是 Java 方法执行的内存模型",
+        "Java 堆和方法区是所有线程共享的区域",
+        "程序计数器是唯一一个不会抛出 OutOfMemoryError 的区域"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-027",
+      "title": "下列有关Java堆与对象内存分配的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "Java堆与对象内存分配",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java堆与对象内存分配"
+      ],
+      "question": "下列有关Java堆与对象内存分配的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "设置 -Xmx 后堆就一定会被分配到该大小"
+        },
+        {
+          "key": "B",
+          "text": "Java 堆中只存放 new 关键字创建的对象实例"
+        },
+        {
+          "key": "C",
+          "text": "Java 堆在物理存储空间上必须完全连续"
+        },
+        {
+          "key": "D",
+          "text": "-Xms 与 -Xmx 分别设置堆的初始容量与最大容量"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。堆容量参数。其余选项与《深入理解Java虚拟机（第3版）》第2章 Java内存区域与内存溢出异常 · 2.2.4的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：初始值是 -Xms\n- **B**：错误表述：数组也存放在堆中\n- **C**：错误表述：只要求逻辑连续\n- **D**：正确表述：堆容量参数",
+      "keyPoints": [
+        "Java堆与对象内存分配",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2.4",
+        "-Xms 与 -Xmx 分别设置堆的初始容量与最大容量"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-034",
+      "title": "下列关于Java堆与对象内存分配的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "Java堆与对象内存分配",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Java堆与对象内存分配"
+      ],
+      "question": "下列关于Java堆与对象内存分配的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 堆在物理上可以不连续，只要逻辑上连续即可"
+        },
+        {
+          "key": "B",
+          "text": "-Xmn 用于设置堆的最大容量"
+        },
+        {
+          "key": "C",
+          "text": "所有新对象都必定首先在 Eden 区分配"
+        },
+        {
+          "key": "D",
+          "text": "Java 堆可细分为新生代和老年代"
+        },
+        {
+          "key": "E",
+          "text": "新生代又可划分为 Eden 空间和 Survivor 空间"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。逻辑连续性要求；分代收集的基础；新生代结构。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：逻辑连续性要求\n- **B**：错误表述：-Xmn 设置新生代大小\n- **C**：错误表述：大对象可能直接进入老年代\n- **D**：正确表述：分代收集的基础\n- **E**：正确表述：新生代结构",
+      "keyPoints": [
+        "Java堆与对象内存分配",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2.4",
+        "Java 堆在物理上可以不连续，只要逻辑上连续即可",
+        "Java 堆可细分为新生代和老年代",
+        "新生代又可划分为 Eden 空间和 Survivor 空间"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-064",
+      "title": "下列关于直接内存的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "直接内存",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "直接内存"
+      ],
+      "question": "下列关于直接内存的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接内存不足时可能抛出 OutOfMemoryError: Direct buffer memory"
+        },
+        {
+          "key": "B",
+          "text": "直接内存由垃圾收集器像管理堆一样直接回收"
+        },
+        {
+          "key": "C",
+          "text": "直接内存是线程私有的内存区域"
+        },
+        {
+          "key": "D",
+          "text": "NIO 可以使用 DirectByteBuffer 分配堆外直接内存"
+        },
+        {
+          "key": "E",
+          "text": "直接内存的分配不受 -Xmx 参数直接限制"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。直接内存溢出类型；NIO 的直接缓冲区；使用本地内存。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：直接内存溢出类型\n- **B**：错误表述：通过 Cleaner 间接管理\n- **C**：错误表述：并非线程私有\n- **D**：正确表述：NIO 的直接缓冲区\n- **E**：正确表述：使用本地内存",
+      "keyPoints": [
+        "直接内存",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2.7",
+        "直接内存不足时可能抛出 OutOfMemoryError: Direct buffer memory",
+        "NIO 可以使用 DirectByteBuffer 分配堆外直接内存",
+        "直接内存的分配不受 -Xmx 参数直接限制"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-079",
+      "title": "下列关于HotSpot对象的创建过程的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "HotSpot对象的创建过程",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "HotSpot对象的创建过程"
+      ],
+      "question": "下列关于HotSpot对象的创建过程的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "内存分配可通过 TLAB 与 CAS 重试保证并发安全"
+        },
+        {
+          "key": "B",
+          "text": "对象字段的零值初始化在 <init> 方法执行之后进行"
+        },
+        {
+          "key": "C",
+          "text": "指针碰撞适用于内存不规整的堆"
+        },
+        {
+          "key": "D",
+          "text": "堆内存规整时可用指针碰撞方式分配对象内存"
+        },
+        {
+          "key": "E",
+          "text": "堆内存不规整时可用空闲列表方式分配对象内存"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。并发分配策略；规整堆的分配方式；不规整堆的分配方式。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：并发分配策略\n- **B**：错误表述：零值初始化在前\n- **C**：错误表述：指针碰撞适用于规整堆\n- **D**：正确表述：规整堆的分配方式\n- **E**：正确表述：不规整堆的分配方式",
+      "keyPoints": [
+        "HotSpot对象的创建过程",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.3.1",
+        "内存分配可通过 TLAB 与 CAS 重试保证并发安全",
+        "堆内存规整时可用指针碰撞方式分配对象内存",
+        "堆内存不规整时可用空闲列表方式分配对象内存"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-094",
+      "title": "下列关于对象内存布局与访问定位的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "对象内存布局与访问定位",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "对象内存布局与访问定位"
+      ],
+      "question": "下列关于对象内存布局与访问定位的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象的访问定位主要有使用句柄和直接指针两种方式"
+        },
+        {
+          "key": "B",
+          "text": "HotSpot 默认通过句柄池访问堆中对象"
+        },
+        {
+          "key": "C",
+          "text": "句柄访问方式比直接指针访问速度更快"
+        },
+        {
+          "key": "D",
+          "text": "对象头包含 Mark Word 与类型指针两部分信息"
+        },
+        {
+          "key": "E",
+          "text": "对齐填充用于保证对象起始地址是 8 字节的整数倍"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。两种访问方式；对象头结构；对齐填充作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：两种访问方式\n- **B**：错误表述：HotSpot 使用直接指针\n- **C**：错误表述：直接指针更快\n- **D**：正确表述：对象头结构\n- **E**：正确表述：对齐填充作用",
+      "keyPoints": [
+        "对象内存布局与访问定位",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.3.2、2.3.3",
+        "对象的访问定位主要有使用句柄和直接指针两种方式",
+        "对象头包含 Mark Word 与类型指针两部分信息",
+        "对齐填充用于保证对象起始地址是 8 字节的整数倍"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-109",
+      "title": "下列关于OutOfMemoryError与StackOverflowError排查的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "OutOfMemoryError与StackOverflowError排查",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "OutOfMemoryError与StackOverflowError排查"
+      ],
+      "question": "下列关于OutOfMemoryError与StackOverflowError排查的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "-Xss 参数用于设置每个线程的栈容量"
+        },
+        {
+          "key": "B",
+          "text": "发生 Java heap space 溢出时唯一办法是加大 -Xmx"
+        },
+        {
+          "key": "C",
+          "text": "OutOfMemoryError 只可能由 Java 堆引起"
+        },
+        {
+          "key": "D",
+          "text": "线程请求的栈深度超过虚拟机允许深度时抛出 StackOverflowError"
+        },
+        {
+          "key": "E",
+          "text": "创建大量线程导致栈内存不足会抛出 unable to create new native thread"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。栈容量参数；栈深度溢出；线程数受限。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：栈容量参数\n- **B**：错误表述：还需排查内存泄漏\n- **C**：错误表述：还有元空间、直接内存等\n- **D**：正确表述：栈深度溢出\n- **E**：正确表述：线程数受限",
+      "keyPoints": [
+        "OutOfMemoryError与StackOverflowError排查",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.4",
+        "-Xss 参数用于设置每个线程的栈容量",
+        "线程请求的栈深度超过虚拟机允许深度时抛出 StackOverflowError",
+        "创建大量线程导致栈内存不足会抛出 unable to create new native thread"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-113",
+      "title": "一个服务运行 2 小时后抛出 java.lang.OutOfMemoryError: Metaspace，堆转储显示 Java 堆使用并不高。下列排查方向最合理的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "方法区、运行时常量池与元空间",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法区、运行时常量池与元空间"
+      ],
+      "question": "一个服务运行 2 小时后抛出 java.lang.OutOfMemoryError: Metaspace，堆转储显示 Java 堆使用并不高。下列排查方向最合理的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "立即把 -Xmx 调大一倍，因为元空间受 -Xmx 限制"
+        },
+        {
+          "key": "B",
+          "text": "检查是否存在大量动态生成类或类加载器泄漏，并考虑 -XX:MaxMetaspaceSize"
+        },
+        {
+          "key": "C",
+          "text": "增大 -Xss 以减少元空间压力"
+        },
+        {
+          "key": "D",
+          "text": "把收集器切换为 Parallel Scavenge 即可消除该错误"
+        }
+      ],
+      "answer": "B",
+      "analysis": "元空间使用本地内存，不受 -Xmx 限制，耗尽时抛出 OutOfMemoryError: Metaspace。常见原因是运行时生成大量类（如动态代理、脚本引擎）或自定义类加载器无法被回收，应检查类的数量与类加载器泄漏，并用 -XX:MaxMetaspaceSize 设上限。\n\n**逐项辨析**\n- **A**：元空间不受 -Xmx 限制，调大堆无效。\n- **C**：-Xss 控制线程栈容量，与元空间无关。\n- **D**：切换收集器不能解决元空间耗尽问题。",
+      "keyPoints": [
+        "方法区、运行时常量池与元空间",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2.5、2.4.3",
+        "检查是否存在大量动态生成类或类加载器泄漏，并考虑 -XX:MaxMetaspaceSize"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch02-114",
+      "title": "某应用设置了 -Xmx2g，但操作系统观察到进程常驻内存远超 2GB，且出现 OutOfMemoryError: Direct buffer memory。最可能的原因是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "直接内存",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "直接内存"
+      ],
+      "question": "某应用设置了 -Xmx2g，但操作系统观察到进程常驻内存远超 2GB，且出现 OutOfMemoryError: Direct buffer memory。最可能的原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "堆内存被错误地分配到了本地内存中"
+        },
+        {
+          "key": "B",
+          "text": "NIO 直接内存或 JNI 分配的堆外内存未受 -Xmx 约束且未被及时释放"
+        },
+        {
+          "key": "C",
+          "text": "虚拟机栈的容量超过了 -Xmx 的限制"
+        },
+        {
+          "key": "D",
+          "text": "方法区的类元数据被计入了堆内存"
+        }
+      ],
+      "answer": "B",
+      "analysis": "直接内存（堆外内存）由 NIO 的 DirectByteBuffer 或 JNI 分配，使用本地内存，不受 -Xmx 限制。若分配过多且未释放，会抛出 OutOfMemoryError: Direct buffer memory，并表现为进程 RSS 远超堆上限。\n\n**逐项辨析**\n- **A**：堆内存仍受 -Xmx 约束，不会跑到本地内存。\n- **C**：栈内存与 -Xmx 相互独立。\n- **D**：类元数据位于元空间，不属于堆。",
+      "keyPoints": [
+        "直接内存",
+        "教材依据：第2章 Java内存区域与内存溢出异常 · 2.2.7、2.4.4",
+        "NIO 直接内存或 JNI 分配的堆外内存未受 -Xmx 约束且未被及时释放"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-algorithm",
+  "name": "数据结构与算法",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-algorithm-001",
+      "title": "数组与链表的区别及各自适用场景",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "数组与链表",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "数组与链表"
+      ],
+      "question": "数组与链表的区别及各自适用场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**数组**：内存中**连续**存储空间，支持 O(1) 随机访问；插入/删除需移动元素，O(n)；大小固定（动态数组如 Vector 有扩容成本）。\n\n**链表**：节点通过指针相连，**非连续**存储；随机访问需遍历，O(n)；头插/头删 O(1)；大小动态灵活；每个节点有额外指针开销。\n\n**适用场景**：\n- 频繁**随机访问**、元素数量稳定 → 数组。\n- 频繁**插入删除**（尤其头尾）、数量变化大 → 链表。\n- 数组缓存友好（局部性原理），实际性能常优于链表。",
+      "analysis": "基础必考。核心：连续 vs 非连续、随机访问 O(1) vs O(n)、插入删除效率。要补充\"数组缓存更友好\"体现深度。",
+      "keyPoints": [
+        "数组连续/随机访问O(1)",
+        "链表非连续/插入删除O(1)",
+        "数组缓存友好",
+        "按访问与修改频率选择"
+      ]
+    },
+    {
+      "id": "tech-algorithm-002",
+      "title": "栈和队列的特点及应用",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "栈与队列",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "栈与队列"
+      ],
+      "question": "栈和队列的特点及应用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**栈（Stack）**：**后进先出（LIFO）**。操作：push（入栈）、pop（出栈）、peek（栈顶）。\n- 应用：函数调用栈、表达式求值/括号匹配、浏览器的前进后退、深度优先搜索（DFS）、撤销（Undo）。\n\n**队列（Queue）**：**先进先出（FIFO）**。操作：enqueue（入队）、dequeue（出队）。\n- 应用：任务调度、消息队列、广度优先搜索（BFS）、打印机任务、滑动窗口。\n\n**变体**：双端队列（Deque，两端都可进出）、优先队列（Priority Queue，按优先级出队，底层常用堆）。",
+      "analysis": "记住 LIFO/FIFO 及典型应用：栈配 DFS/括号匹配，队列配 BFS/调度。",
+      "keyPoints": [
+        "栈LIFO-函数调用/括号匹配/DFS",
+        "队列FIFO-BFS/调度",
+        "双端队列/优先队列"
+      ]
+    },
+    {
+      "id": "tech-algorithm-003",
+      "title": "哈希表的原理、哈希冲突及解决方式",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "哈希表",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "哈希表"
+      ],
+      "question": "哈希表的原理、哈希冲突及解决方式",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**原理**：用哈希函数把 key 映射到数组下标，实现 O(1) 平均时间存取。\n\n**哈希冲突**（不同 key 映射到同一位置）的解决：\n1. **链地址法（拉链法）**：冲突位置挂链表（Java HashMap 用此，链表长度>8 转红黑树）。\n2. **开放定址法**：冲突时按探测序列找空位（线性探测、平方探测、双重哈希）。\n3. **再哈希法**：换另一个哈希函数。\n4. **建立公共溢出区**。\n\n**哈希函数**要求：确定性、计算快、分布均匀（减少冲突）。\n\n**HashMap 扩容**：负载因子（默认 0.75）× 容量超过阈值时扩容为 2 倍，rehash 重新分布。",
+      "analysis": "哈希表是高频基础。要答出拉链法与开放定址法，并能联系 Java HashMap（数组+链表+红黑树）。",
+      "keyPoints": [
+        "哈希函数映射下标",
+        "拉链法/开放定址法",
+        "负载因子与扩容",
+        "Java HashMap数组+链表+红黑树"
+      ]
+    },
+    {
+      "id": "tech-algorithm-004",
+      "title": "二叉树的前中后序遍历及层序遍历",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "二叉树与遍历",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "二叉树与遍历"
+      ],
+      "question": "二叉树的前中后序遍历及层序遍历",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**遍历方式**（根/左/右的访问顺序）：\n- **前序（Preorder）**：根 → 左 → 右。用于复制树、表达式前缀。\n- **中序（Inorder）**：左 → 根 → 右。**二叉搜索树中序序列是有序的**。\n- **后序（Postorder）**：左 → 右 → 根。用于删除树、表达式后缀。\n- **层序（Level Order）**：按层从上到下、每层从左到右，用**队列（BFS）**实现。\n\n**实现**：递归最简洁；非递归用栈模拟（前中后序），层序用队列。\n\n**二叉搜索树（BST）**：左子树 < 根 < 右子树，中序遍历结果递增，查找/插入/删除平均 O(log n)。",
+      "analysis": "遍历顺序必背。关键考点：BST 中序遍历有序；层序用队列。",
+      "keyPoints": [
+        "前序根左右",
+        "中序左根右(BST有序)",
+        "后序左右根",
+        "层序用队列BFS"
+      ]
+    },
+    {
+      "id": "tech-algorithm-005",
+      "title": "堆（Heap）是什么？如何用堆找 TopK 问题",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "堆",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "堆"
+      ],
+      "question": "堆（Heap）是什么？如何用堆找 TopK 问题",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**堆**：一种特殊的**完全二叉树**，满足：\n- **大顶堆**：父节点 >= 子节点，堆顶是最大值。\n- **小顶堆**：父节点 <= 子节点，堆顶是最小值。\n- 通常用**数组**存储（下标 i 的左右孩子为 2i+1、2i+2）。\n\n**操作**：插入/删除堆顶 O(log n)（上浮/下沉调整），建堆 O(n)。\n\n**TopK 应用**：\n- 找**最大的 K 个数**：维护一个大小为 K 的**小顶堆**，遍历元素，比堆顶大就替换堆顶并下沉。最终堆内即 TopK。复杂度 O(n log K)，空间 O(K)。\n- 找最小的 K 个数：用**大顶堆**。\n\n**其他应用**：堆排序、优先队列（Java PriorityQueue）、定时器。",
+      "analysis": "TopK 是算法面试高频。核心：找最大K用小顶堆（堆顶是最小的，方便淘汰），复杂度 O(n log K)。",
+      "keyPoints": [
+        "完全二叉树/数组存储",
+        "大顶堆小顶堆",
+        "TopK用大小相反的堆",
+        "O(n logK)"
+      ]
+    },
+    {
+      "id": "tech-algorithm-006",
+      "title": "图的存储方式以及 DFS、BFS 的区别",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "图与DFS/BFS",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "图与DFS/BFS"
+      ],
+      "question": "图的存储方式以及 DFS、BFS 的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**存储方式**：\n- **邻接矩阵**：二维数组，O(n²) 空间，判断两顶点是否相邻 O(1)，适合稠密图。\n- **邻接表**：每个顶点挂相邻顶点链表，O(n+e) 空间，适合稀疏图。\n\n**DFS（深度优先搜索）**：\n- 一条路走到底，走不通就回溯。用**栈**（递归）实现。\n- 适合：路径搜索、连通性、拓扑排序、找所有解。\n\n**BFS（广度优先搜索）**：\n- 一层一层扩展。用**队列**实现。\n- 适合：**最短路径**（无权图）、层序遍历、最少步数问题。\n\n**区别**：DFS 内存占用少但不保证最短路径；BFS 能保证无权图最短路径，但队列可能占用较多内存。",
+      "analysis": "核心：DFS用栈、BFS用队列；无权图最短路用BFS。要能说出邻接矩阵/邻接表的取舍。",
+      "keyPoints": [
+        "邻接矩阵/邻接表",
+        "DFS栈-回溯",
+        "BFS队列-最短路",
+        "稠密用矩阵稀疏用表"
+      ]
+    },
+    {
+      "id": "tech-algorithm-007",
+      "title": "红黑树的特性以及与 AVL 树的区别",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "红黑树",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "数据结构与算法",
+        "红黑树"
+      ],
+      "question": "红黑树的特性以及与 AVL 树的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**红黑树**：自平衡的**二叉搜索树**，每个节点有颜色（红/黑），满足：\n1. 根节点是黑色；\n2. 叶节点（NIL）是黑色；\n3. 红色节点的子节点必须是黑色（无连续红节点）；\n4. 从任一节点到其叶子的所有路径包含**相同数量**的黑节点。\n\n通过这些约束保证最长路径不超过最短路径的 2 倍，树高约 O(log n)，查找/插入/删除 O(log n)。\n\n**与 AVL 树区别**：\n- **AVL**：严格平衡（左右子树高度差<=1），查找更快，但插入删除旋转次数多。\n- **红黑树**：**近似平衡**，旋转次数少（插入最多 2 次、删除最多 3 次），适合**频繁增删**的场景。\n\n**应用**：Java HashMap（链表转红黑树）、TreeMap、C++ std::map、Linux 进程调度。",
+      "analysis": "红黑树五特性要能说出核心（根黑、叶黑、红不连红、黑高一致）。对比 AVL：严格 vs 近似平衡。",
+      "keyPoints": [
+        "五特性/黑高一致",
+        "近似平衡O(logn)",
+        "AVL严格平衡查找快",
+        "红黑树增删旋转少适合频繁修改"
+      ]
+    },
+    {
+      "id": "tech-algorithm-008",
+      "title": "B+ 树的特点以及为什么数据库索引用 B+ 树而不是 B 树/红黑树",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-structure",
+      "knowledgePoint": "B+树",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "B+树"
+      ],
+      "question": "B+ 树的特点以及为什么数据库索引用 B+ 树而不是 B 树/红黑树",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**B+ 树特点**：\n- 多路平衡搜索树，**所有数据都存在叶子节点**，非叶节点只存索引键。\n- **叶子节点之间通过双向链表相连**，支持高效范围查询。\n- 树高低（矮胖），通常 3-4 层就能存千万级数据。\n\n**为什么数据库索引用 B+ 树**：\n1. **磁盘 IO 少**：非叶节点不存数据，一个节点能存更多键，扇出大、树高更低，减少磁盘访问次数。\n2. **范围查询高效**：叶子节点链表相连，范围查询只需定位起点后顺序遍历，B 树要做中序遍历。\n3. **查询稳定**：所有查询都走到叶子节点，路径长度相同，性能稳定。\n\n**不用红黑树**：红黑树是二叉树，树高大，磁盘 IO 次数多（数据库瓶颈在磁盘 IO）。\n\n**应用**：MySQL InnoDB 索引、文件系统（NTFS、ext4）。",
+      "analysis": "数据库为何用B+树是必考。三个要点：树高低IO少、叶子链表范围查询快、查询稳定。对比B树（数据可在非叶）、红黑树（树高大）。",
+      "keyPoints": [
+        "数据只在叶子",
+        "叶子双向链表范围查询",
+        "树高低磁盘IO少",
+        "对比B树/红黑树"
+      ],
+      "interviewAnswer": "**一句话回答**：B+ 树特点**：\n- 多路平衡搜索树，**所有数据都存在叶子节点**，非叶节点只存索引键。\n\n**展开要点**：\n1. 数据只在叶子\n2. 叶子双向链表范围查询\n3. 树高低磁盘IO少\n4. 对比B树/红黑树\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-algorithm-009",
+      "title": "二分查找的原理、前提条件及边界处理",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-search-sort",
+      "knowledgePoint": "二分查找",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "二分查找"
+      ],
+      "question": "二分查找的原理、前提条件及边界处理",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**原理**：在**有序**数组中，每次取中点与 target 比较，相等则返回；target 更小则查左半区，更大则查右半区，直到找到或区间为空。每次排除一半，时间复杂度 O(log n)。\n\n**前提**：数组必须**有序**（升序或降序）。\n\n**边界处理**（关键，避免死循环/越界）：\n```\nleft=0, right=n-1\nwhile (left <= right) {\n  mid = left + (right-left)/2   // 防止溢出\n  if (a[mid]==target) return mid\n  else if (a[mid]<target) left=mid+1\n  else right=mid-1\n}\nreturn -1\n```\n\n**注意**：`mid = left + (right-left)/2` 避免 `left+right` 整数溢出；循环条件 `<=` 与 `right=mid-1`/`left=mid+1` 配合。区分查找target、左边界、右边界三种变体。",
+      "analysis": "二分查找代码要能手写。重点：有序前提、mid防溢出、循环边界条件。",
+      "keyPoints": [
+        "有序前提",
+        "每次排除一半O(logn)",
+        "mid防溢出",
+        "边界条件left<=right"
+      ],
+      "interviewAnswer": "**一句话回答**：原理**：在**有序**数组中，每次取中点与 target 比较，相等则返回；target 更小则查左半区，更大则查右半区，直到找到或区间为空。\n\n**展开要点**：\n1. 有序前提\n2. 每次排除一半O(logn)\n3. mid防溢出\n4. 边界条件left<=right\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-algorithm-010",
+      "title": "常见排序算法的时间复杂度、空间复杂度及稳定性",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-search-sort",
+      "knowledgePoint": "排序算法复杂度",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "排序算法复杂度"
+      ],
+      "question": "常见排序算法的时间复杂度、空间复杂度及稳定性",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**常见排序对比**：\n\n| 排序 | 平均 | 最好 | 最坏 | 空间 | 稳定性 |\n|---|---|---|---|---|---|\n| 冒泡 | O(n²) | O(n) | O(n²) | O(1) | 稳定 |\n| 选择 | O(n²) | O(n²) | O(n²) | O(1) | 不稳定 |\n| 插入 | O(n²) | O(n) | O(n²) | O(1) | 稳定 |\n| 归并 | O(nlogn) | O(nlogn) | O(nlogn) | O(n) | 稳定 |\n| 快排 | O(nlogn) | O(nlogn) | O(n²) | O(logn) | 不稳定 |\n| 堆排 | O(nlogn) | O(nlogn) | O(nlogn) | O(1) | 不稳定 |\n\n**稳定性**：相等元素排序后相对顺序不变。稳定的有：冒泡、插入、归并、基数排序。\n\n**快排最坏情况**：数组已有序/逆序且选第一个/最后一个作 pivot，退化为 O(n²)；随机化 pivot 或三数取中可优化。\n\n**实际选择**：一般快排（综合最好）；要求稳定用归并；数据量大且内存受限用堆排；近乎有序用插入。",
+      "analysis": "排序复杂度表要背熟。重点：快排最坏O(n²)及优化、归并稳定但耗空间、堆排原地。",
+      "keyPoints": [
+        "快排/归并/堆排都是O(nlogn)",
+        "快排最坏O(n²)+随机pivot",
+        "归并稳定耗空间",
+        "稳定排序有哪些"
+      ],
+      "interviewAnswer": "**一句话回答**：常见排序对比**：\n\n\n**展开要点**：\n1. 快排/归并/堆排都是O(nlogn)\n2. 快排最坏O(n²)+随机pivot\n3. 归并稳定耗空间\n4. 稳定排序有哪些\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-algorithm-011",
+      "title": "快速排序的思想及优化",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-search-sort",
+      "knowledgePoint": "快速排序",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "快速排序"
+      ],
+      "question": "快速排序的思想及优化",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**思想**：分治法。选一个 pivot（基准），把数组分成\"< pivot\"和\">= pivot\"两部分，递归排序子数组。\n\n**核心步骤**：partition（分区）——把小于 pivot 的放左边，大于的放右边，pivot 归位。\n\n**复杂度**：平均 O(n log n)，最坏 O(n²)（已排序数组选边缘 pivot），空间 O(log n)（递归栈）。\n\n**优化**：\n1. **随机化 pivot** 或**三数取中**：避免最坏情况。\n2. **三路划分**：处理大量重复元素（<、=、> 三部分），避免重复元素导致退化。\n3. **小区间用插入排序**：小于阈值时切换，减少递归开销。\n4. **尾递归优化**：减少栈深度。\n\n**特点**：不稳定排序；原地排序；缓存友好（顺序访问），实际性能常优于归并。",
+      "analysis": "快排高频。要答出分治+partition、最坏O(n²)原因、随机化/三路划分等优化。",
+      "keyPoints": [
+        "分治+pivot分区",
+        "平均O(nlogn)最坏O(n²)",
+        "随机化/三数取中",
+        "三路划分处理重复"
+      ]
+    },
+    {
+      "id": "tech-algorithm-012",
+      "title": "双指针技巧的常见应用场景",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-search-sort",
+      "knowledgePoint": "双指针",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "双指针"
+      ],
+      "question": "双指针技巧的常见应用场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**双指针**是用两个索引协同遍历，把 O(n²) 优化到 O(n) 的常用技巧。\n\n**两种类型**：\n1. **左右指针（对撞指针）**：从两端向中间移动。\n   - 应用：两数之和（有序数组）、反转数组、验证回文串、盛水容器。\n2. **快慢指针**：同向移动，速度不同。\n   - 应用：链表中点（快走2步慢走1步）、判断链表有环（追及问题）、删除链表倒数第K节点、数组原地去重。\n\n**滑动窗口**：双指针的延伸——维护一个窗口 [left, right]，right 扩大、left 收缩，满足条件的子串/子数组问题。\n- 应用：无重复字符最长子串、最小覆盖子串、长度最小的子数组。\n\n**核心思想**：利用有序性或单调性，避免重复扫描。",
+      "analysis": "双指针是 LeetCode 高频套路。要能区分对撞指针和快慢指针，并说出滑动窗口是延伸。",
+      "keyPoints": [
+        "对撞指针-两数之和/回文",
+        "快慢指针-链表中点/判环",
+        "滑动窗口-子串问题",
+        "O(n²)优化到O(n)"
+      ]
+    },
+    {
+      "id": "tech-algorithm-013",
+      "title": "下列哪个问题最适合用滑动窗口解决",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-search-sort",
+      "knowledgePoint": "滑动窗口",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "滑动窗口"
+      ],
+      "question": "下列哪个问题最适合用滑动窗口解决",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "判断一个链表是否有环"
+        },
+        {
+          "key": "B",
+          "text": "求有序数组的两数之和"
+        },
+        {
+          "key": "C",
+          "text": "求字符串中最长无重复字符的子串"
+        },
+        {
+          "key": "D",
+          "text": "对无序数组进行排序"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：最长无重复子串是滑动窗口经典题——右指针扩展窗口，遇到重复时左指针收缩，O(n) 解决。\n- A 错：链表判环用快慢指针。\n- B 错：有序数组两数之和用对撞指针（左右指针）。\n- D 错：排序用排序算法，不是双指针/滑动窗口。\n\n**滑动窗口适用**：求满足某条件的**连续子串/子数组**（最长、最短、计数），且窗口性质可随左右指针单调变化。",
+      "keyPoints": [
+        "滑动窗口-连续子串问题",
+        "快慢指针-链表判环",
+        "对撞指针-两数之和"
+      ]
+    },
+    {
+      "id": "tech-algorithm-014",
+      "title": "动态规划的核心思想及适用条件",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-dp",
+      "knowledgePoint": "动态规划",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "动态规划"
+      ],
+      "question": "动态规划的核心思想及适用条件",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**核心思想**：把复杂问题分解为**重叠子问题**，通过**记忆化存储**子问题的解（避免重复计算），自底向上或自顶向下求解。\n\n**两个基本要素**：\n1. **最优子结构**：问题的最优解包含子问题的最优解。\n2. **重叠子问题**：子问题被反复计算（这是 DP 优于暴力的关键）。\n\n**解题步骤**：\n1. 定义 **dp 状态**（dp[i] 或 dp[i][j] 的含义）——最关键。\n2. 推导**状态转移方程**。\n3. 确定**初始化**（base case）。\n4. 确定**遍历顺序**。\n\n**经典题**：斐波那契数列、爬楼梯、背包问题、最长递增子序列（LIS）、最长公共子序列（LCS）、编辑距离、矩阵路径。\n\n**空间优化**：很多 dp 只需前一行/前几个状态，可用**滚动数组**把 O(n²) 降为 O(n)。",
+      "analysis": "DP 是算法面试难点。核心：重叠子问题+最优子结构；四步骤中\"定义dp状态\"最关键。要能结合具体题讲。",
+      "keyPoints": [
+        "重叠子问题+最优子结构",
+        "定义dp状态最关键",
+        "状态转移方程",
+        "滚动数组优化空间"
+      ],
+      "interviewAnswer": "**一句话回答**：核心思想**：把复杂问题分解为**重叠子问题**，通过**记忆化存储**子问题的解（避免重复计算），自底向上或自顶向下求解。\n\n**展开要点**：\n1. 重叠子问题+最优子结构\n2. 定义dp状态最关键\n3. 状态转移方程\n4. 滚动数组优化空间\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-algorithm-015",
+      "title": "0/1 背包与完全背包的区别及状态转移",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-dp",
+      "knowledgePoint": "背包问题",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "背包问题"
+      ],
+      "question": "0/1 背包与完全背包的区别及状态转移",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**0/1 背包**：每件物品**只能选一次**（选或不选）。\n- 状态：`dp[i][j]` = 前 i 件物品、容量 j 时的最大价值。\n- 转移：`dp[i][j] = max(dp[i-1][j], dp[i-1][j-w[i]] + v[i])`（不选 / 选）。\n- 一维优化（容量**倒序**遍历）：`dp[j] = max(dp[j], dp[j-w[i]]+v[i])`。倒序是为了保证每件物品只用一次。\n\n**完全背包**：每件物品**可选无限次**。\n- 转移类似，但一维优化时容量**正序**遍历：`dp[j] = max(dp[j], dp[j-w[i]]+v[i])`。正序使得同一物品可被重复选入。\n\n**核心区别**：\n- 0/1 背包容量**倒序**（防重复选）。\n- 完全背包容量**正序**（允许重复选）。\n\n**应用**：0/1（物品有限的取舍）、完全（ coin change 兑换零钱）、多重（每种有限个）。",
+      "analysis": "背包问题是DP必考。核心区别：0/1倒序遍历、完全正序遍历，原因要讲清（是否允许重复选）。",
+      "keyPoints": [
+        "0/1每件选一次容量倒序",
+        "完全背包无限次容量正序",
+        "倒序防重复选",
+        "一维空间优化"
+      ]
+    },
+    {
+      "id": "tech-algorithm-016",
+      "title": "回溯算法与贪心算法的区别与适用场景",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-dp",
+      "knowledgePoint": "回溯与贪心",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "回溯与贪心"
+      ],
+      "question": "回溯算法与贪心算法的区别与适用场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**回溯算法**：\n- 本质是不停地**选择 + 撤销选择**，穷举所有可能，遇到不满足条件就回退。常配合递归。\n- 适合：**求所有解/组合/排列**（全排列、N 皇后、子集、组合总和、数独）。\n- 复杂度通常较高（指数级），可用剪枝优化。\n- 模板：`路径 + 选择列表 + 结束条件`，递归前做选择、递归后撤销选择。\n\n**贪心算法**：\n- 每一步都做**当前最优（局部最优）**选择，希望通过局部最优达到全局最优。\n- 适合：具有**贪心选择性质**的问题（活动选择、找零钱、区间调度、霍夫曼编码、Dijkstra）。\n- 优点：高效（通常 O(n log n)）；缺点：不是所有问题都适用，需证明正确性。\n\n**区别**：回溯穷举所有可能（求全部解），贪心只走一条路（求一个最优解，且不回溯）。\n\n**与 DP 区别**：DP 记录子问题结果避免重复；回溯不记录，穷举+剪枝。",
+      "analysis": "三类算法对比常考。回溯=穷举所有解+撤销，贪心=局部最优不回头，DP=记忆化重叠子问题。",
+      "keyPoints": [
+        "回溯穷举+撤销求所有解",
+        "贪心局部最优不回溯",
+        "贪心需满足贪心选择性质",
+        "回溯用剪枝优化"
+      ]
+    },
+    {
+      "id": "tech-algorithm-017",
+      "title": "下列问题最适合用贪心算法求解的是",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-dp",
+      "knowledgePoint": "动态规划判断",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "动态规划判断"
+      ],
+      "question": "下列问题最适合用贪心算法求解的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "求数组的最长递增子序列长度"
+        },
+        {
+          "key": "B",
+          "text": "求所有和为 target 的组合（每个数可重复用）"
+        },
+        {
+          "key": "C",
+          "text": "区间调度中选出最多不重叠的区间"
+        },
+        {
+          "key": "D",
+          "text": "求两个字符串的最长公共子序列"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：区间调度（按结束时间排序，每次选结束最早的不重叠区间）满足贪心选择性质，局部最优可得全局最优。\n- A、D 错：LIS、LCS 需要 DP（涉及重叠子问题的整体最优）。\n- B 错：求所有组合用回溯/DFS 穷举。\n\n**判断贪心**：若\"当前局部最优选择\"不会影响后续、能导向全局最优，则可用贪心；否则需 DP 或回溯。",
+      "keyPoints": [
+        "区间调度用贪心",
+        "LIS/LCS用DP",
+        "求所有组合用回溯"
+      ]
+    },
+    {
+      "id": "tech-algorithm-018",
+      "title": "两数之和（Two Sum）的多种解法及复杂度",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-leetcode",
+      "knowledgePoint": "两数之和",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "两数之和"
+      ],
+      "question": "两数之和（Two Sum）的多种解法及复杂度",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**问题**：在数组中找两个数使和为 target，返回下标。\n\n**解法1：暴力枚举**——双重循环，O(n²) 时间，O(1) 空间。\n\n**解法2：哈希表（最优）**——一遍遍历，用 Map 记录\"值→下标\"：\n```\nfor (i, num) in nums:\n  complement = target - num\n  if complement in map: return [map[complement], i]\n  map[num] = i\n```\nO(n) 时间，O(n) 空间。\n\n**解法3：排序 + 双指针**——先排序（需保留原下标），左右指针向中间移动。O(n log n) 时间。\n\n**变体**：\n- 有序数组两数之和 → 对撞指针 O(n)。\n- 三数之和 / 四数之和 → 排序 + 双指针 + 固定数位。\n\n**关键点**：用哈希表把\"查找补数\"从 O(n) 降到 O(1)，是典型的空间换时间。",
+      "analysis": "Two Sum 是 LeetCode 第一题。核心：哈希表一遍遍历，O(n)时间换O(n)空间；要能写出变体思路。",
+      "keyPoints": [
+        "哈希表一遍遍历O(n)",
+        "空间换时间",
+        "有序用双指针",
+        "三数之和排序+双指针"
+      ],
+      "interviewAnswer": "**一句话回答**：问题**：在数组中找两个数使和为 target，返回下标。\n\n**展开要点**：\n1. 哈希表一遍遍历O(n)\n2. 空间换时间\n3. 有序用双指针\n4. 三数之和排序+双指针\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-algorithm-019",
+      "title": "链表常见高频题型及解法",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-leetcode",
+      "knowledgePoint": "链表高频题",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "数据结构与算法",
+        "链表高频题"
+      ],
+      "question": "链表常见高频题型及解法",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**链表核心技巧**：**虚拟头节点**（dummy）+ **双指针**。\n\n**高频题**：\n1. **反转链表**：迭代（pre/cur/next 三指针）或递归，O(n) 时间 O(1) 空间。\n2. **判断有环**：快慢指针（Floyd 判圈），快走2步慢走1步，相遇则有环；相遇点入环找入口。\n3. **链表中点**：快慢指针，快到末尾时慢在中点。\n4. **倒数第 K 个节点**：快慢指针，快先走 K 步，再一起走。\n5. **合并有序链表**：虚拟头 + 双指针比较。\n6. **删除节点**：虚拟头节点统一处理头节点删除。\n7. **回文链表**：找中点 + 反转后半段 + 比较。\n\n**关键点**：链表题优先考虑双指针和虚拟头节点，注意空指针和边界。",
+      "analysis": "链表题套路：双指针 + 虚拟头。反转、判环、中点、倒数K是必考，要能手写。",
+      "keyPoints": [
+        "虚拟头节点",
+        "反转链表三指针",
+        "快慢指针判环/中点/倒数K",
+        "合并有序链表"
+      ]
+    },
+    {
+      "id": "tech-algorithm-020",
+      "title": "如何设计实现一个 LRU 缓存",
+      "categoryId": "algorithm",
+      "subCategoryId": "algo-leetcode",
+      "knowledgePoint": "LRU缓存",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "数据结构与算法",
+        "LRU缓存"
+      ],
+      "question": "如何设计实现一个 LRU 缓存",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用（LeetCode / 主流语言实现）",
+      "reviewStatus": "pending",
+      "answer": "**LRU（Least Recently Used）**：最近最少使用的元素优先淘汰。\n\n**数据结构**：\n- **哈希表**：O(1) 定位节点。\n- **双向链表**：维护访问顺序，头部是最近使用，尾部是最久未用。双向链表支持 O(1) 删除任意节点。\n\n**操作**：\n- **get(key)**：存在则把节点**移到链表头部**（更新为最近使用），返回值；不存在返回 -1。\n- **put(key,value)**：存在则更新值并移到头部；不存在则新建节点放头部，若超容量则**删除链表尾部节点**（并从哈希表移除）。\n\n**复杂度**：get/put 均 O(1)。\n\n**简化实现**：Java 可用 `LinkedHashMap`（accessOrder=true，重写 removeEldestEntry）。\n\n**要点**：哈希表 + 双向链表是标准答案；命中要移到头部，满时淘汰尾部。",
+      "analysis": "LRU 是大厂高频设计题。核心：哈希表+双向链表，get移到头、put满时删尾，均O(1)。",
+      "keyPoints": [
+        "哈希表+双向链表",
+        "get移到头部",
+        "满时淘汰尾部",
+        "O(1)的get/put"
+      ],
+      "interviewAnswer": "**一句话回答**：LRU（Least Recently Used）**：最近最少使用的元素优先淘汰。\n\n**展开要点**：\n1. 哈希表+双向链表\n2. get移到头部\n3. 满时淘汰尾部\n4. O(1)的get/put\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    }
+  ]
+}

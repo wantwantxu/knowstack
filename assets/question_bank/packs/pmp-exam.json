@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "packId": "pmp-exam",
+  "name": "PMP 专项",
+  "module": "pmp",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "PMBOK / 软考高项公开大纲与知识体系",
+    "url": "https://www.pmi.org/ / 软考官方大纲",
+    "license": "依据公开考试大纲与知识体系原创改编，非官方真题"
+  },
+  "questions": [
+    {
+      "id": "pmp-exam-001",
+      "title": "团队成员冲突时项目经理首先做什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "冲突管理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "PMP 专项",
+        "冲突管理"
+      ],
+      "question": "项目团队成员之间因技术方案产生激烈冲突，项目经理首先应该采取什么措施？",
+      "answer": "C",
+      "analysis": "- C 对：PMP 强调项目经理应作为引导者，**首先**促进当事人直接沟通，理解冲突根源，采用合作/解决问题的方式达成共识。这体现\" servant leadership（服务型领导）\"。\n- A 错：不应轻易升级，应先尝试自行解决。\n- B 错：放任冲突会恶化，项目经理有责任介入引导。\n- D 错：直接命令属于强制，压制冲突而非解决，只是暂时平息。\n\n**注意**：PMBOK 第七版把冲突管理纳入\"管理团队\"与\"绩效域\"。冲突首选\"合作/解决\"，其次\"妥协/调解\"，避免\"撤退/回避\"和\"强迫/命令\"。",
+      "keyPoints": [
+        "首选合作/解决问题",
+        "引导沟通找根源",
+        "不轻易升级",
+        "服务型领导"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "立即上报给发起人决定"
+        },
+        {
+          "key": "B",
+          "text": "让双方自行解决，不干涉"
+        },
+        {
+          "key": "C",
+          "text": "引导双方沟通，理解冲突根源并协助找到双方都能接受的解决方案"
+        },
+        {
+          "key": "D",
+          "text": "直接采纳技术负责人的方案，命令团队执行"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-002",
+      "title": "客户提出重大变更的处理",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "变更管理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "PMP 专项",
+        "变更管理"
+      ],
+      "question": "客户提出一项重大范围变更，项目经理应该如何处理？",
+      "answer": "C",
+      "analysis": "- C 对：任何变更都必须走**整体变更控制流程**——书面记录、影响分析、提交 CCB 审批、沟通、实施、验证、归档。\n- A 错：简单拒绝不符合干系人管理。\n- B、D 错：未经审批实施变更属于范围蔓延，是重大失误。\n\n**PMP 情景题套路**：遇到变更，永远先\"记录 + 评估影响 + 走变更流程\"，而不是直接做或直接拒绝。",
+      "keyPoints": [
+        "记录变更请求",
+        "评估影响",
+        "CCB审批",
+        "先分析后执行"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接拒绝客户，因为范围已冻结"
+        },
+        {
+          "key": "B",
+          "text": "让开发团队立即实施以满足客户"
+        },
+        {
+          "key": "C",
+          "text": "记录变更请求，执行整体变更控制流程，评估影响后提交 CCB 审批"
+        },
+        {
+          "key": "D",
+          "text": "先实施，事后再补变更手续"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-003",
+      "title": "进度落后但质量正常如何分析",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "挣值管理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "PMP 专项",
+        "挣值管理"
+      ],
+      "question": "项目进度落后（SPI=0.85），但质量指标正常。项目经理应该如何分析？",
+      "answer": "B",
+      "analysis": "- B 对：应先做**根本原因分析**，判断延误活动是否在关键路径上、由何引起，评估对完工日期的影响，再选择赶工、快速跟进或资源优化等措施。\n- A 错：盲目加资源可能无效（非关键路径）或因学习成本更慢。\n- C 错：牺牲质量违反职业道德，且会导致返工。\n- D 错：进度落后必须处理。\n\n**PMP 原则**：先理解（分析根因）→ 再决策（选择措施）→ 后行动，避免冲动决策。",
+      "keyPoints": [
+        "先分析根因",
+        "关键路径判断",
+        "评估影响后纠偏",
+        "不牺牲质量"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "立即增加资源赶工，无需分析原因"
+        },
+        {
+          "key": "B",
+          "text": "分析偏差根因与是否在关键路径上，评估影响后再决定纠偏措施"
+        },
+        {
+          "key": "C",
+          "text": "降低质量标准以追赶进度"
+        },
+        {
+          "key": "D",
+          "text": "忽略，质量正常即可"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-004",
+      "title": "敏捷流程分歧如何引导",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-agile",
+      "knowledgePoint": "敏捷引导",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "PMP 专项",
+        "敏捷引导"
+      ],
+      "question": "团队成员对敏捷开发流程存在分歧，项目经理（Scrum Master）应该如何引导？",
+      "answer": "B",
+      "analysis": "- B 对：敏捷强调**自组织团队**与**持续改进**。Scrum Master 是服务型领导，通过引导（回顾会议、引导技术）帮助团队自己找到答案，而非命令。\n- A 错：强制违背自组织原则。\n- C 错：应先在团队层面解决。\n- D 错：放任会影响协作。\n\n**考点**：敏捷中项目经理/Scrum Master 的角色是\"移除障碍 + 引导 + 教练\"，不是\"发号施令\"。",
+      "keyPoints": [
+        "自组织团队",
+        "引导回顾会议",
+        "服务型领导",
+        "持续改进"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "强制推行自己偏好的流程"
+        },
+        {
+          "key": "B",
+          "text": "组织团队回顾会议，引导团队基于敏捷价值观与原则自行达成共识并持续改进"
+        },
+        {
+          "key": "C",
+          "text": "上报给管理层裁决"
+        },
+        {
+          "key": "D",
+          "text": "忽略分歧，让团队自行磨合"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-005",
+      "title": "PMBOK 第七版十二项原则",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok7",
+      "knowledgePoint": "PMBOK7原则",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 专项",
+        "PMBOK7原则"
+      ],
+      "question": "PMBOK 第七版提出的十二项项目管理原则是什么？请列举并说明其核心思想。",
+      "answer": "PMBOK 第七版的十二项原则（原则导向，取代第六版的纯过程导向）：\n\n1. **成为勤勉、尊重和关心他人的管家**（Stewardship）：负责任、诚信、道德地管理项目。\n2. **营造协作的项目团队环境**：建立信任、共享责任、开放沟通的团队文化。\n3. **有效地干系人参与**：主动与干系人互动，理解并满足其期望。\n4. **聚焦于价值**：关注项目交付的成果与收益，而非仅产出。\n5. **识别、评估和响应系统交互**：从整体系统视角看待项目内外因素的影响。\n6. **展现领导力行为**：发挥领导作用，激励与引导团队。\n7. **根据环境进行裁剪**：因项目而异地裁剪方法、过程与生命周期。\n8. **把质量融入到过程和可交付成果中**：质量内建，而非事后检查。\n9. **驾驭复杂性**：识别并应对项目中的复杂性与不确定性。\n10. **优化风险应对**：主动识别机会与威胁，采取适当应对。\n11. **拥抱适应性和韧性**：适应变化，从挫折中快速恢复。\n12. **为实现预期的未来状态而驱动变革**：管理变革，实现预期收益。\n\n**核心思想**：从\"过程合规\"转向\"价值交付\"与\"原则指导下的裁剪\"，强调适应性、领导力与干系人价值。",
+      "analysis": "第七版是原则导向（12 原则 + 8 绩效域），第六版是过程导向（5 过程组 + 10 知识领域）。易考\"某情景体现了哪项原则\"。价值交付、裁剪、适应性是高频关键词。",
+      "keyPoints": [
+        "12项原则",
+        "价值交付",
+        "裁剪",
+        "适应性与韧性",
+        "领导力"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "pmp-exam-006",
+      "title": "PMBOK 第七版绩效域",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok7",
+      "knowledgePoint": "绩效域",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "PMP 专项",
+        "绩效域"
+      ],
+      "question": "PMBOK 第七版定义的八个项目绩效域是什么？",
+      "answer": "**八大绩效域**（Performance Domains，相互关联、协同作用）：\n\n1. **干系人（Stakeholders）**：与干系人建立有效关系，满足其期望。\n2. **团队（Team）**：创建高绩效团队，发挥团队价值。\n3. **开发方法和生命周期（Development Approach & Life Cycle）**：选择适合的开发方法与生命周期。\n4. **规划（Planning）**：确保有效的项目规划，使交付有方向。\n5. **项目工作（Project Work）**：建立高效的项目执行流程。\n6. **交付（Delivery）**：按预期交付成果与价值。\n7. **测量（Measurement）**：评估项目绩效并采取适当措施。\n8. **不确定性（Uncertainty）**：识别与应对风险、复杂性与不确定性。\n\n**特点**：绩效域不是线性过程，而是并行、持续相互作用的关注领域；每个绩效域都有\"预期结果\"和\"检查方法\"。",
+      "analysis": "记忆口诀：\"干团开规工交测不\"（干系人、团队、开发方法、规划、项目工作、交付、测量、不确定性）。注意绩效域 ≠ 知识领域。",
+      "keyPoints": [
+        "八大绩效域",
+        "干系人/团队/开发/规划",
+        "工作/交付/测量/不确定性"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "pmp-exam-007",
+      "title": "EAC 计算题",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "挣值计算",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 专项",
+        "挣值计算"
+      ],
+      "question": "某项目 BAC=500 万元，EV=200 万元，AC=250 万元，PV=250 万元。若按当前成本绩效（典型偏差）继续，完工估算 EAC 是多少？",
+      "answer": "C",
+      "analysis": "- CPI = EV/AC = 200/250 = 0.8\n- EAC（典型）= BAC/CPI = 500/0.8 = **625 万元**\n\n- A 错：那是原预算，未考虑当前成本绩效。\n- B 错：计算错误。\n- D 错：计算错误。\n\n**补充**：若为非典型偏差 EAC = AC + (BAC − EV) = 250 + 300 = 550 万元（对应 B 选项），注意区分\"典型\"与\"非典型\"的前提。",
+      "keyPoints": [
+        "CPI=0.8",
+        "典型EAC=BAC/CPI=625",
+        "非典型EAC=AC+(BAC−EV)=550"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "500 万元"
+        },
+        {
+          "key": "B",
+          "text": "550 万元"
+        },
+        {
+          "key": "C",
+          "text": "625 万元"
+        },
+        {
+          "key": "D",
+          "text": "750 万元"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-008",
+      "title": "帕累托图的作用",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok6",
+      "knowledgePoint": "质量工具",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "PMP 专项",
+        "质量工具"
+      ],
+      "question": "项目经理想找出导致大多数质量问题的少数关键原因，应该使用哪种工具？",
+      "answer": "B",
+      "analysis": "- B 对：**帕累托图**按问题发生频率从高到低排列，体现 80/20 原则，帮助识别\"关键少数\"（造成大部分问题的少数原因），从而优先解决。\n- A 错：控制图用于判断过程是否受控。\n- C 错：散点图显示两变量相关性。\n- D 错：流程图显示过程步骤。",
+      "keyPoints": [
+        "帕累托图=80/20",
+        "找关键少数",
+        "优先改进"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "控制图"
+        },
+        {
+          "key": "B",
+          "text": "帕累托图"
+        },
+        {
+          "key": "C",
+          "text": "散点图"
+        },
+        {
+          "key": "D",
+          "text": "流程图"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-009",
+      "title": "风险应对策略之威胁",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok6",
+      "knowledgePoint": "风险应对",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 专项",
+        "风险应对"
+      ],
+      "question": "面对一个消极风险（威胁），以下哪项属于\"减轻（Mitigate）\"策略？",
+      "answer": "C",
+      "analysis": "- C 对：**减轻（Mitigate）**是采取具体行动降低威胁发生的概率和/或影响（如增加测试、做原型验证、冗余设计）。\n- A 错：那是**规避（Avoid）**——消除威胁或保护项目免受影响。\n- B 错：那是**转移（Transfer）**——把影响与责任转移给第三方。\n- D 错：那是**接受（Accept）**——被动或主动接受，不主动消除。\n\n**威胁应对策略**：规避、转移、减轻、接受；**机会应对策略**：开拓、分享、提高、接受。",
+      "keyPoints": [
+        "威胁：规避/转移/减轻/接受",
+        "减轻=降低概率或影响",
+        "机会：开拓/分享/提高/接受"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "完全改变计划以消除威胁"
+        },
+        {
+          "key": "B",
+          "text": "把风险转移给第三方，如购买保险"
+        },
+        {
+          "key": "C",
+          "text": "采取行动降低威胁发生的概率或影响"
+        },
+        {
+          "key": "D",
+          "text": "接受风险，不采取主动措施"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-010",
+      "title": "服务型领导",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok7",
+      "knowledgePoint": "领导力",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 专项",
+        "领导力"
+      ],
+      "question": "判断：服务型领导（Servant Leadership）的核心是项目经理通过发号施令和控制团队来达成项目目标。",
+      "answer": "false",
+      "analysis": "错误。服务型领导的核心恰好**相反**——领导者通过**服务团队**、移除障碍、支持与赋能团队、促进协作来满足团队需求，帮助团队发挥最大潜能，从而实现项目目标。其重点在于：倾听、共情、治愈、觉察、说服、概念化、远见、管家精神、致力于人员成长、建立社群。这是敏捷与 PMBOK 第七版倡导的领导风格。",
+      "keyPoints": [
+        "服务型领导=服务赋能团队",
+        "移除障碍",
+        "非命令控制"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "pmp-exam-011",
+      "title": "PMBOK 第六版十大知识领域",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok6",
+      "knowledgePoint": "知识领域",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "PMP 专项",
+        "知识领域"
+      ],
+      "question": "PMBOK 第六版的十大知识领域是什么？",
+      "answer": "**十大知识领域**：\n1. **整合管理**；2. **范围管理**；3. **进度管理**；4. **成本管理**；5. **质量管理**；6. **资源管理**；7. **沟通管理**；8. **风险管理**；9. **采购管理**；10. **干系人管理**。\n\n**记忆口诀**：\"整范进成质，资沟风控采干（人）\"。\n\n第六版新增\"资源管理\"（原人力资源管理，纳入实物资源）与\"干系人管理\"（从沟通中独立）。",
+      "analysis": "第六版 10 大知识领域 + 5 大过程组（启动、规划、执行、监控、收尾）= 49 个过程。第七版改为 12 原则 + 8 绩效域，注意版本差异。",
+      "keyPoints": [
+        "十大知识领域",
+        "整范进成质资沟风控采干",
+        "第六版49过程"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "pmp-exam-012",
+      "title": "赶工与快速跟进的区别",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok6",
+      "knowledgePoint": "进度压缩",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "PMP 专项",
+        "进度压缩"
+      ],
+      "question": "关于进度压缩技术，下列说法正确的是？",
+      "answer": "B",
+      "analysis": "- B 对：**赶工（Crashing）**——增加资源以缩短工期，**成本增加**，只针对关键路径且选择成本效率最高的活动；**快速跟进（Fast Tracking）**——把串行活动改为并行，**返工风险增加**，不必然增加直接成本。\n- A 错：把二者的代价说反了。\n- C、D 错：两者代价不同。",
+      "keyPoints": [
+        "赶工=加资源增成本",
+        "快速跟进=并行增风险"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "赶工会增加返工风险，快速跟进会增加成本"
+        },
+        {
+          "key": "B",
+          "text": "赶工通过增加资源缩短工期（通常增成本），快速跟进通过并行活动（通常增风险）"
+        },
+        {
+          "key": "C",
+          "text": "两者都只增加成本不影响风险"
+        },
+        {
+          "key": "D",
+          "text": "两者都只增加风险不影响成本"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-013",
+      "title": "沟通渠道数量",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "沟通管理",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "PMP 专项",
+        "沟通管理"
+      ],
+      "question": "一个项目团队有 9 名成员（含项目经理），潜在沟通渠道有多少条？",
+      "answer": "A",
+      "analysis": "- 沟通渠道数 = n(n−1)/2 = 9×8/2 = **36 条**。\n\n- B 错：45 = 10×9/2，误按 10 人算。\n- C、D 错：计算错误。\n\n**要点**：沟通渠道随人数呈二次增长，人数增加会显著增大沟通复杂度。",
+      "keyPoints": [
+        "n(n−1)/2",
+        "9人=36条",
+        "二次增长"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "36 条"
+        },
+        {
+          "key": "B",
+          "text": "45 条"
+        },
+        {
+          "key": "C",
+          "text": "72 条"
+        },
+        {
+          "key": "D",
+          "text": "81 条"
+        }
+      ]
+    },
+    {
+      "id": "pmp-exam-014",
+      "title": "德尔菲技术",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok6",
+      "knowledgePoint": "需求收集",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "PMP 专项",
+        "需求收集"
+      ],
+      "question": "项目经理希望多位专家就某一风险达成共识，但担心个别权威专家影响他人意见。最适合的技术是？",
+      "answer": "B",
+      "analysis": "- B 对：**德尔菲技术**通过**匿名**问卷、多轮反馈达成专家共识，避免个人权威或从众效应影响结果。\n- A 错：头脑风暴是面对面集思广益，易受权威影响。\n- C、D 错：焦点小组与引导式研讨会都是面对面互动，不能避免权威影响。",
+      "keyPoints": [
+        "德尔菲=匿名多轮",
+        "避免权威影响",
+        "专家共识"
+      ],
+      "sourceName": "KnowStack 原创（依据公开考试大纲与知识体系改编，非官方真题）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMBOK 第六版 / 第七版 / 当前 PMP 考试内容大纲",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "头脑风暴"
+        },
+        {
+          "key": "B",
+          "text": "德尔菲技术"
+        },
+        {
+          "key": "C",
+          "text": "焦点小组"
+        },
+        {
+          "key": "D",
+          "text": "引导式研讨会"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-rag",
+  "name": "RAG 检索增强生成",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "官方文档与公开技术资料",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-rag-001",
+      "title": "RAG 整体流程",
+      "categoryId": "ai-rag",
+      "knowledgePoint": "RAG流程",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "RAG 检索增强生成",
+        "RAG流程"
+      ],
+      "question": "RAG（检索增强生成）的完整流程是怎样的？它解决了大模型的什么问题？",
+      "answer": "**RAG 解决的问题**：缓解大模型**知识陈旧**（训练数据有截止日期）、**幻觉**（编造事实）、**缺乏领域/私有知识**的问题，无需重新训练即可注入新知识。\n\n**离线索引流程（Indexing）**：\n1. **文档解析**：PDF/Word/HTML 等解析为纯文本；\n2. **切分（Chunking）**：按语义/固定长度切成片段，设置重叠（overlap）保持上下文；\n3. **向量化（Embedding）**：用 Embedding 模型把每个 chunk 转为向量；\n4. **存入向量数据库**：建立索引（HNSW/IVF 等）加速检索。\n\n**在线查询流程（Retrieval + Generation）**：\n1. **Query 处理**：可改写（Query Rewrite）、多查询扩展（Multi-Query）、HyDE；\n2. **检索**：用户问题向量化，在向量库做相似度检索（可结合 BM25 关键词检索做**混合检索**）；\n3. **重排序（Rerank）**：用 Reranker 模型对召回结果精排；\n4. **上下文组装**：把 Top-K 相关片段拼入 Prompt；\n5. **生成**：LLM 基于检索到的上下文生成答案，并可标注引用来源。",
+      "analysis": "RAG 是 AI 应用面试必考。记住两大阶段：离线建索引（解析→切分→向量化→入库）、在线检索生成（查询处理→检索→重排→拼 Prompt→生成）。",
+      "keyPoints": [
+        "解决幻觉/知识陈旧",
+        "离线索引+在线检索",
+        "Chunking",
+        "Embedding",
+        "混合检索+Rerank"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "LLM 应用 / RAG 系统",
+      "reviewStatus": "pending",
+      "interviewAnswer": "**一句话回答**：RAG 解决的问题**：缓解大模型**知识陈旧**（训练数据有截止日期）、**幻觉**（编造事实）、**缺乏领域/私有知识**的问题，无需重新训练即可注入新知识。\n\n**展开要点**：\n1. 解决幻觉/知识陈旧\n2. 离线索引+在线检索\n3. Chunking\n4. Embedding\n5. 混合检索+Rerank\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-rag-002",
+      "title": "Chunking 策略",
+      "categoryId": "ai-rag",
+      "knowledgePoint": "文档切分",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "RAG 检索增强生成",
+        "文档切分"
+      ],
+      "question": "关于 RAG 中的文档切分（Chunking），下列说法错误的是？",
+      "answer": "D",
+      "analysis": "- D 错误（本题选错误项）：切分块并非越小越好，过小会割裂语义、丢失上下文，降低检索与生成质量。\n- A、B、C 都是正确的：需要在\"太大引入噪声\"与\"太小丢失上下文\"之间权衡；适当 overlap 可保持连续性。\n\n**实践建议**：按语义边界（段落、标题）切分优于固定长度；常见 256~1024 tokens；结构化文档可用 Parent-Child 检索（用小块检索、返回大块上下文）。",
+      "keyPoints": [
+        "切分需权衡大小",
+        "overlap保持上下文",
+        "语义切分优于固定长度",
+        "Parent-Child"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "LLM 应用 / RAG 系统",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "切分块过大可能引入噪声并增加 token 成本"
+        },
+        {
+          "key": "B",
+          "text": "切分块过小可能丢失上下文语义"
+        },
+        {
+          "key": "C",
+          "text": "设置适当的重叠（overlap）有助于保持跨块的上下文连续性"
+        },
+        {
+          "key": "D",
+          "text": "切分块越小越好，因为没有缺点"
+        }
+      ]
+    },
+    {
+      "id": "tech-rag-003",
+      "title": "混合检索与 RRF",
+      "categoryId": "ai-rag",
+      "knowledgePoint": "混合检索",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "RAG 检索增强生成",
+        "混合检索"
+      ],
+      "question": "什么是混合检索（Hybrid Search）？RRF 的作用是什么？",
+      "answer": "**混合检索**：结合**稠密向量检索**（语义相似，能理解同义/语义相近）与**稀疏关键词检索**（如 BM25，精确匹配关键词、专有名词效果好），取长补短，提升召回质量。向量检索擅长语义但可能漏掉精确术语，BM25 擅长精确匹配但不懂语义。\n\n**RRF（Reciprocal Rank Fusion，倒数排名融合）**：一种融合多路检索结果排序的方法。对每个文档在各路结果中的排名 r，累加 1/(k+r)（k 为常数，通常 60）作为融合得分，据此重新排序。优点：无需归一化不同检索器的分数，简单鲁棒。\n\n**重排序（Reranker）**：在召回后，用 Cross-Encoder 等模型对 query 与候选文档做更精细的相关性打分并重新排序，提升 Top-K 精度（但增加延迟）。",
+      "analysis": "混合检索=向量+BM25；RRF 融合排名不需分数归一化；Rerank 用 Cross-Encoder 精排。三者常组合使用。",
+      "keyPoints": [
+        "向量检索+BM25",
+        "RRF倒数排名融合",
+        "Reranker精排",
+        "Cross-Encoder"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "LLM 应用 / RAG 系统",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-rag-004",
+      "title": "RAG 评估指标",
+      "categoryId": "ai-rag",
+      "knowledgePoint": "RAG评估",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "RAG 检索增强生成",
+        "RAG评估"
+      ],
+      "question": "如何评估 RAG 系统的效果？有哪些关键指标和框架？",
+      "answer": "RAG 评估需分**检索**与**生成**两方面：\n\n**检索质量**：\n- **Recall@K**：相关文档是否被召回；\n- **Precision@K**：召回文档中相关的比例；\n- **MRR/MAP/NDCG**：排序质量指标。\n\n**生成质量**：\n- **忠实度（Faithfulness）**：答案是否基于检索到的上下文（有无幻觉）；\n- **答案相关性（Answer Relevancy）**：答案是否切题；\n- **上下文相关性/精确率**：检索内容的相关程度。\n\n**评估框架**：RAGAS、ARES、TruLens 等，可用 LLM 作为评审（LLM-as-a-Judge）自动打分。\n\n**实践**：构建**黄金测试集**（问题-标准答案-参考文档），定期回归评测；人工评估兜底。",
+      "analysis": "RAG 评估核心：检索看 Recall/NDCG，生成看 Faithfulness（抗幻觉）与 Relevancy。RAGAS 是常用框架。",
+      "keyPoints": [
+        "Recall@K检索",
+        "忠实度抗幻觉",
+        "答案相关性",
+        "RAGAS框架"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "LLM 应用 / RAG 系统",
+      "reviewStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-frontend",
+  "name": "前端开发",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-frontend-001",
+      "title": "Vue 2 与 Vue 3 的响应式原理有何本质区别",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "Vue2与Vue3响应式",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "前端开发",
+        "Vue2与Vue3响应式"
+      ],
+      "question": "Vue 2 与 Vue 3 的响应式原理有何本质区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**Vue 2**：基于 `Object.defineProperty` 劫持对象属性的 getter/setter。\n- 局限：**无法监听对象属性的新增/删除**（需用 `$set`）；**无法监听数组下标赋值和长度变化**（重写了 7 个数组方法绕过）；初始化时要递归遍历所有属性，性能开销大。\n\n**Vue 3**：基于 `Proxy` 代理整个对象。\n- 优势：可监听属性**新增/删除**、数组下标与长度变化；**惰性代理**（访问时才递归），性能更好；能拦截更多操作（13 种）。\n- 配合 `Reflect` 完成默认行为；用 `reactive`（对象）/ `ref`（基本类型）创建响应式。\n\n**注意**：Proxy 无法监听对象**内部引用**的变化（如 `obj.a.b` 需深层代理，Vue 3 在 getter 中惰性创建）；`ref` 访问需 `.value`（模板中自动解包）。",
+      "analysis": "这是 Vue 面试第一题。核心：defineProperty 劫持属性 vs Proxy 代理对象；两者局限要能对比。",
+      "keyPoints": [
+        "defineProperty劫持属性",
+        "Proxy代理整个对象",
+        "Vue2不能监听新增属性/数组下标",
+        "Vue3惰性代理性能更好"
+      ],
+      "interviewAnswer": "**一句话回答**：Vue 2**：基于 `Object.defineProperty` 劫持对象属性的 getter/setter。\n\n**展开要点**：\n1. defineProperty劫持属性\n2. Proxy代理整个对象\n3. Vue2不能监听新增属性/数组下标\n4. Vue3惰性代理性能更好\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-frontend-002",
+      "title": "Vue 3 的 Composition API 解决了什么问题？与 Options API 有何区别",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "Composition API",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "Composition API"
+      ],
+      "question": "Vue 3 的 Composition API 解决了什么问题？与 Options API 有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**Options API（Vue 2）**：按选项（data、methods、computed、watch）组织代码。缺点：一个功能逻辑分散在不同选项里，组件复杂时难以阅读和维护；逻辑复用靠 mixin，存在命名冲突、来源不清的问题。\n\n**Composition API（Vue 3）**：按**功能逻辑**组织代码，相关的响应式变量、计算属性、方法、副作用集中在一起（setup 中）。\n\n**优势**：\n- 逻辑关注点聚合，复杂组件更易维护；\n- 逻辑复用通过 **composable 函数**（useXXX），来源清晰、无命名冲突；\n- 更好的 TypeScript 支持（类型推导更友好）；\n- 与 `ref`/`reactive`/`watch`/`computed` 等函数式 API 配合。\n\n**核心 API**：`setup`（或 `<script setup>`）、`ref`、`reactive`、`computed`、`watch/watchEffect`、`onMounted` 等生命周期钩子。",
+      "analysis": "答题主线：Options API 按选项分散 → Composition API 按逻辑聚合；复用从 mixin 到 composable。",
+      "keyPoints": [
+        "按逻辑组织代码",
+        "composable替代mixin",
+        "TS支持更好",
+        "script setup语法糖"
+      ]
+    },
+    {
+      "id": "tech-frontend-003",
+      "title": "关于 Vue 3 的 ref 和 reactive，下列说法错误的是",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "ref与reactive",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "ref与reactive"
+      ],
+      "question": "关于 Vue 3 的 ref 和 reactive，下列说法错误的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "ref 可以定义基本类型响应式数据，访问时需要 .value"
+        },
+        {
+          "key": "B",
+          "text": "reactive 用于定义对象类型的响应式数据"
+        },
+        {
+          "key": "C",
+          "text": "reactive 重新赋值一个新对象后，响应式会丢失"
+        },
+        {
+          "key": "D",
+          "text": "ref 不能用于定义对象类型数据"
+        }
+      ],
+      "answer": "D",
+      "analysis": "- D 错（本题选错误项）：`ref` **可以**定义对象，内部会通过 `reactive` 转换；只是访问时需 `.value`。\n- A 对：ref 常用于基本类型，模板中自动解包，JS 中需 `.value`。\n- B 对：reactive 直接返回对象的 Proxy。\n- C 对：`reactive` 直接替换整个对象（`state = {...}`）会失去响应式，因为 Proxy 代理的是原对象引用；应改用 `ref` 或 `Object.assign`。",
+      "keyPoints": [
+        "ref可包对象需.value",
+        "reactive直接赋值丢响应",
+        "模板自动解包"
+      ]
+    },
+    {
+      "id": "tech-frontend-004",
+      "title": "Vue 中 computed 和 watch 的区别是什么？各自的适用场景",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "computed与watch",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "computed与watch"
+      ],
+      "question": "Vue 中 computed 和 watch 的区别是什么？各自的适用场景",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**computed（计算属性）**：\n- 基于依赖的响应式数据**派生**一个新值，带**缓存**：依赖不变时多次访问直接返回缓存结果。\n- 必须**同步 return** 一个值。\n- 适用：根据多个数据计算展示值（如全称、总价、过滤后的列表）。\n\n**watch（侦听器）**：\n- 监听数据变化后执行**副作用**（异步请求、DOM 操作、复杂逻辑）。\n- 无缓存，变化即触发。\n- 可获取新旧值；支持深度监听（`deep`）、立即执行（`immediate`）。\n- `watchEffect` 自动收集依赖，无需指定监听源。\n\n**核心区别**：computed 强调\"派生一个值 + 缓存\"，watch 强调\"变化后做事（副作用）\"。能用 computed 计算的就不要用 watch 同步赋值。",
+      "analysis": "经典对比题。抓住：computed 有缓存、返回值；watch 执行副作用、无缓存。",
+      "keyPoints": [
+        "computed缓存派生值",
+        "watch执行副作用",
+        "watch支持deep/immediate",
+        "watchEffect自动收集依赖"
+      ]
+    },
+    {
+      "id": "tech-frontend-005",
+      "title": "Vue 组件之间有哪些通信方式",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "组件通信",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "组件通信"
+      ],
+      "question": "Vue 组件之间有哪些通信方式",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**父子通信**：\n- **props**：父传子，单向数据流。\n- **emit**：子传父，`$emit` 触发父组件监听的事件（`defineEmits`）。\n- **v-model**：语法糖，本质是 `modelValue` prop + `update:modelValue` 事件。\n- **ref + expose**：父通过模板 ref 访问子组件暴露的方法。\n- **`$attrs` / `provide-inject`**：透传非 props 属性 / 跨层级依赖注入（祖先给后代）。\n\n**任意组件通信**：\n- **Pinia/Vuex**：全局状态管理（推荐）。\n- **事件总线（mitt）**：Vue 3 移除了 `$on/$bus`，改用第三方 mitt（小型项目，慎用）。\n\n**其他**：`slot` 插槽（父向子传递内容）、`teleport`（传送 DOM）。\n\n**选择原则**：就近用 props/emit，跨层用 provide/inject，全局共享状态用 Pinia。",
+      "analysis": "按\"父子、跨层、全局\"分类回答，条理清晰。注意 Vue 3 移除了事件总线内置 API。",
+      "keyPoints": [
+        "props/emit父子",
+        "provide/inject跨层",
+        "Pinia全局",
+        "v-model是语法糖",
+        "mitt替代$bus"
+      ]
+    },
+    {
+      "id": "tech-frontend-006",
+      "title": "Vue 3 组件的生命周期有哪些？setup 在哪个阶段执行",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "Vue生命周期",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "Vue生命周期"
+      ],
+      "question": "Vue 3 组件的生命周期有哪些？setup 在哪个阶段执行",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**Vue 3 生命周期（组合式 API）**：\n- `setup`：组件创建前执行，是最早的钩子（在 `beforeCreate`/`created` 之前），用于初始化响应式数据与逻辑。\n- `onMounted`：组件挂载完成（DOM 就绪，可访问 DOM）。\n- `onUpdated`：数据更新导致 DOM 重新渲染后。\n- `onUnmounted`：组件卸载后（清理定时器、事件监听、订阅）。\n- `onBeforeMount` / `onBeforeUpdate` / `onBeforeUnmount`：对应阶段之前。\n- `onActivated` / `onDeactivated`：`keep-alive` 缓存组件激活/失活。\n- `onErrorCaptured`：捕获子组件错误。\n\n**执行顺序**：setup → beforeMount → mounted →（更新：beforeUpdate → updated）→ beforeUnmount → unmounted。\n\n**注意**：Vue 3 中 `beforeCreate`/`created` 被 setup 取代（选项中仍保留但很少用）。",
+      "analysis": "记住 setup 最早执行；清理副作用放在 onUnmounted，避免内存泄漏。",
+      "keyPoints": [
+        "setup最早",
+        "onMounted访问DOM",
+        "onUnmounted清理副作用",
+        "keep-alive的activated"
+      ]
+    },
+    {
+      "id": "tech-frontend-007",
+      "title": "Pinia 与 Vuex 相比有哪些优势",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "Pinia",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "Pinia"
+      ],
+      "question": "Pinia 与 Vuex 相比有哪些优势",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**Pinia** 是 Vue 3 官方推荐的下一代状态管理库，对比 Vuex：\n\n- **更简单的 API**：去掉了 Vuex 的 `mutations`，`state/getters/actions` 三类；actions 既支持同步也支持异步。\n- **更好的类型推导**：完整支持 TypeScript，无需复杂的泛型封装。\n- **无需嵌套模块**：多个 store 天然按文件/目录组织，不再有 `modules` 嵌套和命名空间。\n- **更轻量**：体积更小，性能更好。\n- **DevTools 支持**：仍支持时间旅行调试。\n- **组合式风格**：可用 `defineStore` 的选项式或组合式（setup store）写法。\n\n**核心概念**：`state`（数据）、`getters`（派生，等价 computed）、`actions`（修改状态的方法，可异步）。\n\n**注意**：Pinia 中可直接修改 state（`store.count++`），不再强制通过 mutation。",
+      "analysis": "答题要点：无 mutations、天然模块化、TS友好、actions 支持异步。这是 Vue 3 生态必考。",
+      "keyPoints": [
+        "去掉mutations",
+        "天然模块化无namespace",
+        "TS类型友好",
+        "actions支持异步"
+      ]
+    },
+    {
+      "id": "tech-frontend-008",
+      "title": "Vue 的 diff 算法中 key 的作用是什么？为什么不建议用 index 作为 key",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "虚拟DOM与key",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "虚拟DOM与key"
+      ],
+      "question": "Vue 的 diff 算法中 key 的作用是什么？为什么不建议用 index 作为 key",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**key 的作用**：作为 vnode 的**唯一标识**，帮助 diff 算法在更新时**准确识别**新旧节点是否同一个，从而高效复用 DOM 节点、正确更新状态。\n\n**为什么不用 index 作为 key**：\n- 当列表进行**插入、删除、倒序**等操作时，元素的 index 会变化，导致 key 与元素的对应关系错乱。\n- 结果：diff 会错误地复用/移动节点，造成 **DOM 状态错位**（如输入框内容错位、组件内部状态跟随位置而非数据）。\n- 用**稳定唯一的业务 ID**（如 id）作为 key，可保证节点身份与数据一致。\n\n**diff 原理**：Vue 3 采用双端比较 + 最长递增子序列（LIS）算法，把不需要移动的节点找出，最小化 DOM 移动次数。\n\n**结论**：key 要**稳定、唯一、可预测**，不要用随机数或 index。",
+      "analysis": "key 的作用是必考题。核心：标识节点身份、正确复用；index 在增删/排序时会错位。",
+      "keyPoints": [
+        "key标识vnode身份",
+        "index在增删排序时错位",
+        "用稳定业务id",
+        "diff用双端比较+LIS"
+      ]
+    },
+    {
+      "id": "tech-frontend-009",
+      "title": "Vue 的 nextTick 是什么？为什么修改数据后 DOM 不会立即更新",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "nextTick",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "nextTick"
+      ],
+      "question": "Vue 的 nextTick 是什么？为什么修改数据后 DOM 不会立即更新",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**原因**：Vue 的 DOM 更新是**异步**的。修改响应式数据后，Vue 不会同步更新 DOM，而是把更新操作放到**异步队列**中，并在**同一事件循环内的多次修改合并**（批量更新），以减少重复渲染、提升性能。\n\n**nextTick**：接收一个回调，在**下次 DOM 更新循环结束后**执行，此时可以拿到最新的 DOM。\n\n**实现原理**：利用**微任务**（MicroTask）——优先 `Promise.then`，降级 `MutationObserver` / `setImmediate` / `setTimeout`。微任务在当前同步代码执行完、DOM 更新任务之后执行。\n\n**典型场景**：\n```js\nthis.msg = \"new\"\nawait this.$nextTick()\n// 此时 DOM 已更新，可获取最新内容/操作 DOM\n```\n如：获取更新后输入框焦点、读取更新后的 DOM 高度。",
+      "analysis": "要答出：异步批量更新 + 微任务实现 + 使用场景。这是理解 Vue 更新机制的关键。",
+      "keyPoints": [
+        "DOM异步批量更新",
+        "nextTick在更新后执行",
+        "微任务Promise实现",
+        "获取更新后DOM"
+      ]
+    },
+    {
+      "id": "tech-frontend-010",
+      "title": "Vue 中关于 keep-alive 的说法，正确的是",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-vue",
+      "knowledgePoint": "keep-alive",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "keep-alive"
+      ],
+      "question": "Vue 中关于 keep-alive 的说法，正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "keep-alive 会销毁包裹的组件"
+        },
+        {
+          "key": "B",
+          "text": "被 keep-alive 缓存的组件，切换时不会重新执行 created/mounted"
+        },
+        {
+          "key": "C",
+          "text": "keep-alive 只能缓存一个组件"
+        },
+        {
+          "key": "D",
+          "text": "keep-alive 会阻止组件数据更新"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：keep-alive 缓存组件实例，切出时触发 `deactivated`，切入时触发 `activated`，**不会重新创建**（created/mounted 只执行一次）。\n- A 错：恰恰相反，keep-alive 避免组件被销毁。\n- C 错：可缓存多个组件，通过 `include`/`exclude`/`max` 控制。\n- D 错：组件数据仍可正常更新，只是生命周期不同。\n\n补充：常用在 Tab 切换、路由页面缓存场景，配合 `activated` 刷新数据。",
+      "keyPoints": [
+        "缓存组件实例",
+        "deactivated/activated",
+        "include/exclude/max",
+        "路由页面缓存"
+      ]
+    },
+    {
+      "id": "tech-frontend-011",
+      "title": "JavaScript 的事件循环（Event Loop）机制是怎样的？宏任务和微任务有何区别",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "事件循环",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "前端开发",
+        "事件循环"
+      ],
+      "question": "JavaScript 的事件循环（Event Loop）机制是怎样的？宏任务和微任务有何区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**为什么需要**：JS 是单线程，为避免阻塞，用事件循环调度同步任务、异步任务。\n\n**执行顺序**：\n1. 执行**同步代码**（主线程调用栈），直到栈空。\n2. 清空**所有微任务队列**（Microtask Queue）。\n3. 取出**一个宏任务**执行。\n4. 重复 2-3。\n\n**宏任务（Macrotask）**：`setTimeout`、`setInterval`、I/O、script 整体代码、UI 渲染（浏览器中渲染时机在宏任务之间）。\n\n**微任务（Microtask）**：`Promise.then/catch/finally`、`MutationObserver`、`queueMicrotask`、`process.nextTick`（Node，优先级最高）。\n\n**关键点**：\n- **微任务优先级高于宏任务**：当前宏任务执行完后，会把微任务队列**全部清空**才执行下一个宏任务。\n- `async/await` 本质是 Promise + 生成器，`await` 之后的代码等价于 `.then` 回调（微任务）。\n\n**典型案例**：`setTimeout(fn,0)` 永远在 `Promise.then` 之后执行。",
+      "analysis": "事件循环是 JS 面试必考。核心顺序：同步 → 微任务全清 → 一个宏任务 → 循环。",
+      "keyPoints": [
+        "同步→微任务→宏任务",
+        "Promise.then是微任务",
+        "setTimeout是宏任务",
+        "await后是微任务"
+      ],
+      "interviewAnswer": "**一句话回答**：为什么需要**：JS 是单线程，为避免阻塞，用事件循环调度同步任务、异步任务。\n\n**展开要点**：\n1. 同步→微任务→宏任务\n2. Promise.then是微任务\n3. setTimeout是宏任务\n4. await后是微任务\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-frontend-012",
+      "title": "Promise 有哪些状态？Promise.all、race、allSettled 的区别是什么",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "Promise",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "Promise"
+      ],
+      "question": "Promise 有哪些状态？Promise.all、race、allSettled 的区别是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**三种状态**：`pending`（进行中）→ `fulfilled`（成功）/ `rejected`（失败）。状态一旦改变**不可逆**。\n\n**组合方法**：\n- **`Promise.all([p1,p2])`**：全部成功才 resolve（结果数组按输入顺序）；**任一失败立即 reject**（fail-fast）。适合\"全部成功才继续\"。\n- **`Promise.race([p1,p2])`**：**第一个敲定**（无论成功失败）的那个 Promise 的结果/原因。适合超时控制（与 setTimeout 竞速）。\n- **`Promise.allSettled([p1,p2])`**：等全部结束，返回每个的**状态与结果**（不管成功失败），不会 reject。适合\"都要知道结果\"。\n- **`Promise.any`**：第一个**成功**的 resolve；全部失败才 reject（AggregateError）。\n\n**补充**：`finally` 无论成功失败都执行，常用于清理（如关闭 loading），但不改变链的结果。",
+      "analysis": "对比记忆：all 全成功、race 第一个敲定、allSettled 全部给结果、any 第一个成功。",
+      "keyPoints": [
+        "三状态不可逆",
+        "all全成功否则失败",
+        "race第一个敲定",
+        "allSettled收集全部结果"
+      ]
+    },
+    {
+      "id": "tech-frontend-013",
+      "title": "什么是跨域？浏览器为什么限制跨域？CORS 如何解决",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "跨域与CORS",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "跨域与CORS"
+      ],
+      "question": "什么是跨域？浏览器为什么限制跨域？CORS 如何解决",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**跨域**：请求的**协议、域名、端口**三者任一不同，即跨域（同源策略限制）。\n\n**为什么要限制**：同源策略是浏览器的安全机制，防止恶意网站读取其他站点的敏感数据（如 Cookie、DOM），防范 CSRF/XSS 等攻击。\n\n**CORS（跨域资源共享）**：服务端通过设置响应头告知浏览器允许哪些源访问：\n- `Access-Control-Allow-Origin`：允许的源（`*` 或具体域名）。\n- `Access-Control-Allow-Methods`：允许的方法。\n- `Access-Control-Allow-Headers`：允许的请求头。\n- `Access-Control-Allow-Credentials: true`：允许携带 Cookie（此时 Origin 不能为 `*`）。\n\n**简单请求 vs 预检请求**：非简单请求（如 PUT、自定义头、application/json）会先发 `OPTIONS` **预检请求**，服务端同意后才发真实请求。\n\n**其他方案**：JSONP（仅 GET，已渐淘汰）、Nginx 反向代理、WebSocket、开发环境 proxy。",
+      "analysis": "跨域是前端必考。要答出同源定义、CORS 响应头、预检请求机制。注意\"跨域限制是浏览器的，服务端之间无此限制\"。",
+      "keyPoints": [
+        "协议/域名/端口任一不同",
+        "同源策略安全",
+        "CORS响应头",
+        "OPTIONS预检请求"
+      ]
+    },
+    {
+      "id": "tech-frontend-014",
+      "title": "浏览器从输入 URL 到页面渲染经历了哪些过程",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "浏览器渲染",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "前端开发",
+        "浏览器渲染"
+      ],
+      "question": "浏览器从输入 URL 到页面渲染经历了哪些过程",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**1. 导航**：DNS 解析域名 → TCP 连接（三次握手）→ 若为 HTTPS 进行 TLS 握手 → 发送 HTTP 请求 → 服务器响应。\n\n**2. 解析与构建**：\n- 解析 HTML 构建 **DOM 树**；\n- 解析 CSS 构建 **CSSOM 树**；\n- DOM + CSSOM → **渲染树（Render Tree）**（不含 display:none 的节点）。\n\n**3. 布局（Layout/Reflow）**：计算每个节点的位置、尺寸。\n\n**4. 绘制（Paint）**：绘制像素（颜色、边框、阴影等）。\n\n**5. 合成（Composite）**：将各层合成显示在屏幕上（GPU 加速）。\n\n**关键优化点**：\n- **重排（Reflow）**：布局改变，代价大（改变宽度、位置、增删 DOM）。\n- **重绘（Repaint）**：样式改变但不影响布局（改颜色）。重排一定引起重绘，重绘不一定重排。\n- `transform`/`opacity` 只触发合成，不触发重排重绘，性能最好。\n- JS 是单线程且与渲染互斥，长任务会阻塞渲染。",
+      "analysis": "经典\"从输入URL到页面显示\"全流程。要点：DNS→TCP→HTTP→DOM/CSSOM→渲染树→布局→绘制→合成。",
+      "keyPoints": [
+        "DNS/TCP/HTTP",
+        "DOM+CSSOM渲染树",
+        "布局/绘制/合成",
+        "重排重绘与transform优化"
+      ],
+      "interviewAnswer": "**一句话回答**：1. 导航**：DNS 解析域名 → TCP 连接（三次握手）→ 若为 HTTPS 进行 TLS 握手 → 发送 HTTP 请求 → 服务器响应。\n\n**展开要点**：\n1. DNS/TCP/HTTP\n2. DOM+CSSOM渲染树\n3. 布局/绘制/合成\n4. 重排重绘与transform优化\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-frontend-015",
+      "title": "HTTP 与 HTTPS 的区别是什么？HTTPS 的加密过程是怎样的",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "HTTP与HTTPS",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "HTTP与HTTPS"
+      ],
+      "question": "HTTP 与 HTTPS 的区别是什么？HTTPS 的加密过程是怎样的",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**区别**：\n- **端口**：HTTP 默认 80，HTTPS 默认 443。\n- **安全性**：HTTP 明文传输，HTTPS 通过 TLS/SSL 加密，防窃听、防篡改、防冒充。\n- **证书**：HTTPS 需要 CA 证书（验证服务器身份）；HTTP 不需要。\n- **性能**：HTTPS 有 TLS 握手开销（HTTP/2、TLS 1.3 已大幅优化）。\n\n**HTTPS 加密过程（混合加密）**：\n1. 客户端发起请求，服务端返回**数字证书**（含公钥、域名、颁发机构）。\n2. 客户端验证证书合法性（CA 签名、有效期、域名）。\n3. 客户端生成**随机数（预主密钥）**，用证书中的**公钥加密**后发给服务端。\n4. 服务端用**私钥解密**得到预主密钥，双方据此生成**对称密钥**。\n5. 后续通信用**对称加密**（高效）。\n\n**为什么混合**：非对称加密安全但慢（用于传密钥/验身份），对称加密快（用于传数据）。",
+      "analysis": "HTTPS=HTTP+TLS。核心：非对称加密协商密钥、对称加密传数据、CA证书验证身份。",
+      "keyPoints": [
+        "端口80/443",
+        "CA证书验身份",
+        "非对称协商密钥",
+        "对称加密传数据"
+      ]
+    },
+    {
+      "id": "tech-frontend-016",
+      "title": "JavaScript 的原型和原型链是什么？作用是什么",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "原型链",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "原型链"
+      ],
+      "question": "JavaScript 的原型和原型链是什么？作用是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**原型（prototype）**：\n- 每个**函数**都有一个 `prototype` 属性（对象），当它作为构造函数 `new` 出实例时，实例的 `__proto__` 指向该构造函数的 `prototype`。\n- 每个**对象**都有 `__proto__`（原型），指向其构造函数的原型对象。\n\n**原型链**：访问对象属性时，先在自身查找，找不到就沿 `__proto__` 向上查找，直到 `Object.prototype`（其 `__proto__` 为 `null`），这条链就是原型链。\n\n**作用**：实现**继承与属性共享**——所有实例共享原型上的方法，避免每个实例重复创建函数，节省内存；子类可通过原型链继承父类方法。\n\n**相关**：\n- `instanceof`：检查右边函数的 prototype 是否在左边对象的原型链上。\n- `hasOwnProperty`：判断属性是否为对象自身拥有（非原型链继承）。\n- ES6 的 `class` 是语法糖，底层仍基于原型。",
+      "analysis": "原型链是 JS 核心。核心：实例.__proto__ → 构造函数.prototype → ... → Object.prototype → null。",
+      "keyPoints": [
+        "函数有prototype",
+        "实例__proto__指向原型",
+        "沿链查找属性",
+        "实现继承与共享"
+      ]
+    },
+    {
+      "id": "tech-frontend-017",
+      "title": "什么是闭包？闭包有哪些应用场景和潜在问题",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "闭包",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "闭包"
+      ],
+      "question": "什么是闭包？闭包有哪些应用场景和潜在问题",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**闭包**：函数与其**定义时的词法环境**的组合——即函数可以\"记住\"并访问其**外部作用域的变量**，即使外部函数已执行结束。\n\n**形成条件**：内部函数引用了外部函数的变量，且内部函数被外部访问（返回、作为回调等）。\n\n**应用场景**：\n- **数据私有化/封装**：模块模式，隐藏内部变量，只暴露接口。\n- **函数柯里化**：`fn(a)(b)(c)`，固定部分参数。\n- **防抖节流**：保存 timer 状态。\n- **循环中创建独立作用域**：经典 `for` 循环 + `var` 问题，用闭包或 `let` 解决。\n\n**潜在问题**：\n- 闭包会**持有外部变量的引用**，导致变量无法被垃圾回收，**内存占用增加**；不再使用时注意解除引用。\n- 不当使用可能造成变量共享（如循环中引用同一个变量）。",
+      "analysis": "闭包是 JS 高频题。定义 + 应用（私有化/柯里化）+ 内存问题，三层回答最完整。",
+      "keyPoints": [
+        "函数记住外部作用域",
+        "数据私有化/柯里化",
+        "防抖节流",
+        "内存无法回收需谨慎"
+      ]
+    },
+    {
+      "id": "tech-frontend-018",
+      "title": "关于防抖（debounce）和节流（throttle），下列说法错误的是",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "防抖与节流",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "防抖与节流"
+      ],
+      "question": "关于防抖（debounce）和节流（throttle），下列说法错误的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "防抖：事件停止触发 n 秒后才执行，常用于搜索框输入"
+        },
+        {
+          "key": "B",
+          "text": "节流：单位时间内只执行一次，常用于滚动/resize"
+        },
+        {
+          "key": "C",
+          "text": "防抖适合按钮防重复点击，节流适合实时搜索减少请求"
+        },
+        {
+          "key": "D",
+          "text": "两者都可以通过闭包保存定时器状态实现"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 错（本题选错误项）：说反了。**防抖**适合搜索框（停止输入后再请求）和按钮防重复点击；**节流**适合滚动/resize（持续触发但降频）。\n- A、B 对：描述正确。\n- D 对：两者都可用闭包保存 timer / 时间戳实现。\n\n**核心区别**：防抖=等停下来才做（合并为最后一次）；节流=固定频率做（稀释次数）。",
+      "keyPoints": [
+        "防抖停下来才执行",
+        "节流固定频率",
+        "搜索用防抖滚动用节流"
+      ]
+    },
+    {
+      "id": "tech-frontend-019",
+      "title": "ES6 及之后常用的新特性有哪些",
+      "categoryId": "frontend",
+      "subCategoryId": "fe-basic",
+      "knowledgePoint": "ES6常用特性",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "前端开发",
+        "ES6常用特性"
+      ],
+      "question": "ES6 及之后常用的新特性有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Vue 3 / ES2022 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**常用特性**：\n- `let`/`const`：块级作用域，解决 `var` 的变量提升和重复声明问题。\n- **箭头函数**：简洁语法、词法绑定 `this`（无自己的 this，不能作构造函数）。\n- **模板字符串**：`` `hello ${name}` `` 支持插值与多行。\n- **解构赋值**：`const {a,b} = obj`、`const [x,y] = arr`。\n- **默认参数 / 剩余参数**：`function f(a=1, ...rest)`。\n- **扩展运算符**：`{...obj}`、`[...arr]` 浅拷贝/合并。\n- **Promise / async-await**：异步编程。\n- **class / extends**：语法糖式面向对象。\n- **Module**：`import`/`export` 模块化。\n- **Symbol**：唯一标识符，作对象 key 防冲突。\n- **Map / Set**：新的数据结构。\n- **可选链 `?.` 与空值合并 `??`**（ES2020）：安全访问、默认值。\n- **Proxy / Reflect**：元编程。\n- **生成器 Generator / Iterator**。",
+      "analysis": "不必全部展开，重点讲 let/const、箭头函数、解构、Promise、模块、可选链等常用项及解决的问题。",
+      "keyPoints": [
+        "let/const块级作用域",
+        "箭头函数词法this",
+        "解构/扩展运算符",
+        "Promise/async",
+        "可选链?.与??"
+      ]
+    }
+  ]
+}

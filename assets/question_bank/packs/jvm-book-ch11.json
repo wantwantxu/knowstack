@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch11",
+  "name": "JVM 教材题库 · 后端编译与优化",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch11-001",
+      "title": "HotSpot 判定一段代码为「热点代码」时，若热点来自循环（而不是方法调用次数），会采用什么特殊编译方式？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "解释器与即时编译器、热点探测",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "解释器与即时编译器、热点探测"
+      ],
+      "question": "HotSpot 判定一段代码为「热点代码」时，若热点来自循环（而不是方法调用次数），会采用什么特殊编译方式？",
+      "options": [
+        {
+          "key": "A",
+          "text": "OSR（On Stack Replacement，栈上替换）：在循环执行过程中把栈帧从解释执行切换为编译后的代码"
+        },
+        {
+          "key": "B",
+          "text": "AOT 提前编译"
+        },
+        {
+          "key": "C",
+          "text": "把整个方法丢弃，重新解释执行"
+        },
+        {
+          "key": "D",
+          "text": "降低编译阈值后重新编译整个类"
+        }
+      ],
+      "answer": "A",
+      "analysis": "热点探测有两种方式：基于方法调用计数器（方法被调用次数）与基于回边计数器（循环次数）。当热点来自循环时，方法本身调用次数可能很少，JIT 会采用 OSR（栈上替换）在循环执行过程中把解释执行的栈帧替换为编译后的代码版本。\n\n**逐项辨析**\n- **B**：AOT 是运行前编译，与运行期热点无关。\n- **C**：JIT 不会丢弃热点代码，而是编译它。\n- **D**：降低阈值是参数调优手段，与 OSR 无关。",
+      "keyPoints": [
+        "解释器与即时编译器、热点探测",
+        "教材依据：第11章 后端编译与代码优化",
+        "OSR（On Stack Replacement，栈上替换）：在循环执行过程中把栈帧从解释执行切换为编译后的代码"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-002",
+      "title": "关于方法内联，下列说法正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "方法内联",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法内联"
+      ],
+      "question": "关于方法内联，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方法体越大越容易被内联，因为节省的调用开销越多"
+        },
+        {
+          "key": "B",
+          "text": "方法内联有字节码大小阈值（如 -XX:MaxInlineSize），超过阈值的方法不会被内联"
+        },
+        {
+          "key": "C",
+          "text": "所有虚方法都会被内联"
+        },
+        {
+          "key": "D",
+          "text": "内联只在解释执行阶段发生"
+        }
+      ],
+      "answer": "B",
+      "analysis": "方法内联的前提是方法足够小：字节码大小超过阈值（默认 -XX:MaxInlineSize=35，热方法可达 -XX:FreqInlineSize=325）就不会被内联。此外，虚方法需要通过类型推断确定唯一目标，无法确定时只能放弃内联或使用内联缓存。\n\n**逐项辨析**\n- **A**：错误。方法越大，内联带来的收益越低且编译成本越高，因此有阈值限制。\n- **C**：错误。无法确定唯一目标的虚方法不会被直接内联。\n- **D**：错误。内联是即时编译器（C1/C2）的优化，解释器不做内联。",
+      "keyPoints": [
+        "方法内联",
+        "教材依据：第11章 后端编译与代码优化",
+        "方法内联有字节码大小阈值（如 -XX:MaxInlineSize），超过阈值的方法不会被内联"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-003",
+      "title": "关于逃逸分析与标量替换，下列说法正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "逃逸分析",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "逃逸分析"
+      ],
+      "question": "关于逃逸分析与标量替换，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "逃逸分析证明对象不逃逸后，HotSpot 会把对象真正分配在栈帧的局部变量表中"
+        },
+        {
+          "key": "B",
+          "text": "HotSpot 主要通过「标量替换」把不逃逸对象拆成基本类型字段，从而避免堆分配"
+        },
+        {
+          "key": "C",
+          "text": "逃逸分析开启后所有对象都不会被分配到堆上"
+        },
+        {
+          "key": "D",
+          "text": "逃逸分析与同步消除无关"
+        }
+      ],
+      "answer": "B",
+      "analysis": "「栈上分配」是优化思路而非 HotSpot 的实际实现：HotSpot 依赖标量替换——把不逃逸对象拆成若干基本类型字段，直接放在寄存器或栈帧中，从而完全消除堆分配。同时，若对象不会逃逸到其他线程，编译器可做同步消除。\n\n**逐项辨析**\n- **A**：错误。HotSpot 并未真正实现栈上分配，对象字段被拆散后以标量形式存在。\n- **C**：错误。只有通过分析确认不逃逸的对象才会被优化。\n- **D**：错误。逃逸分析是同步消除（-XX:+EliminateLocks）的前提。",
+      "keyPoints": [
+        "逃逸分析",
+        "教材依据：第11章 后端编译与代码优化",
+        "HotSpot 主要通过「标量替换」把不逃逸对象拆成基本类型字段，从而避免堆分配"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-004",
+      "title": "关于分层编译（Tiered Compilation），下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "分层编译与编译线程",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "分层编译与编译线程"
+      ],
+      "question": "关于分层编译（Tiered Compilation），下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分层编译把编译分为多个层级，C1 客户端编译器编译快、优化保守，C2 服务端编译器编译慢、优化激进"
+        },
+        {
+          "key": "B",
+          "text": "分层编译默认开启，可通过 -XX:+TieredCompilation 控制"
+        },
+        {
+          "key": "C",
+          "text": "虚拟机可根据方法热度在层级间迁移"
+        },
+        {
+          "key": "D",
+          "text": "分层编译一定会让应用启动变慢"
+        },
+        {
+          "key": "E",
+          "text": "可通过 -XX:TieredStopAtLevel=1 让 JVM 只使用 C1 编译以换取更快启动"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "分层编译把 0~4 层级组合起来：0 为解释执行，1~3 为 C1 的不同优化程度，4 为 C2 深度优化；虚拟机会根据热度在层级间迁移。它兼顾了启动速度与峰值性能，短生命周期应用可用 TieredStopAtLevel=1 只用 C1。\n\n**逐项辨析**\n- **D**：错误。分层编译的初衷之一就是改善启动阶段的编译效率，而非让启动变慢。",
+      "keyPoints": [
+        "分层编译与编译线程",
+        "教材依据：第11章 后端编译与代码优化",
+        "分层编译把编译分为多个层级，C1 客户端编译器编译快、优化保守，C2 服务端编译器编译慢、优化激进",
+        "分层编译默认开启，可通过 -XX:+TieredCompilation 控制",
+        "虚拟机可根据方法热度在层级间迁移",
+        "可通过 -XX:TieredStopAtLevel=1 让 JVM 只使用 C1 编译以换取更快启动"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-016",
+      "title": "下列关于解释器与即时编译器、热点探测的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "解释器与即时编译器、热点探测",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "解释器与即时编译器、热点探测"
+      ],
+      "question": "下列关于解释器与即时编译器、热点探测的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方法调用计数器统计的是方法被调用的相对频率"
+        },
+        {
+          "key": "B",
+          "text": "栈上替换 OSR 指把方法整体替换掉"
+        },
+        {
+          "key": "C",
+          "text": "即时编译发生在源代码编译为字节码的阶段"
+        },
+        {
+          "key": "D",
+          "text": "热点代码探测主要基于方法调用计数器与回边计数器"
+        },
+        {
+          "key": "E",
+          "text": "栈上替换 OSR 指循环体在运行时被编译替换"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。计数器统计内容；热点探测依据；OSR 含义。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：计数器统计内容\n- **B**：错误表述：针对循环体\n- **C**：错误表述：发生在运行期\n- **D**：正确表述：热点探测依据\n- **E**：正确表述：OSR 含义",
+      "keyPoints": [
+        "解释器与即时编译器、热点探测",
+        "教材依据：第11章 后端编译与优化 · 11.2",
+        "方法调用计数器统计的是方法被调用的相对频率",
+        "热点代码探测主要基于方法调用计数器与回边计数器",
+        "栈上替换 OSR 指循环体在运行时被编译替换"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-031",
+      "title": "下列关于分层编译与编译线程的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "分层编译与编译线程",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "分层编译与编译线程"
+      ],
+      "question": "下列关于分层编译与编译线程的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分层编译可以在启动速度与峰值性能之间取得平衡"
+        },
+        {
+          "key": "B",
+          "text": "编译线程在主线程中同步执行编译任务"
+        },
+        {
+          "key": "C",
+          "text": "C1 编译器的优化程度高于 C2 编译器"
+        },
+        {
+          "key": "D",
+          "text": "客户端编译器 C1 编译速度快但优化程度较低"
+        },
+        {
+          "key": "E",
+          "text": "服务端编译器 C2 编译速度慢但优化程度更高"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。分层编译优势；C1 特点；C2 特点。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：分层编译优势\n- **B**：错误表述：异步执行\n- **C**：错误表述：C2 优化更高\n- **D**：正确表述：C1 特点\n- **E**：正确表述：C2 特点",
+      "keyPoints": [
+        "分层编译与编译线程",
+        "教材依据：第11章 后端编译与优化 · 11.2",
+        "分层编译可以在启动速度与峰值性能之间取得平衡",
+        "客户端编译器 C1 编译速度快但优化程度较低",
+        "服务端编译器 C2 编译速度慢但优化程度更高"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-046",
+      "title": "下列关于方法内联优化技术的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "方法内联",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法内联"
+      ],
+      "question": "下列关于方法内联优化技术的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "虚方法的内联需要类型继承关系分析支持"
+        },
+        {
+          "key": "B",
+          "text": "方法内联只在解释执行阶段进行"
+        },
+        {
+          "key": "C",
+          "text": "虚方法无法被内联"
+        },
+        {
+          "key": "D",
+          "text": "方法内联可以减少方法调用的开销并为其他优化创造条件"
+        },
+        {
+          "key": "E",
+          "text": "过于庞大的方法可能无法被内联"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。虚方法内联；内联收益；方法大小限制。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：虚方法内联\n- **B**：错误表述：JIT 编译阶段进行\n- **C**：错误表述：可通过类型分析内联\n- **D**：正确表述：内联收益\n- **E**：正确表述：方法大小限制",
+      "keyPoints": [
+        "方法内联",
+        "教材依据：第11章 后端编译与优化 · 11.4.2",
+        "虚方法的内联需要类型继承关系分析支持",
+        "方法内联可以减少方法调用的开销并为其他优化创造条件",
+        "过于庞大的方法可能无法被内联"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-061",
+      "title": "下列关于逃逸分析的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "逃逸分析",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "逃逸分析"
+      ],
+      "question": "下列关于逃逸分析的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "标量替换可把聚合对象拆解为多个局部变量"
+        },
+        {
+          "key": "B",
+          "text": "同步消除会破坏 synchronized 的语义"
+        },
+        {
+          "key": "C",
+          "text": "标量替换会把多个局部变量合并成一个对象"
+        },
+        {
+          "key": "D",
+          "text": "未逃逸的对象可以在栈上分配而不是堆上分配"
+        },
+        {
+          "key": "E",
+          "text": "同步消除可在对象不会逃逸出线程时消除其同步措施"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。标量替换；栈上分配；同步消除。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：标量替换\n- **B**：错误表述：优化保证语义\n- **C**：错误表述：方向相反\n- **D**：正确表述：栈上分配\n- **E**：正确表述：同步消除",
+      "keyPoints": [
+        "逃逸分析",
+        "教材依据：第11章 后端编译与优化 · 11.4.3",
+        "标量替换可把聚合对象拆解为多个局部变量",
+        "未逃逸的对象可以在栈上分配而不是堆上分配",
+        "同步消除可在对象不会逃逸出线程时消除其同步措施"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-069",
+      "title": "下列有关提前编译器与Graal的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "提前编译器与Graal",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "提前编译器与Graal"
+      ],
+      "question": "下列有关提前编译器与Graal的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "提前编译是在程序运行期间完成的"
+        },
+        {
+          "key": "B",
+          "text": "Graal 只能作为提前编译器使用"
+        },
+        {
+          "key": "C",
+          "text": "提前编译可以避免运行时编译开销，但难以利用运行时信息"
+        },
+        {
+          "key": "D",
+          "text": "提前编译一定能得到比即时编译更高的峰值性能"
+        }
+      ],
+      "answer": "C",
+      "analysis": "正确选项为 C。AOT 优劣。其余选项与《深入理解Java虚拟机（第3版）》第11章 后端编译与优化 · 11.3、11.5的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：提前编译在运行前\n- **B**：错误表述：主要作为 JIT 编译器\n- **C**：正确表述：AOT 优劣\n- **D**：错误表述：各有优劣",
+      "keyPoints": [
+        "提前编译器与Graal",
+        "教材依据：第11章 后端编译与优化 · 11.3、11.5",
+        "提前编译可以避免运行时编译开销，但难以利用运行时信息"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-076",
+      "title": "下列关于提前编译器与Graal的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "提前编译器与Graal",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "提前编译器与Graal"
+      ],
+      "question": "下列关于提前编译器与Graal的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "JVMCI 是 JVM 与 Java 编写的编译器之间的接口"
+        },
+        {
+          "key": "B",
+          "text": "Jaotc 编译后的产物仍然是字节码"
+        },
+        {
+          "key": "C",
+          "text": "JVMCI 是 Java 虚拟机与操作系统之间的接口"
+        },
+        {
+          "key": "D",
+          "text": "Jaotc 是 HotSpot 提供的提前编译工具"
+        },
+        {
+          "key": "E",
+          "text": "Graal 是用 Java 编写的即时编译器"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。JVMCI 作用；Jaotc 定位；Graal 实现语言。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：JVMCI 作用\n- **B**：错误表述：产物是本地机器码\n- **C**：错误表述：是编译器接口\n- **D**：正确表述：Jaotc 定位\n- **E**：正确表述：Graal 实现语言",
+      "keyPoints": [
+        "提前编译器与Graal",
+        "教材依据：第11章 后端编译与优化 · 11.3、11.5",
+        "JVMCI 是 JVM 与 Java 编写的编译器之间的接口",
+        "Jaotc 是 HotSpot 提供的提前编译工具",
+        "Graal 是用 Java 编写的即时编译器"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-084",
+      "title": "下列有关公共子表达式消除与数组边界检查消除的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "公共子表达式消除与数组边界检查消除",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "公共子表达式消除与数组边界检查消除"
+      ],
+      "question": "下列有关公共子表达式消除与数组边界检查消除的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "数组边界检查消除由程序员手动完成"
+        },
+        {
+          "key": "B",
+          "text": "公共子表达式消除会重复计算同一表达式"
+        },
+        {
+          "key": "C",
+          "text": "数组边界检查消除会取消所有数组访问的边界检查"
+        },
+        {
+          "key": "D",
+          "text": "即时编译器的优化建立在热点代码之上"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。优化对象。其余选项与《深入理解Java虚拟机（第3版）》第11章 后端编译与优化 · 11.4.4、11.4.5的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：由编译器自动完成\n- **B**：错误表述：复用结果\n- **C**：错误表述：只消除可证明安全的检查\n- **D**：正确表述：优化对象",
+      "keyPoints": [
+        "公共子表达式消除与数组边界检查消除",
+        "教材依据：第11章 后端编译与优化 · 11.4.4、11.4.5",
+        "即时编译器的优化建立在热点代码之上"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch11-091",
+      "title": "下列关于公共子表达式消除与数组边界检查消除的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "公共子表达式消除与数组边界检查消除",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "公共子表达式消除与数组边界检查消除"
+      ],
+      "question": "下列关于公共子表达式消除与数组边界检查消除的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "编译器 optimizations 必须保证优化前后程序语义一致"
+        },
+        {
+          "key": "B",
+          "text": "编译器优化允许改变程序的最终结果以提升性能"
+        },
+        {
+          "key": "C",
+          "text": "公共子表达式消除只能在整个方法范围内进行"
+        },
+        {
+          "key": "D",
+          "text": "公共子表达式消除分为局部与全局两种"
+        },
+        {
+          "key": "E",
+          "text": "数组边界检查消除可通过数据流分析在循环中省略检查"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。优化基本原则；分类；边界检查消除。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：优化基本原则\n- **B**：错误表述：必须保持语义\n- **C**：错误表述：可局部或全局\n- **D**：正确表述：分类\n- **E**：正确表述：边界检查消除",
+      "keyPoints": [
+        "公共子表达式消除与数组边界检查消除",
+        "教材依据：第11章 后端编译与优化 · 11.4.4、11.4.5",
+        "编译器 optimizations 必须保证优化前后程序语义一致",
+        "公共子表达式消除分为局部与全局两种",
+        "数组边界检查消除可通过数据流分析在循环中省略检查"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

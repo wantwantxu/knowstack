@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "packId": "pmp-ext",
+  "name": "PMP 备考（情景、计算与新版）",
+  "module": "pmp",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "依据 PMI 公开考试大纲与 PMBOK 指南整理改编（非官方真题）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "pmp-ext-001",
+      "title": "PMP 情景题：团队成员发生冲突，项目经理首先应该做什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "团队冲突处理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "团队冲突处理"
+      ],
+      "question": "PMP 情景题：团队成员发生冲突，项目经理首先应该做什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**标准思路（PMI 视角）**：\n\n情景：团队成员因技术方案争执，影响工作。\n\n**首选做法**：**促进双方直接沟通，引导他们自己解决问题**（合作/解决问题，Collaborate/Problem Solve）。项目经理扮演**促进者（facilitator）**，而非直接裁决。\n\n**PMP 答题优先级**（冲突处理）：\n1. **合作/解决问题**（Collaborate/Problem Solve）——win-win，根本解决，最优；\n2. **妥协/调解**（Compromise/Reconcile）——双方各让一步；\n3. **缓和/包容**（Smooth/Accommodate）——强调共同点；\n4. **撤退/回避**（Withdraw/Avoid）——暂缓；\n5. **强迫/命令**（Force/Direct）——快速但单赢，最后手段。\n\n**原则**：\n- 让**当事人自己解决**优先于项目经理直接介入裁决。\n- 除非影响进度/安全，否则不轻易\"强迫\"。\n- 冲突若公开、可控，是有益的（能暴露问题）。",
+      "analysis": "PMP 情景题高频。核心心法：先让当事人沟通解决（合作），项目经理当促进者；记住冲突处理5方式的优先级排序。",
+      "keyPoints": [
+        "首选合作/解决问题",
+        "项目经理当促进者",
+        "让当事人自己解决",
+        "冲突5方式优先级"
+      ]
+    },
+    {
+      "id": "pmp-ext-002",
+      "title": "PMP 情景题：客户提出重大变更，项目经理应该如何处理",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "重大变更处理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "重大变更处理"
+      ],
+      "question": "PMP 情景题：客户提出重大变更，项目经理应该如何处理",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**标准流程**：\n\n1. **理解与记录**：先充分理解变更请求，确保书面化（不要口头答应）。\n2. **评估影响**：分析变更对范围、进度、成本、质量、风险、资源的影响（**先评估再行动**）。\n3. **走变更控制流程**：提交**实施整体变更控制**（Perform Integrated Change Control），由 CCB 审批。\n4. **沟通**：与发起人/干系人沟通影响，必要时上报。\n5. **更新**：批准后更新基准与计划，通知相关方；未批准则记录原因并沟通。\n6. **实施**：批准后才安排实施，并跟踪验证。\n\n**PMP 陷阱**：\n- ❌ 直接答应客户（跳过流程）。\n- ❌ 直接拒绝（应先评估）。\n- ❌ 只口头沟通（要书面）。\n- ✅ **先评估影响 → 走整体变更控制流程**。",
+      "analysis": "变更类情景题是 PMP 最高频。答题铁律：\"先评估影响，再走变更控制流程\"，绝不口头答应或直接拒绝。",
+      "keyPoints": [
+        "先评估影响再行动",
+        "实施整体变更控制CCB审批",
+        "书面化",
+        "更新基准后实施"
+      ]
+    },
+    {
+      "id": "pmp-ext-003",
+      "title": "PMP 情景题：项目进度落后但质量指标正常，如何分析",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "进度落后但质量正常",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "进度落后但质量正常"
+      ],
+      "question": "PMP 情景题：项目进度落后但质量指标正常，如何分析",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**分析思路**：\n\n1. **量化偏差**：用**挣值管理（EVM）**算 SPI（进度绩效指数 = EV/PV）。SPI<1 确认进度落后。\n2. **找根因**：分析延误原因（资源不足、依赖延迟、估算不准、范围蔓延），用**根本原因分析（RCA）**。\n3. **判断关键路径**：延误是否在**关键路径**上？非关键路径的延误若有浮动时间可能不影响总工期。\n4. **制定压缩方案**：\n   - **赶工（Crashing）**：加资源，成本增加（优先选成本增量最小的活动）。\n   - **快速跟进（Fast Tracking）**：并行原本串行的活动，风险增加。\n   - 评估两者对成本/风险的影响。\n5. **走流程**：若影响基准，提交变更请求。\n6. **沟通**：向干系人报告并获取决策。\n\n**注意**：质量正常说明不应以牺牲质量换进度；优先在不损害质量前提下压缩进度。",
+      "analysis": "进度落后分析要会用EVM量化、找根因、判断关键路径、选压缩手段（赶工vs快速跟进）。这是PMP+PMP带计算的综合题。",
+      "keyPoints": [
+        "EVM算SPI量化偏差",
+        "根因分析",
+        "检查关键路径",
+        "赶工增成本/快速跟进增风险"
+      ]
+    },
+    {
+      "id": "pmp-ext-004",
+      "title": "PMP 情景题：团队成员对敏捷流程存在分歧，项目经理如何引导",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "敏捷分歧引导",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "敏捷分歧引导"
+      ],
+      "question": "PMP 情景题：团队成员对敏捷流程存在分歧，项目经理如何引导",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**PMI 敏捷视角**：\n\n1. ** servant leader（服务型领导）**：项目经理/Scrum Master 应**引导团队自我组织**，而非命令。\n2. **促进对话**：组织团队讨论，让成员表达分歧，聚焦**团队共识**而非强加方案。\n3. **回归敏捷价值观与原则**：以敏捷宣言、Scrum 指南的**原则**为依据讨论（如\"个体和互动高于流程和工具\"）。\n4. **回顾会议（Retrospective）**：在回顾会上讨论流程问题，团队共同决定改进（**团队自己拥有流程**）。\n5. **试验与调整**：敏捷强调**检视与调整（Inspect & Adapt）**，可试行一段时间再评估。\n6. **必要时请敏捷教练**协助。\n\n**陷阱**：\n- ❌ 项目经理直接规定流程（违背自组织）。\n- ❌ 忽略分歧强行推进。\n- ✅ 引导团队自己达成共识、通过回顾会改进。",
+      "analysis": "敏捷情景题核心：服务型领导、引导自组织、回顾会改进、检视调整。切忌\"项目经理直接拍板流程\"。",
+      "keyPoints": [
+        "服务型领导引导自组织",
+        "促进团队共识",
+        "回顾会改进",
+        "检视与调整"
+      ]
+    },
+    {
+      "id": "pmp-ext-005",
+      "title": "PMP 情景题：关键相关方对项目进展不满，项目经理首先应该",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "相关方不满",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "相关方不满"
+      ],
+      "question": "PMP 情景题：关键相关方对项目进展不满，项目经理首先应该",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**标准思路**：\n\n1. **主动沟通**：**直接与相关方沟通**，了解其具体关切与期望（不要猜测、不要回避）。\n2. **倾听与同理**：理解不满的真正原因（期望未对齐？信息不透明？利益受损？）。\n3. **查阅相关方登记册与参与计划**：了解该相关方的权力/利益、期望、参与策略。\n4. **对齐期望**：澄清项目目标与现状，管理期望，必要时调整参与策略。\n5. **采取行动**：能解决的立即解决；超出范围的走变更/升级流程。\n6. **持续参与**：按沟通计划定期汇报，让其参与关键决策。\n\n**PMP 原则**：**相关方参与是关键**；主动沟通优先于被动等待；先了解原因再行动。相关方不满往往源于**期望管理不足**。",
+      "analysis": "相关方情景题心法：先沟通了解关切、查相关方登记册/参与计划、管理期望、持续参与。主动沟通是万能首选动作。",
+      "keyPoints": [
+        "主动沟通了解关切",
+        "查相关方登记册",
+        "管理期望",
+        "持续参与关键决策"
+      ]
+    },
+    {
+      "id": "pmp-ext-006",
+      "title": "PMP 情景题：一个已识别的风险发生了，项目经理首先应该",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "风险发生应对",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "风险发生应对"
+      ],
+      "question": "PMP 情景题：一个已识别的风险发生了，项目经理首先应该",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "立即执行风险登记册中预先制定的应对措施"
+        },
+        {
+          "key": "B",
+          "text": "忽略它，因为已经规划过风险"
+        },
+        {
+          "key": "C",
+          "text": "直接进入收尾"
+        },
+        {
+          "key": "D",
+          "text": "把所有风险重新识别一遍"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：已识别风险发生时（成为\"问题\"），应**执行风险登记册中预先计划的应对措施**（Plan Risk Responses 的输出）。\n- B 错：已规划不等于无需执行。\n- C 错：与收尾无关。\n- D 错：不需要全部重识别，但可识别该事件引发的新风险（次生风险）。\n\n**补充**：若风险**未**识别（未知风险），则用**应急储备（contingency reserve）**应对；若应对措施不足，走变更请求。",
+      "keyPoints": [
+        "已识别风险发生执行既定应对",
+        "未知风险用应急储备",
+        "关注次生风险"
+      ]
+    },
+    {
+      "id": "pmp-ext-007",
+      "title": "PMP 情景题：发现一个可能导致重大缺陷的质量问题，项目经理应该",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-scenario",
+      "knowledgePoint": "质量问题处理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "质量问题处理"
+      ],
+      "question": "PMP 情景题：发现一个可能导致重大缺陷的质量问题，项目经理应该",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**标准思路**：\n\n1. **立即评估**：分析问题的严重程度与影响范围（是否影响关键可交付成果/安全/验收）。\n2. **记录**：登记为问题（问题日志），必要时开变更请求。\n3. **根本原因分析（RCA）**：找出根本原因，而非只治标。\n4. **纠正措施**：采取纠正措施（Corrective Action）消除偏差，防止再发。\n5. **预防**：更新过程、标准，做质量审计，避免同类问题。\n6. **沟通**：与相关方（尤其客户/发起人）透明沟通。\n\n**质量原则**：\n- **预防优于检查**（Prevention over Inspection）——质量是规划和设计出来的，不是检查出来的。\n- **质量 vs 等级**：质量是\"满足要求的程度\"，等级是\"功能特性级别\"，低等级可接受、低质量不可接受。\n- **零缺陷/持续改进**。",
+      "analysis": "质量情景题要点：评估影响+RCA+纠正措施+预防再发；记住\"预防优于检查\"、\"质量≠等级\"。",
+      "keyPoints": [
+        "评估影响+RCA",
+        "纠正措施防再发",
+        "预防优于检查",
+        "质量≠等级"
+      ]
+    },
+    {
+      "id": "pmp-ext-008",
+      "title": "PMP 挣值管理（EVM）核心公式速查",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "挣值管理计算",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "挣值管理计算"
+      ],
+      "question": "PMP 挣值管理（EVM）核心公式速查",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**三个基础值**：\n- **PV（计划价值）**：计划完成工作的预算。\n- **EV（挣值）**：实际完成工作的预算（`EV = BAC × 完成百分比`）。\n- **AC（实际成本）**：实际完成工作的实际花费。\n\n**四个偏差/指数**：\n- **CV（成本偏差）= EV - AC**：CV>0 节约，<0 超支。\n- **SV（进度偏差）= EV - PV**：SV>0 提前，<0 落后。\n- **CPI（成本绩效指数）= EV/AC**：>1 节约，<1 超支。\n- **SPI（进度绩效指数）= EV/PV**：>1 提前，<1 落后。\n\n**预测公式**：\n- **BAC（完工预算）** = 总预算。\n- **EAC（完工估算）**：\n  - 典型偏差：`EAC = BAC / CPI`（当前偏差会持续）。\n  - 非典型偏差：`EAC = AC + (BAC - EV)`（当前偏差是一次性的）。\n  - 重估：`EAC = AC + 自下而上重新估算的ETC`。\n- **ETC（完工尚需估算）** = EAC - AC。\n- **VAC（完工偏差）** = BAC - EAC。\n- **TCPI（完工尚需绩效指数）** = (BAC - EV)/(BAC - AC)，>1 表示需更高效率才能达标。",
+      "analysis": "EVM 公式是 PMP 计算题必考。要能默写 PV/EV/AC、CV/SV/CPI/SPI、EAC三种情形/ETC/VAC/TCPI，并判断正负含义。",
+      "keyPoints": [
+        "EV=BAC×完成率",
+        "CV=EV-AC/SV=EV-PV",
+        "CPI=EV/AC/SPI=EV/PV",
+        "EAC=BAC/CPI典型",
+        "ETC=EAC-AC/VAC=BAC-EAC/TCPI"
+      ]
+    },
+    {
+      "id": "pmp-ext-009",
+      "title": "PMP 计算题：项目预算 100 万，计划完成 50%，实际完成 40%，实际支出 60 万，求各项指标",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "EVM综合计算题",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "EVM综合计算题"
+      ],
+      "question": "PMP 计算题：项目预算 100 万，计划完成 50%，实际完成 40%，实际支出 60 万，求各项指标",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**已知**：BAC=100万，PV=100×50%=50万，EV=100×40%=40万，AC=60万。\n\n**计算**：\n- **CV = EV - AC = 40 - 60 = -20万**（成本超支 20 万）。\n- **SV = EV - PV = 40 - 50 = -10万**（进度落后 10 万）。\n- **CPI = EV/AC = 40/60 = 0.67**（每花 1 元只挣得 0.67 元价值，成本效率低）。\n- **SPI = EV/PV = 40/50 = 0.8**（进度效率 80%，落后）。\n- **EAC（典型偏差）= BAC/CPI = 100/0.67 ≈ 149.3万**（按当前效率，完工需约 149 万）。\n- **ETC = EAC - AC = 149.3 - 60 = 89.3万**（还需投入约 89 万）。\n- **VAC = BAC - EAC = 100 - 149.3 = -49.3万**（预计超支约 49 万）。\n\n**结论**：项目**成本超支、进度落后**，若偏差持续，最终将超支约 49 万，需采取纠正措施或调整基准。",
+      "analysis": "经典 EVM 综合题，必须会手算。答法：先列 PV/EV/AC，再算 CV/SV/CPI/SPI，最后 EAC/ETC/VAC 与结论。",
+      "keyPoints": [
+        "PV=50/EV=40/AC=60",
+        "CV=-20超支/SV=-10落后",
+        "CPI=0.67/SPI=0.8",
+        "EAC≈149.3/ETC≈89.3/VAC≈-49.3"
+      ]
+    },
+    {
+      "id": "pmp-ext-010",
+      "title": "PMP 三点估算（PERT）公式及标准差",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "PERT三点估算",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "PERT三点估算"
+      ],
+      "question": "PMP 三点估算（PERT）公式及标准差",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**三种估算值**：\n- **乐观（O, Optimistic）**：最理想情况。\n- **最可能（M, Most Likely）**：最可能发生。\n- **悲观（P, Pessimistic）**：最糟糕情况。\n\n**公式**：\n- **三角分布（简单平均）**：`te = (O + M + P) / 3`。\n- **Beta 分布（PERT 加权，更常用）**：`te = (O + 4M + P) / 6`。\n- **标准差（σ）**：`σ = (P - O) / 6`。\n- **方差**：`σ² = ((P-O)/6)²`。\n\n**区间概率**（正态分布）：\n- `te ± 1σ`：约 **68.27%** 概率。\n- `te ± 2σ`：约 **95.45%** 概率。\n- `te ± 3σ`：约 **99.73%** 概率（6σ）。\n\n**应用**：估算工期/成本的不确定区间，评估按时完工概率，用于进度风险分析（如蒙特卡洛模拟的输入）。",
+      "analysis": "PERT 公式必考：Beta `(O+4M+P)/6`、标准差 `(P-O)/6`、±1σ=68%、±2σ=95%、±3σ=99.7%。",
+      "keyPoints": [
+        "Beta=(O+4M+P)/6",
+        "σ=(P-O)/6",
+        "±1σ68%/±2σ95%/±3σ99.7%",
+        "用于工期概率估算"
+      ]
+    },
+    {
+      "id": "pmp-ext-011",
+      "title": "一个项目团队有 8 名成员（不含项目经理），项目经理加入后，沟通渠道总数是多少",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "沟通渠道计算",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "沟通渠道计算"
+      ],
+      "question": "一个项目团队有 8 名成员（不含项目经理），项目经理加入后，沟通渠道总数是多少",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "28"
+        },
+        {
+          "key": "B",
+          "text": "36"
+        },
+        {
+          "key": "C",
+          "text": "72"
+        },
+        {
+          "key": "D",
+          "text": "64"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：沟通渠道数 = `n(n-1)/2`，其中 n 为人数。项目经理加入后共 **9 人**，渠道数 = 9×8/2 = **36**。\n- A 错：28 = 8×7/2，是只有 8 名成员（未含项目经理）时的渠道数。\n- C、D 错：计算错误。\n\n**注意**：PMP 中计算沟通渠道要**包含项目经理本人**。若题目说\"团队有 8 人（含项目经理）\"，则 n=8，渠道=28。审题要看清是否含项目经理。",
+      "keyPoints": [
+        "渠道数=n(n-1)/2",
+        "本题n=9(含PM)",
+        "记得算上项目经理"
+      ]
+    },
+    {
+      "id": "pmp-ext-012",
+      "title": "PMP 中关键路径法（CPM）与浮动时间（Float）如何计算",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "关键路径与浮动时间",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "关键路径与浮动时间"
+      ],
+      "question": "PMP 中关键路径法（CPM）与浮动时间（Float）如何计算",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**关键路径**：网络图中**最长**的活动路径，决定项目最短总工期。关键路径上的活动**总浮动时间为 0**，任何延迟都会延误项目。\n\n**计算方法**：\n- **前推（Forward Pass）**：算每个活动的最早开始（ES）和最早完成（EF）。`EF = ES + 工期 - 1`（或 +工期，取决于约定）。\n- **后推（Backward Pass）**：算最晚开始（LS）和最晚完成（LF）。\n- **总浮动（Total Float）= LS - ES = LF - EF**：活动可延迟而不影响项目总工期的最大时间。\n- **自由浮动（Free Float）**：可延迟而不影响紧后活动最早开始的时间。\n\n**要点**：\n- 关键路径可能不止一条（多条并行关键路径风险更高）。\n- **压缩工期**只需压缩关键路径上的活动；压缩非关键路径无效。\n- 快速跟进（并行）和赶工（加资源）是两种压缩手段。",
+      "analysis": "CPM 要点：关键路径=最长路径=工期、浮动=0；前推后推算ES/EF/LS/LF、总浮动=LS-ES；压缩只针对关键路径。",
+      "keyPoints": [
+        "关键路径最长工期最短",
+        "关键活动浮动为0",
+        "总浮动=LS-ES",
+        "压缩只作用关键路径"
+      ]
+    },
+    {
+      "id": "pmp-ext-013",
+      "title": "PMP 中预期货币价值（EMV）与决策树如何计算",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-calc",
+      "knowledgePoint": "EMV与决策树",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "EMV与决策树"
+      ],
+      "question": "PMP 中预期货币价值（EMV）与决策树如何计算",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**EMV（Expected Monetary Value，预期货币价值）**：`EMV = 概率 × 影响（金额）`。\n\n**应用**：\n- 机会（正面）EMV 为正，威胁（负面）EMV 为负。\n- **风险储备金** = 各风险 EMV 之和（用于应急储备）。\n\n**决策树分析**：\n1. 画出决策节点（方框）与 chance 节点（圆圈）。\n2. 每个分支标注概率与收益/损失。\n3. 从右往左计算每个方案的 EMV（各分支 概率×收益 求和）。\n4. 选择 **EMV 最大**（收益视角）或**成本最低**的方案。\n\n**示例**：\n- 方案A：60% 概率盈利 100 万，40% 概率亏损 50 万 → EMV = 0.6×100 + 0.4×(-50) = 40万。\n- 方案B：确定盈利 30 万 → EMV = 30万。\n- 选择方案A（EMV 40万 > 30万）。\n\n**局限**：EMV 是统计期望，单次决策不一定实现；需结合风险偏好。",
+      "analysis": "EMV=概率×影响是风险定量分析必考；决策树从右往左算各方案EMV选最大。要会举数字例子。",
+      "keyPoints": [
+        "EMV=概率×影响",
+        "威胁为负机会为正",
+        "应急储备=EMV之和",
+        "决策树选EMV最大方案"
+      ]
+    },
+    {
+      "id": "pmp-ext-014",
+      "title": "PMBOK 第七版的 12 项项目管理原则是什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok7",
+      "knowledgePoint": "PMBOK7十二原则",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "PMBOK7十二原则"
+      ],
+      "question": "PMBOK 第七版的 12 项项目管理原则是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**PMBOK 第七版 12 原则**（从第五版\"过程导向\"转向\"原则导向\"）：\n\n1. 成为勤勉、尊重和关心他人的**管家**（Be a Diligent, Respectful, Caring Steward）。\n2. 营造**协作**的项目团队环境。\n3. 与相关方**有效互动**。\n4. 关注**价值**（聚焦价值交付）。\n5. **识别、评估并应对**不确定性（风险）。\n6. 识别并**适应**环境变化（适应性/敏捷）。\n7. 定制化（**Tailoring**）——根据项目特点裁剪方法。\n8. 将**质量**融入过程和可交付成果。\n9. 驾驭**复杂性**。\n10. 优化（Optimize）实现方式，提升效率。\n11. 体现**领导力**（Leadership）行为。\n12. 推动**持续改进**。\n\n**核心转变**：从第六版的\"5大过程组+10大知识领域\"（做什么）转向\"12原则+8绩效域\"（如何做好、交付价值）。\n\n**答题要点**：PMBOK7 强调**价值交付、原则导向、裁剪、复杂性、领导力、持续改进**。",
+      "analysis": "PMBOK7 十二原则是新版PMP重点。核心要记住12条关键词：管家/协作/相关方/价值/不确定性/适应性/裁剪/质量/复杂性/优化/领导力/改进。",
+      "keyPoints": [
+        "管家/协作/相关方/价值",
+        "不确定性/适应性/裁剪",
+        "质量/复杂性/优化",
+        "领导力/持续改进"
+      ]
+    },
+    {
+      "id": "pmp-ext-015",
+      "title": "PMBOK 第七版的 8 个绩效域是什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok7",
+      "knowledgePoint": "PMBOK7八大绩效域",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "PMBOK7八大绩效域"
+      ],
+      "question": "PMBOK 第七版的 8 个绩效域是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**PMBOK 第七版 8 个绩效域（Performance Domains）**：\n\n1. **相关方（Stakeholders）**：与相关方建立关系、管理期望。\n2. **团队（Team）**：打造高效协作团队、领导团队。\n3. **开发方法和生命周期（Development Approach & Life Cycle）**：选择预测型/敏捷/混合型及生命周期。\n4. **规划（Planning）**：制定计划、组织工作。\n5. **项目工作（Project Work）**：管理执行、采购、流程合规。\n6. **交付（Delivery）**：按时交付价值、管理范围/进度/成本/质量。\n7. **测量（Measurement）**：用度量指标评估绩效、EVM。\n8. **不确定性（Uncertainty）**：风险管理、应对不确定性与复杂性。\n\n**特点**：绩效域是**相互关联、协同作用**的（非独立于过程），覆盖项目全生命周期。\n\n**与第六版区别**：第六版按\"知识领域 + 过程组\"组织；第七版按\"原则 + 绩效域\"组织，更关注**交付结果和价值**而非过程输出。",
+      "analysis": "8大绩效域是新版PMP必考：相关方/团队/开发方法与生命周期/规划/项目工作/交付/测量/不确定性。要能与第六版知识领域区分。",
+      "keyPoints": [
+        "相关方/团队/开发方法与生命周期",
+        "规划/项目工作/交付",
+        "测量/不确定性",
+        "绩效域相互关联协同"
+      ]
+    },
+    {
+      "id": "pmp-ext-016",
+      "title": "PMBOK 第八版有哪些主要更新与变化",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok8",
+      "knowledgePoint": "PMBOK8更新",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "PMBOK8更新"
+      ],
+      "question": "PMBOK 第八版有哪些主要更新与变化",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**PMBOK 第八版（2025 年发布）主要变化**（注意：以 PMI 官方最新发布为准）：\n\n1. **进一步强化价值交付与原则导向**：延续第七版的原则框架，更强调项目成果（Outcomes）与价值实现，而非仅输出（Outputs）。\n2. **整合人工智能（AI）**：新增 AI 在项目中的应用指导（如 AI 辅助规划、风险分析、决策），以及 AI 伦理考量。\n3. **强调可持续性与社会责任**：纳入可持续发展、环境与社会影响考量。\n4. **重构与精简**：对原则/绩效域内容重新组织，增强实用性与可操作性，反映现代项目环境（敏捷、混合、复杂）。\n5. **更新术语与示例**：与 PMI 其他标准（如敏捷实践指南、PMP 考纲）对齐。\n\n**考试适用性提醒**：\n- PMP 考试依据的是 **PMI 当前考试内容大纲（ECO）**，并非某一版 PMBOK。\n- 第八版是**指南性更新**，考试内容以 ECO 为准；考生应关注 ECO 与最新版指南的结合。\n- 题库应标注版本与适用性，避免将不同版本内容混为一谈。",
+      "analysis": "第八版是最新变化，属加分/前沿内容。核心：价值/成果导向、AI整合、可持续性、与ECO对齐。要强调\"考试以ECO为准\"。",
+      "keyPoints": [
+        "价值成果导向",
+        "整合AI与伦理",
+        "可持续性社会责任",
+        "考试以ECO为准非某版PMBOK"
+      ]
+    },
+    {
+      "id": "pmp-ext-017",
+      "title": "关于 PMBOK 版本与 PMP 考试的关系，下列说法正确的是",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-pmbok8",
+      "knowledgePoint": "版本适用性判断",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "版本适用性判断"
+      ],
+      "question": "关于 PMBOK 版本与 PMP 考试的关系，下列说法正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "PMP 考试完全等同于 PMBOK 第六版内容"
+        },
+        {
+          "key": "B",
+          "text": "PMP 考试依据 PMI 考试内容大纲（ECO），会参考多个版本指南，不可将某版内容等同于考试大纲"
+        },
+        {
+          "key": "C",
+          "text": "PMBOK 第八版发布后，第六版和第七版内容全部作废"
+        },
+        {
+          "key": "D",
+          "text": "考试只考 PMBOK 第七版的 12 原则"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：PMP 考试依据 **PMI 考试内容大纲（ECO, Exam Content Outline）**，指南（PMBOK 各版）是参考资料，二者不完全等同。\n- A 错：考试不等于任何单一版本 PMBOK。\n- C 错：新版发布不意味着旧版知识作废，很多内容一脉相承，ECO 会综合参考。\n- D 错：考试涵盖人员、过程、商业环境等多领域，不限第七版原则。\n\n**重要**：备考应以 **ECO** 为主线，结合最新版 PMBOK 与敏捷实践指南，且要说清各版本的适用与差异。",
+      "keyPoints": [
+        "考试依据ECO非某版PMBOK",
+        "指南是参考资料",
+        "新版不否定旧版",
+        "标注版本与适用性"
+      ]
+    },
+    {
+      "id": "pmp-ext-018",
+      "title": "敏捷宣言的 4 个核心价值观是什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-agile",
+      "knowledgePoint": "敏捷宣言价值观",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "敏捷宣言价值观"
+      ],
+      "question": "敏捷宣言的 4 个核心价值观是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**敏捷宣言（2001）4 大价值观**（左边更有价值，但右边也重要）：\n\n1. **个体和互动** 高于 流程和工具（Individuals and interactions over processes and tools）。\n2. **工作的软件** 高于 详尽的文档（Working software over comprehensive documentation）。\n3. **客户合作** 高于 合同谈判（Customer collaboration over contract negotiation）。\n4. **响应变化** 高于 遵循计划（Responding to change over following a plan）。\n\n**含义**：敏捷并非否定右边，而是**更重视左边**——以人为本、快速交付可用软件、与客户紧密协作、拥抱变化。\n\n**12 原则**（部分要点）：持续交付有价值软件、欢迎需求变更（即使后期）、业务与开发密切合作、面对面沟通、可工作软件是进度主要度量、可持续开发节奏、技术卓越与设计优良、自组织团队最佳、定期反思调整。",
+      "analysis": "敏捷4价值观必背，注意\"高于\"不等于\"取代\"。常考判断题陷阱就是把右边说成\"不需要\"。",
+      "keyPoints": [
+        "个体互动>流程工具",
+        "工作软件>详尽文档",
+        "客户合作>合同谈判",
+        "响应变化>遵循计划",
+        "高于≠取代"
+      ]
+    },
+    {
+      "id": "pmp-ext-019",
+      "title": "Scrum 的 3 个角色、5 个事件和 3 个工件是什么",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-agile",
+      "knowledgePoint": "Scrum角色与事件",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "Scrum角色与事件"
+      ],
+      "question": "Scrum 的 3 个角色、5 个事件和 3 个工件是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**3 个角色（Accountability）**：\n- **Product Owner（产品负责人）**：负责产品价值最大化、管理 Product Backlog、排优先级。\n- **Scrum Master**：服务型领导，促进 Scrum 实施、移除障碍、教练团队。\n- **Developers（开发团队）**：自组织、跨职能，负责交付可用增量。\n\n**5 个事件（Events）**：\n- **Sprint（冲刺）**：1个月内的固定周期容器，其余事件都包含其中。\n- **Sprint Planning（冲刺计划）**：定 Sprint 目标与要做的 Backlog 项。\n- **Daily Scrum（每日站会）**：15分钟，团队同步进展、调整计划。\n- **Sprint Review（冲刺评审）**：向相关方展示增量、获取反馈。\n- **Sprint Retrospective（冲刺回顾）**：团队反思、制定改进项。\n\n**3 个工件（Artifacts）**（各含一个承诺）：\n- **Product Backlog**（承诺：产品目标 Product Goal）。\n- **Sprint Backlog**（承诺：Sprint 目标 Sprint Goal）。\n- **Increment（增量）**（承诺：完成定义 Definition of Done）。",
+      "analysis": "Scrum 框架基础必考：3角色（PO/SM/Developers）、5事件（Sprint/计划/站会/评审/回顾）、3工件（Product Backlog/Sprint Backlog/Increment及各自承诺）。",
+      "keyPoints": [
+        "3角色PO/SM/Developers",
+        "5事件含Sprint容器",
+        "3工件及承诺Product/Sprint Goal/DoD"
+      ]
+    },
+    {
+      "id": "pmp-ext-020",
+      "title": "什么情况下适合采用混合型（Hybrid）项目管理方法",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-agile",
+      "knowledgePoint": "混合项目管理",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "混合项目管理"
+      ],
+      "question": "什么情况下适合采用混合型（Hybrid）项目管理方法",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "answer": "**混合型**：结合预测型（瀑布）与敏捷的方法，取长补短。\n\n**适用场景**：\n- 部分需求明确稳定、部分需求模糊易变（如硬件固定、软件部分迭代）。\n- 组织已有瀑布流程/合规要求，但希望引入敏捷提升响应力。\n- 大型项目：整体用预测型做里程碑与合同管理，子团队用敏捷迭代开发。\n- 受监管行业（金融、政务）：需要文档与阶段评审，同时想快速交付。\n\n**实践方式**：\n- 高层规划用预测型（范围/预算/里程碑基线），执行用 Sprint 迭代。\n- 用敏捷的站会、评审、回顾，同时保留必要的阶段门（Gate）。\n- 按工作性质裁剪：探索性工作用敏捷、确定性工作用预测。\n\n**关键**：**裁剪（Tailoring）**是核心——没有万能方法，根据项目、团队、组织上下文选择合适组合。",
+      "analysis": "混合项目管理体现PMBOK7的\"裁剪\"原则。要点：适用情形（部分明确部分多变/合规+敏捷）、如何组合、强调因地制宜。",
+      "keyPoints": [
+        "预测+敏捷组合",
+        "部分需求明确部分易变",
+        "合规+快速交付",
+        "核心是裁剪Tailoring"
+      ]
+    },
+    {
+      "id": "pmp-ext-021",
+      "title": "在 Scrum 中，Velocity（速度）的主要用途是",
+      "categoryId": "pmp",
+      "subCategoryId": "pmp-agile",
+      "knowledgePoint": "敏捷估算与速度",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "PMP 备考（情景、计算与新版）",
+        "敏捷估算与速度"
+      ],
+      "question": "在 Scrum 中，Velocity（速度）的主要用途是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "PMI 当前考试内容大纲 / PMBOK 第六/七/八版",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "衡量团队加班时长"
+        },
+        {
+          "key": "B",
+          "text": "基于历史 Sprint 完成的故事点，预测未来 Sprint 可完成的工作量"
+        },
+        {
+          "key": "C",
+          "text": "给团队成员绩效考核排名"
+        },
+        {
+          "key": "D",
+          "text": "替代燃尽图的所有功能"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：**Velocity** = 一个 Sprint 实际完成的故事点总数。团队通过若干 Sprint 的历史速度，预测未来 Sprint 的**产能/承诺工作量**，辅助 Sprint 规划。\n- A、C 错：速度是**团队级规划指标**，不是个人绩效或加班指标；用于个人考核会破坏自组织与诚实估算。\n- D 错：Velocity 与燃尽图用途不同（燃尽图跟踪剩余工作进度）。\n\n**注意**：速度只在**同一团队、相似条件**下有可比性，不同团队间比较速度没有意义。",
+      "keyPoints": [
+        "Velocity=每Sprint完成故事点",
+        "用于预测未来产能",
+        "团队级指标非个人绩效",
+        "跨团队不可比"
+      ]
+    }
+  ]
+}

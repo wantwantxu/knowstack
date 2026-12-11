@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10",
+  "packs": [
+    {
+      "packId": "jvm-book-ch01",
+      "name": "JVM 教材题库 · JVM 体系与规范",
+      "module": "tech",
+      "file": "packs/jvm-book-ch01.json",
+      "version": 3,
+      "questionCount": 6,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch02",
+      "name": "JVM 教材题库 · Java 内存区域与 OOM",
+      "module": "tech",
+      "file": "packs/jvm-book-ch02.json",
+      "version": 3,
+      "questionCount": 14,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch03",
+      "name": "JVM 教材题库 · 垃圾收集器与内存分配",
+      "module": "tech",
+      "file": "packs/jvm-book-ch03.json",
+      "version": 3,
+      "questionCount": 26,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch04",
+      "name": "JVM 教材题库 · 监控与故障处理工具",
+      "module": "tech",
+      "file": "packs/jvm-book-ch04.json",
+      "version": 3,
+      "questionCount": 8,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch05",
+      "name": "JVM 教材题库 · 调优案例分析与实战",
+      "module": "tech",
+      "file": "packs/jvm-book-ch05.json",
+      "version": 3,
+      "questionCount": 6,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch06",
+      "name": "JVM 教材题库 · Class 文件结构",
+      "module": "tech",
+      "file": "packs/jvm-book-ch06.json",
+      "version": 3,
+      "questionCount": 12,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch07",
+      "name": "JVM 教材题库 · 虚拟机类加载机制",
+      "module": "tech",
+      "file": "packs/jvm-book-ch07.json",
+      "version": 3,
+      "questionCount": 14,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch08",
+      "name": "JVM 教材题库 · 字节码执行引擎",
+      "module": "tech",
+      "file": "packs/jvm-book-ch08.json",
+      "version": 3,
+      "questionCount": 10,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch09",
+      "name": "JVM 教材题库 · 类加载与执行子系统案例",
+      "module": "tech",
+      "file": "packs/jvm-book-ch09.json",
+      "version": 3,
+      "questionCount": 6,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch10",
+      "name": "JVM 教材题库 · 前端编译与优化",
+      "module": "tech",
+      "file": "packs/jvm-book-ch10.json",
+      "version": 3,
+      "questionCount": 8,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch11",
+      "name": "JVM 教材题库 · 后端编译与优化",
+      "module": "tech",
+      "file": "packs/jvm-book-ch11.json",
+      "version": 3,
+      "questionCount": 12,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch12",
+      "name": "JVM 教材题库 · Java 内存模型与线程",
+      "module": "tech",
+      "file": "packs/jvm-book-ch12.json",
+      "version": 3,
+      "questionCount": 14,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "jvm-book-ch13",
+      "name": "JVM 教材题库 · 线程安全与锁优化",
+      "module": "tech",
+      "file": "packs/jvm-book-ch13.json",
+      "version": 3,
+      "questionCount": 10,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pm-core",
+      "name": "项目管理核心知识",
+      "module": "pm",
+      "file": "packs/pm-core.json",
+      "version": 1,
+      "questionCount": 29,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pm-domains",
+      "name": "项目管理核心领域",
+      "module": "pm",
+      "file": "packs/pm-domains.json",
+      "version": 1,
+      "questionCount": 36,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pm-ext",
+      "name": "项目管理（场景与计算进阶）",
+      "module": "pm",
+      "file": "packs/pm-ext.json",
+      "version": 1,
+      "questionCount": 12,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pm-knowledge",
+      "name": "项目管理知识体系",
+      "module": "pm",
+      "file": "packs/pm-knowledge.json",
+      "version": 2,
+      "questionCount": 32,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pm-scenarios",
+      "name": "项目管理实战场景",
+      "module": "pm",
+      "file": "packs/pm-scenarios.json",
+      "version": 2,
+      "questionCount": 15,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pmp-exam",
+      "name": "PMP 专项",
+      "module": "pmp",
+      "file": "packs/pmp-exam.json",
+      "version": 1,
+      "questionCount": 14,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "pmp-ext",
+      "name": "PMP 备考（情景、计算与新版）",
+      "module": "pmp",
+      "file": "packs/pmp-ext.json",
+      "version": 1,
+      "questionCount": 21,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "ruankao-exam",
+      "name": "软考高项",
+      "module": "ruankao",
+      "file": "packs/ruankao-exam.json",
+      "version": 1,
+      "questionCount": 12,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "ruankao-ext",
+      "name": "软考高项（案例与论文强化）",
+      "module": "ruankao",
+      "file": "packs/ruankao-ext.json",
+      "version": 1,
+      "questionCount": 11,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-agent",
+      "name": "Agent 与大模型应用",
+      "module": "tech",
+      "file": "packs/tech-agent.json",
+      "version": 2,
+      "questionCount": 4,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-ai-ext",
+      "name": "AI 应用开发（向量库与大模型）",
+      "module": "tech",
+      "file": "packs/tech-ai-ext.json",
+      "version": 2,
+      "questionCount": 15,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-algorithm",
+      "name": "数据结构与算法",
+      "module": "tech",
+      "file": "packs/tech-algorithm.json",
+      "version": 2,
+      "questionCount": 20,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-bagua",
+      "name": "八股文高频考点",
+      "module": "tech",
+      "file": "packs/tech-bagua.json",
+      "version": 1,
+      "questionCount": 33,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-bigtech-interview",
+      "name": "大厂高频面试题",
+      "module": "tech",
+      "file": "packs/tech-bigtech-interview.json",
+      "version": 1,
+      "questionCount": 26,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-common-api",
+      "name": "常用 Java API 速查",
+      "module": "tech",
+      "file": "packs/tech-common-api.json",
+      "version": 2,
+      "questionCount": 18,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-database",
+      "name": "数据库（MySQL 为主）",
+      "module": "tech",
+      "file": "packs/tech-database.json",
+      "version": 3,
+      "questionCount": 59,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-db-pool",
+      "name": "数据库连接池专项",
+      "module": "tech",
+      "file": "packs/tech-db-pool.json",
+      "version": 1,
+      "questionCount": 11,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-devops",
+      "name": "Docker 与运维",
+      "module": "tech",
+      "file": "packs/tech-devops.json",
+      "version": 2,
+      "questionCount": 13,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-dist-ext",
+      "name": "分布式与系统设计（进阶）",
+      "module": "tech",
+      "file": "packs/tech-dist-ext.json",
+      "version": 2,
+      "questionCount": 14,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-distributed",
+      "name": "分布式与系统设计",
+      "module": "tech",
+      "file": "packs/tech-distributed.json",
+      "version": 2,
+      "questionCount": 4,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-frontend",
+      "name": "前端开发",
+      "module": "tech",
+      "file": "packs/tech-frontend.json",
+      "version": 2,
+      "questionCount": 19,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-incident-cases",
+      "name": "线上故障复盘案例",
+      "module": "tech",
+      "file": "packs/tech-incident-cases.json",
+      "version": 1,
+      "questionCount": 21,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-java-basic",
+      "name": "Java 基础",
+      "module": "tech",
+      "file": "packs/tech-java-basic.json",
+      "version": 3,
+      "questionCount": 65,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-java-concurrent",
+      "name": "Java 并发",
+      "module": "tech",
+      "file": "packs/tech-java-concurrent.json",
+      "version": 3,
+      "questionCount": 59,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-jvm",
+      "name": "JVM",
+      "module": "tech",
+      "file": "packs/tech-jvm.json",
+      "version": 3,
+      "questionCount": 55,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-mq",
+      "name": "消息中间件",
+      "module": "tech",
+      "file": "packs/tech-mq.json",
+      "version": 3,
+      "questionCount": 24,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-rag",
+      "name": "RAG 检索增强生成",
+      "module": "tech",
+      "file": "packs/tech-rag.json",
+      "version": 2,
+      "questionCount": 4,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-rag-agent-ext",
+      "name": "RAG 与 Agent 进阶",
+      "module": "tech",
+      "file": "packs/tech-rag-agent-ext.json",
+      "version": 2,
+      "questionCount": 24,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-redis",
+      "name": "Redis 与缓存",
+      "module": "tech",
+      "file": "packs/tech-redis.json",
+      "version": 2,
+      "questionCount": 5,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-redis-ext",
+      "name": "Redis 与缓存（进阶）",
+      "module": "tech",
+      "file": "packs/tech-redis-ext.json",
+      "version": 3,
+      "questionCount": 21,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-spring",
+      "name": "Spring 技术体系",
+      "module": "tech",
+      "file": "packs/tech-spring.json",
+      "version": 3,
+      "questionCount": 45,
+      "updatedAt": "2026-12-10"
+    },
+    {
+      "packId": "tech-thread-pool",
+      "name": "线程池进阶专项",
+      "module": "tech",
+      "file": "packs/tech-thread-pool.json",
+      "version": 1,
+      "questionCount": 12,
+      "updatedAt": "2026-12-10"
+    }
+  ]
+}

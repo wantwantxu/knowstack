@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-ai-ext",
+  "name": "AI 应用开发（向量库与大模型）",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-ai-ext-001",
+      "title": "什么是向量数据库？Embedding 的作用是什么",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "向量与Embedding",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "向量与Embedding"
+      ],
+      "question": "什么是向量数据库？Embedding 的作用是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**向量数据库**：专门存储和检索**高维向量（Embedding）**的数据库，核心能力是**相似度检索**（找与查询向量最接近的向量），是 RAG 的底座。\n\n**Embedding**：把文本/图片/音频等转成**稠密向量**（几百到几千维），语义相近的内容在向量空间中距离更近。\n\n**为什么不用普通数据库**：普通数据库擅长精确查询，向量检索需要计算高维向量相似度（暴力 O(n·d) 太慢），向量数据库用**近似最近邻（ANN）**索引加速。\n\n**典型向量库**：Milvus、Qdrant、Chroma、Weaviate、pgvector（PostgreSQL 插件）、Elasticsearch（向量检索）。",
+      "analysis": "向量库核心是\"存向量 + ANN 相似度检索\"。要能说清 Embedding 语义相近则空间相近，以及为何不用普通DB（暴力计算慢）。",
+      "keyPoints": [
+        "存高维向量+相似度检索",
+        "Embedding语义相近距离近",
+        "ANN索引加速",
+        "Milvus/Qdrant/pgvector"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-002",
+      "title": "余弦相似度、欧氏距离、点积的区别及适用",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "相似度度量",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "相似度度量"
+      ],
+      "question": "余弦相似度、欧氏距离、点积的区别及适用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**余弦相似度（Cosine）**：衡量两个向量**夹角**，只关注方向不关注长度。取值 [-1,1]，越接近 1 越相似。适合**文本 Embedding**（长度 normalize 后与点积等价）。\n\n**欧氏距离（L2）**：两点直线距离，越小越相似。同时考虑方向和大小。适合需要考虑向量绝对大小的场景。\n\n**点积（Dot Product/内积）**：综合方向与长度，值越大越相似。适合**已归一化**向量（等价于余弦）或需要利用向量模长的场景（如推荐）。\n\n**汉明距离**：用于二值向量。\n\n**选择**：LLM Embedding 通常做了 normalize，用余弦或点积；若向量已归一化，余弦/点积/欧氏排序结果一致。",
+      "analysis": "高频基础。核心：余弦看方向、欧氏看距离、点积综合；归一化后余弦≈点积。",
+      "keyPoints": [
+        "余弦看夹角忽略长度",
+        "欧氏看直线距离",
+        "点积综合方向长度",
+        "归一化后余弦≈点积"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-003",
+      "title": "什么是 ANN（近似最近邻）检索？为什么需要它",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "ANN索引",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "ANN索引"
+      ],
+      "question": "什么是 ANN（近似最近邻）检索？为什么需要它",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**ANN（Approximate Nearest Neighbor）**：不保证找出**精确**最近邻，而是以极高概率找到非常接近的邻居，用**少量精度损失换取巨大速度提升**。\n\n**为什么需要**：高维向量暴力检索复杂度 O(n·d)，当向量达到千万/亿级时完全不可行。ANN 通过索引结构把检索降到亚线性。\n\n**常见 ANN 算法/索引**：\n- **HNSW**（Hierarchical Navigable Small World）：基于图的分层近邻图，查询快、召回高，最流行（Milvus/Qdrant/pgvector 支持）。\n- **IVF**（Inverted File Index）：先把向量聚类到多个桶，只在相近桶中搜索。\n- **PQ**（Product Quantization）：乘积量化，压缩向量减少内存。\n- **LSH**（局部敏感哈希）：哈希分桶。\n\n**评估指标**：召回率（Recall）、QPS、延迟、内存占用，需在精度与性能间权衡。",
+      "analysis": "ANN 是向量库核心。要答出\"牺牲少量精度换速度\"及 HNSW/IVF/PQ 等典型索引，HNSW 最主流。",
+      "keyPoints": [
+        "ANN牺牲精度换速度",
+        "暴力O(n·d)不可行",
+        "HNSW图索引最主流",
+        "IVF/PQ/LSH",
+        "召回率与QPS权衡"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-004",
+      "title": "HNSW 索引的原理和参数 M、efConstruction、efSearch",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "HNSW原理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "HNSW原理"
+      ],
+      "question": "HNSW 索引的原理和参数 M、efConstruction、efSearch",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**HNSW（分层可导航小世界图）原理**：\n- 构建一个**多层图结构**，上层是下层的稀疏\"高速公路\"，底层包含所有节点。\n- 查询时从**顶层入口**开始，贪心地跳到更接近目标的邻居，逐层下降，最后在底层精细搜索。\n- 类似\"从全球→国家→城市→街道\"逐级定位，避免遍历全部节点。\n\n**核心参数**：\n- **M**：每个节点的最大连接数。越大图越密、召回越高，但内存和构建时间增加。\n- **efConstruction**：构建时的候选集大小。越大索引质量越高、召回越好，构建越慢。\n- **efSearch**：查询时的候选集大小。越大召回越高、查询越慢。\n\n**权衡**：这三个参数是**召回率 vs 速度/内存**的核心调优点。",
+      "analysis": "HNSW 是向量检索面试高频。要能解释分层图\"高速公路\"思想，并说清 M/efConstruction/efSearch 对召回与性能的影响。",
+      "keyPoints": [
+        "分层图+逐层贪心下降",
+        "M连接数",
+        "efConstruction构建质量",
+        "efSearch查询召回",
+        "召回vs速度权衡"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-005",
+      "title": "什么是混合检索（Hybrid Search）？为什么需要它",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "混合检索",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "混合检索"
+      ],
+      "question": "什么是混合检索（Hybrid Search）？为什么需要它",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**混合检索**：同时使用**向量检索（语义）**和**关键词检索（BM25/稀疏）**，融合两者结果。\n\n**为什么需要**：\n- **向量检索**：擅长语义相似（\"汽车\"能匹配\"车辆\"），但对**精确关键词**（产品型号、专有名词、ID、数字）召回差。\n- **关键词检索（BM25）**：擅长精确匹配和稀有词，但无法理解语义。\n- 混合检索**取长补短**，兼顾语义理解与精确匹配。\n\n**融合方法**：\n- **RRF（Reciprocal Rank Fusion）**：按各路结果的排名倒数累加打分（`1/(k+rank)`），无需归一化分数，简单鲁棒，最常用。\n- 加权分数融合：对两路分数归一化后加权求和，需调权重。\n\n**应用**：RAG 中先混合检索召回候选，再 Reranker 精排。",
+      "analysis": "混合检索是 RAG 提速提质的关键。核心：向量懂语义、BM25懂精确词；RRF融合排名最常用。",
+      "keyPoints": [
+        "向量语义+BM25关键词",
+        "取长补短",
+        "RRF倒数排名融合",
+        "RAG先混合召回再精排"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-006",
+      "title": "关于向量数据库选型，下列说法错误的是",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "向量库选型",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "向量库选型"
+      ],
+      "question": "关于向量数据库选型，下列说法错误的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "Milvus 是专为向量检索设计的分布式向量数据库"
+        },
+        {
+          "key": "B",
+          "text": "pgvector 是 PostgreSQL 的扩展，适合已有 PG 技术栈的场景"
+        },
+        {
+          "key": "C",
+          "text": "Elasticsearch 不支持向量检索，只能做关键词搜索"
+        },
+        {
+          "key": "D",
+          "text": "Qdrant、Chroma 都是常见的向量数据库"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 错（本题选错误项）：Elasticsearch **支持向量检索**（dense_vector 字段 + kNN），也支持混合检索，是常见方案之一。\n- A、B、D 均正确。\n\n**选型考量**：数据规模、是否需要分布式、现有技术栈（PG 用 pgvector 省运维）、是否需要混合检索（ES 有优势）、延迟与成本。",
+      "keyPoints": [
+        "ES支持向量+混合检索",
+        "pgvector复用PG栈",
+        "Milvus分布式专用"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-007",
+      "title": "向量归一化（normalize）后，余弦相似度与点积的排序结果一致",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "向量维度与归一化",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "向量维度与归一化"
+      ],
+      "question": "向量归一化（normalize）后，余弦相似度与点积的排序结果一致",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "A",
+      "analysis": "正确。归一化把向量长度变为 1。此时：\n- 余弦相似度 = `cosθ = (a·b)/(|a||b|)`，归一化后 |a|=|b|=1，所以余弦 = a·b（点积）。\n- 欧氏距离平方 = `|a|²+|b|²-2a·b = 2-2a·b`，与 a·b 单调相关。\n\n因此归一化后，用余弦、点积、欧氏距离排序得到的**最近邻顺序一致**。这也是很多 Embedding 模型输出已归一化向量、可直接用点积的原因。",
+      "keyPoints": [
+        "归一化后余弦=点积",
+        "欧氏距离序一致",
+        "Embedding常已归一化"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-008",
+      "title": "如何评估向量检索系统的效果",
+      "categoryId": "ai",
+      "subCategoryId": "ai-vector-db",
+      "knowledgePoint": "向量检索评估",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "向量检索评估"
+      ],
+      "question": "如何评估向量检索系统的效果",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**核心指标**：\n- **召回率（Recall@K）**：TopK 结果中命中正确结果的比例。最核心的相关性指标。\n- **准确率（Precision@K）**：TopK 中相关结果占比。\n- **MRR / NDCG**：考虑排序位置的指标，越相关的结果排越前越好。\n\n**性能指标**：\n- **QPS**：每秒查询数（吞吐）。\n- **延迟（Latency）**：单次查询耗时（P50/P95/P99）。\n- **内存/存储占用**。\n\n**评估方法**：构建**标注数据集**（query → 相关文档），跑检索计算 Recall@K/NDCG。\n\n**权衡**：提高 efSearch/M 提升召回但增延迟；需在召回与 QPS 间找到业务可接受的点。RAG 场景还要评估端到端答案质量（如 RAGAS）。",
+      "analysis": "评估要从\"效果（召回/NDCG）+性能（QPS/延迟）\"两方面答，并强调召回与延迟的权衡。",
+      "keyPoints": [
+        "Recall@K/NDCG效果",
+        "QPS/延迟性能",
+        "标注数据集评估",
+        "召回与延迟权衡"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-009",
+      "title": "Transformer 的核心机制是什么？相比 RNN 的优势",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "Transformer",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "Transformer"
+      ],
+      "question": "Transformer 的核心机制是什么？相比 RNN 的优势",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**核心机制：自注意力（Self-Attention）**。\n- 通过 Query、Key、Value 三个矩阵计算注意力权重：`Attention(Q,K,V)=softmax(QKᵀ/√d)·V`。\n- 每个 token 能与序列中**所有 token** 直接交互，捕获全局依赖。\n- **多头注意力（Multi-Head）**：多组 QKV 并行学习不同子空间信息。\n- 配合**位置编码**（Positional Encoding）注入顺序信息（因为自注意力本身无序）。\n\n**相比 RNN 的优势**：\n1. **并行计算**：RNN 必须按时间步串行，Transformer 可并行处理整个序列，训练快。\n2. **长距离依赖**：RNN 长序列易梯度消失，Transformer 任意两位置距离为 1，直接建模。\n\n**结构**：编码器-解码器（原始）、仅编码器（BERT）、仅解码器（GPT）。",
+      "analysis": "大模型面试第一题。核心：自注意力 QKV、并行计算、长距离依赖、位置编码。要能写出注意力公式。",
+      "keyPoints": [
+        "自注意力QKV公式",
+        "多头注意力",
+        "位置编码",
+        "并行计算+长距离依赖"
+      ],
+      "interviewAnswer": "**一句话回答**：核心机制：自注意力（Self-Attention）**。\n\n**展开要点**：\n1. 自注意力QKV公式\n2. 多头注意力\n3. 位置编码\n4. 并行计算+长距离依赖\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-ai-ext-010",
+      "title": "什么是 Token？上下文窗口（Context Window）有什么限制",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "Token与上下文",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "Token与上下文"
+      ],
+      "question": "什么是 Token？上下文窗口（Context Window）有什么限制",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**Token**：大模型处理文本的**最小单元**，可能是词、子词或字符。中文大约 1 字≈1-2 token，英文 1 词≈1.3 token。模型按 token 计费、有 token 上限。\n\n**上下文窗口（Context Window）**：模型一次能处理的**最大 token 数**（输入+输出），如 8K/32K/128K/1M。超过会报错或被截断。\n\n**限制与应对**：\n- **Lost in the Middle**：长上下文中，中间部分信息容易被忽略，关键信息放开头/结尾更好。\n- **注意力计算 O(n²)**：序列越长，计算与显存开销平方增长。\n- **RAG**：把相关知识检索后放入上下文，避免塞入全部文档。\n- **压缩/摘要**：对长对话做摘要滚动。\n- **滑动窗口**：保留最近对话。",
+      "analysis": "Token 与上下文是应用开发必知。要答出上下文限制、Lost in the Middle 现象及 RAG/摘要等应对。",
+      "keyPoints": [
+        "Token最小处理单元",
+        "上下文窗口token上限",
+        "Lost in the Middle",
+        "RAG/摘要/滑窗应对"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-011",
+      "title": "Prompt Engineering 的常用技巧有哪些",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "Prompt Engineering",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "Prompt Engineering"
+      ],
+      "question": "Prompt Engineering 的常用技巧有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**常用技巧**：\n1. **明确角色与任务**：\"你是一位资深的 Java 架构师，请…\"。\n2. **Few-Shot（少样本）**：给几个输入-输出示例，引导模型输出格式与风格。\n3. **Zero-Shot CoT**：加一句\"让我们一步步思考（Let's think step by step）\"激发推理。\n4. **结构化输出**：明确要求 JSON/Markdown 格式，指定字段。\n5. **分解任务**：复杂任务拆成多步（Chain of Thought）。\n6. **设定约束**：长度、语气、禁止事项。\n7. **System/User 消息分离**：System 定规则，User 给输入。\n8. **自我校验**：让模型检查/修正自己的输出。\n\n**原则**：清晰、具体、给示例、定格式、拆步骤。",
+      "analysis": "Prompt 技巧要能说出 4-5 种并举例。核心：角色+少样本+CoT+结构化+任务分解。",
+      "keyPoints": [
+        "角色设定",
+        "Few-Shot少样本",
+        "CoT思维链",
+        "结构化输出",
+        "任务分解"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-012",
+      "title": "什么是微调（Fine-tuning）？LoRA 的原理和优势",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "微调与LoRA",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "微调与LoRA"
+      ],
+      "question": "什么是微调（Fine-tuning）？LoRA 的原理和优势",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**微调**：在预训练模型基础上，用特定领域/任务数据继续训练，让模型适配垂直场景。相比从头训练成本低很多。\n\n**全参数微调**：更新所有权重，效果可能最好，但显存/算力成本极高。\n\n**LoRA（Low-Rank Adaptation，低秩适配）**：\n- **原理**：冻结预训练模型权重，在Transformer层旁注入**低秩矩阵**（把权重更新 ΔW 分解为两个小矩阵 B·A，秩 r 远小于原维度），只训练这些小矩阵。\n- 前向：`h = Wx + (α/r)·BAx`。\n- **优势**：**训练参数量减少 99%**（通常只训 0.1%-1%），显存需求大幅降低，训练快；多个任务的 LoRA 权重可独立保存、热切换；不破坏原模型能力。\n\n**其他高效微调**：QLoRA（量化+LoRA，进一步降显存）、Prefix Tuning、Adapter。",
+      "analysis": "LoRA 是高效微调高频题。核心：冻结原权重+低秩矩阵分解，参数量骤降、可热切换。",
+      "keyPoints": [
+        "微调适配垂直场景",
+        "LoRA冻结权重+低秩BA",
+        "参数量降99%",
+        "QLoRA/Adapter"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-013",
+      "title": "当企业想让大模型回答内部私有文档问题时，通常更优先选择",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "RAG与微调选型",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "RAG与微调选型"
+      ],
+      "question": "当企业想让大模型回答内部私有文档问题时，通常更优先选择",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "全参数微调模型"
+        },
+        {
+          "key": "B",
+          "text": "RAG（检索增强生成）"
+        },
+        {
+          "key": "C",
+          "text": "重新预训练一个大模型"
+        },
+        {
+          "key": "D",
+          "text": "只写更长的 Prompt"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：RAG 把私有文档检索后注入上下文，无需训练、知识可实时更新、可溯源、成本低，是知识问答场景的首选。\n- A 错：微调是把知识\"烙进\"权重，更新知识需重新训练，且易产生幻觉、不可溯源，适合改变**行为/风格**而非注入大量事实。\n- C 错：重新预训练成本极高，不现实。\n- D 错：Prompt 长度受上下文窗口限制，塞不下大量文档。\n\n**经验**：注入**知识**用 RAG，调整**行为/格式/风格**用微调，两者也可结合。",
+      "keyPoints": [
+        "知识注入优先RAG",
+        "微调改行为风格",
+        "RAG可溯源易更新",
+        "Prompt受窗口限制"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-014",
+      "title": "大模型为什么会产生幻觉（Hallucination）？如何缓解",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "幻觉问题",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "幻觉问题"
+      ],
+      "question": "大模型为什么会产生幻觉（Hallucination）？如何缓解",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**原因**：\n- 模型本质是**基于概率预测下一个 token**，追求\"看起来合理\"而非\"事实正确\"。\n- 训练数据有错误/过时/空白，模型会\"脑补\"。\n- 缺乏实时知识和外部事实校验。\n- 提示不清或问题超出知识范围时，模型仍倾向编造答案。\n\n**缓解**：\n1. **RAG**：接入可信外部知识，让回答有据可依。\n2. **引用溯源**：要求标注来源，便于核验。\n3. **降低温度（temperature）**：减少随机性。\n4. **明确指令**：\"不知道就说不知道，不要编造\"。\n5. **自我一致性/多轮校验**：多次生成取一致结果。\n6. **事实核查工具/Function Calling**：调用搜索或数据库验证。\n7. **人工审核**：关键场景保留人工把关。\n\n**注意**：幻觉无法完全消除，只能降低。",
+      "analysis": "幻觉是大模型落地核心顾虑。原因从\"概率生成机制\"讲起，缓解重点 RAG+溯源+降温度+明确指令。",
+      "keyPoints": [
+        "概率生成非事实",
+        "RAG+溯源",
+        "降temperature",
+        "不知道就说不知道",
+        "无法完全消除"
+      ]
+    },
+    {
+      "id": "tech-ai-ext-015",
+      "title": "什么是模型量化？量化的收益与代价",
+      "categoryId": "ai",
+      "subCategoryId": "ai-llm",
+      "knowledgePoint": "模型量化",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "AI 应用开发（向量库与大模型）",
+        "模型量化"
+      ],
+      "question": "什么是模型量化？量化的收益与代价",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "主流向量数据库 / LLM 应用",
+      "reviewStatus": "pending",
+      "answer": "**量化**：把模型权重/激活从高精度（FP32/FP16）转为低精度（INT8/INT4）表示，减少存储和计算开销。\n\n**收益**：\n- **显存/内存大幅下降**（FP16→INT8 减半，→INT4 减 3/4），能在消费级显卡/手机部署。\n- **推理加速**：低精度计算更快，带宽需求更低。\n\n**代价**：\n- **精度损失**：可能略微降低模型效果（尤其 INT4）。\n- 部分硬件对低精度支持有限。\n\n**常见方法**：\n- **PTQ（训练后量化）**：训练完直接量化，简单但精度损失较大。\n- **QAT（量化感知训练）**：训练时模拟量化，精度更好但成本高。\n- **GPTQ / AWQ**：主流的 LLM 权重量化方案。\n- **GGUF**：llama.cpp 生态的量化格式。",
+      "analysis": "量化核心：高精度转低精度换显存与速度。要能说出 PTQ/QAT、INT8/INT4、GPTQ/AWQ。",
+      "keyPoints": [
+        "FP32→INT8/INT4",
+        "省显存+提速",
+        "精度损失",
+        "PTQ/QAT/GPTQ/AWQ"
+      ]
+    }
+  ]
+}

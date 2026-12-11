@@ -1,0 +1,1586 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-spring",
+  "name": "Spring 技术体系",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "Snailclimb/JavaGuide",
+    "url": "https://github.com/Snailclimb/JavaGuide",
+    "license": "Apache-2.0"
+  },
+  "questions": [
+    {
+      "id": "tech-spring-001",
+      "title": "Spring 框架包含哪些模块",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Spring 体系",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Spring",
+        "模块",
+        "生态"
+      ],
+      "question": "Spring 框架是什么？它包含哪些核心模块？",
+      "answer": "Spring 是一个**轻量级、非侵入式**的 Java 企业级开发框架，核心是 IoC（控制反转）和 AOP（面向切面编程），目标是简化企业应用开发、解耦组件。\n\n**核心模块**：\n- **Core Container（核心容器）**：`spring-core`、`spring-beans`（IoC/DI）、`spring-context`（应用上下文、事件）、`spring-expression`（SpEL）；\n- **AOP**：`spring-aop`、`spring-aspects`（AspectJ 集成）；\n- **Data Access**：`spring-jdbc`、`spring-tx`（事务）、`spring-orm`（JPA/Hibernate 集成）、`spring-oxm`；\n- **Web**：`spring-web`、`spring-webmvc`（Spring MVC）、`spring-websocket`；\n- **Test**：`spring-test`（集成 JUnit/Mockito）。\n\n**Spring、Spring MVC、Spring Boot 的关系**：Spring 是基础；Spring MVC 是 Spring 的 Web 框架；Spring Boot 是**约定优于配置**的快速开发脚手架（自动装配 + 内嵌容器 + Starter），底层仍然是 Spring。",
+      "analysis": "面试常问「Spring 是不是等于 Spring MVC」——不是，Spring MVC 只是 Spring Web 模块中的一个子框架。Spring Boot 也不是要取代 Spring，而是简化 Spring 的使用。",
+      "keyPoints": [
+        "核心是 IoC 和 AOP",
+        "Core/AOP/Data/Web/Test 模块",
+        "Spring MVC 是 Web 子框架",
+        "Spring Boot 是脚手架"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-002",
+      "title": "什么是 IoC 与 DI",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "IoC/DI",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "IoC",
+        "DI",
+        "解耦"
+      ],
+      "question": "什么是 IoC？它解决了什么问题？IoC 和 DI 有区别吗？",
+      "answer": "**IoC（Inversion of Control，控制反转）**：把对象的**创建和依赖装配**从业务代码中剥离，交给容器（Spring IoC 容器）统一管理。传统写法是 `Service service = new ServiceImpl(new DaoImpl())`，对象由程序员主动创建；IoC 后由容器创建并注入，业务代码只声明「我需要什么」。\n\n**解决的问题**：\n1. **解耦**：业务类不再依赖具体实现类，只依赖接口；\n2. **可测试**：依赖可以轻松替换为 Mock；\n3. **统一管理**：对象生命周期、作用域、AOP 增强都由容器控制；\n4. **配置集中**：切换实现只需改配置或加注解。\n\n**IoC vs DI**：DI（Dependency Injection，依赖注入）是 IoC 的**具体实现方式**，两者常被混用。IoC 是思想，DI 是手段（构造器注入、Setter 注入、字段注入）。",
+      "analysis": "Spring 官方推荐**构造器注入**：依赖不可变（final）、对象创建即完整、便于测试；字段注入（`@Autowired` 直接写在字段上）虽然简洁但不利于测试和不可变，且 Spring 官方文档已不推荐。",
+      "keyPoints": [
+        "对象创建交给容器",
+        "解耦与可测试",
+        "DI 是 IoC 的实现",
+        "推荐构造器注入"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/ioc-and-aop.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：IoC（Inversion of Control，控制反转）**：把对象的**创建和依赖装配**从业务代码中剥离，交给容器（Spring IoC 容器）统一管理。\n\n**展开要点**：\n1. 对象创建交给容器\n2. 解耦与可测试\n3. DI 是 IoC 的实现\n4. 推荐构造器注入\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-003",
+      "title": "声明 Bean 的注解有哪些",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Bean 注册",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "@Component",
+        "@Bean",
+        "注册"
+      ],
+      "question": "在 Spring 中把一个类声明为 Bean 有哪些方式？`@Component` 和 `@Bean` 有什么区别？",
+      "answer": "**注册方式**：\n1. `@Component` 及其派生注解 `@Service`、`@Repository`、`@Controller`、`@RestController` —— 配合 `@ComponentScan` 自动扫描；\n2. `@Bean` —— 在 `@Configuration` 配置类的方法上，返回值作为 Bean；\n3. `@Import` —— 导入配置类或普通类；\n4. `@ImportResource` —— 导入 XML 配置；\n5. `FactoryBean` —— 自定义 Bean 的创建逻辑（`getObjectType`/`getObject`）。\n\n**`@Component` vs `@Bean`**：\n- `@Component` 标注在**类**上，由 Spring 自动实例化，适用于自己写的类；\n- `@Bean` 标注在**方法**上，方法体里手动 `new`，适用于**第三方类库**（无法加注解）或需要复杂构造逻辑的场景；\n- `@Bean` 的方法名默认是 Bean 名称，可通过 `name`/`value` 指定。",
+      "analysis": "`@Bean` 中引用其他 Bean 时，直接调用同类中另一个 `@Bean` 方法即可，Spring 会保证返回的是**容器中的单例**（因为 `@Configuration` 类被 CGLIB 代理增强）。",
+      "keyPoints": [
+        "@Component 系列自动扫描",
+        "@Bean 方法返回对象",
+        "@Bean 适合第三方类",
+        "@Configuration 类被 CGLIB 增强"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-004",
+      "title": "@Autowired 与 @Resource 的区别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "依赖注入注解",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "@Autowired",
+        "@Resource",
+        "注入"
+      ],
+      "question": "`@Autowired` 和 `@Resource` 有什么区别？",
+      "answer": "- **`@Autowired`**（Spring 提供）：默认按**类型（byType）**装配；同类型存在多个 Bean 时再按名称匹配（配合 `@Qualifier` 指定）；支持 `required=false`；可标注构造器、方法、字段、参数。\n- **`@Resource`**（JSR-250 标准，JDK 11+ 需引入 `jakarta.annotation-api`）：默认按**名称（byName）**装配，找不到再按类型；只能标注字段和 Setter 方法，不支持构造器注入。\n\n```java\n@Autowired\n@Qualifier(\"mysqlUserDao\")\nprivate UserDao userDao;\n\n@Resource(name = \"mysqlUserDao\")\nprivate UserDao userDao;\n```\n\n**注意**：`@Resource` 依赖 `jakarta.annotation`（Spring Boot 3.x / JDK 11+），在纯 JDK 11+ 环境需显式引入依赖。",
+      "analysis": "当同类型有多个候选 Bean 时，`@Autowired` 会抛 `NoUniqueBeanDefinitionException`，必须用 `@Qualifier` 或 `@Primary` 消除歧义。",
+      "keyPoints": [
+        "@Autowired 按类型",
+        "@Resource 按名称优先",
+        "@Autowired 支持构造器",
+        "多候选用 @Qualifier/@Primary"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **`@Autowired`**（Spring 提供）：默认按**类型（byType）**装配；同类型存在多个 Bean 时再按名称匹配（配合 `@Qualifier` 指定）；支持 `required=false`；可标注构造器、方法、字段、参数。\n\n**展开要点**：\n1. @Autowired 按类型\n2. @Resource 按名称优先\n3. @Autowired 支持构造器\n4. 多候选用 @Qualifier/@Primary\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-005",
+      "title": "Spring Bean 的默认作用域",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Bean 作用域",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "作用域",
+        "singleton"
+      ],
+      "question": "Spring Bean 的作用域中，**默认**是哪一个？下列关于作用域的说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "prototype（原型）：每次获取都创建新实例"
+        },
+        {
+          "key": "B",
+          "text": "singleton（单例）：容器中只存在一个实例，是默认作用域"
+        },
+        {
+          "key": "C",
+          "text": "request（请求）：每个 HTTP 请求创建一个实例"
+        },
+        {
+          "key": "D",
+          "text": "session（会话）：每个用户会话创建一个实例"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：Spring 默认作用域是 **singleton**，容器启动时（或首次获取时，取决于 `lazy-init`）创建唯一实例。\n- A 错：prototype 每次 `getBean` 都创建新实例，但不是默认。\n- C、D 错：request/session 是 Web 环境专用的作用域，也不是默认值。\n- 补充：还有 `application`（ServletContext 级别）和 WebSocket 作用域。",
+      "keyPoints": [
+        "默认 singleton",
+        "prototype 每次新建",
+        "request/session 仅 Web 环境",
+        "单例注意线程安全"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-006",
+      "title": "Spring Bean 的生命周期",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Bean 生命周期",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "生命周期",
+        "BeanPostProcessor",
+        "初始化"
+      ],
+      "question": "Spring Bean 的生命周期是怎样的？有哪些可以介入的扩展点？",
+      "answer": "**完整流程**：\n1. **实例化**（Instantiation）：通过构造器或工厂方法创建对象（BeanPostProcessor 的 `postProcessBeforeInstantiation` 可在此之前返回代理对象）；\n2. **属性填充**（Populate）：注入依赖（`@Autowired`、`@Value`）；\n3. **Aware 回调**：依次调用 `BeanNameAware`、`BeanClassLoaderAware`、`BeanFactoryAware`、`ApplicationContextAware` 等接口方法；\n4. **初始化前**：`BeanPostProcessor.postProcessBeforeInitialization`（如 `@PostConstruct` 由 `CommonAnnotationBeanPostProcessor` 处理）；\n5. **初始化**：依次执行 `@PostConstruct` → `InitializingBean.afterPropertiesSet()` → `@Bean(initMethod)`；\n6. **初始化后**：`BeanPostProcessor.postProcessAfterInitialization`（**AOP 代理对象在此生成**）；\n7. **使用中**；\n8. **销毁**：容器关闭时 `@PreDestroy` → `DisposableBean.destroy()` → `@Bean(destroyMethod)`。\n\n**典型应用**：BeanPostProcessor 实现 AOP、`@Async`、`@Scheduled` 等增强；`BeanFactoryPostProcessor` 用于修改 Bean 定义（如占位符替换）。",
+      "analysis": "面试关键点：**AOP 代理是在初始化后（postProcessAfterInitialization）创建的**，所以 `@PostConstruct` 里调用自身方法不会走代理（自调用问题）。",
+      "keyPoints": [
+        "实例化→属性填充→Aware",
+        "初始化前后 BeanPostProcessor",
+        "AOP 代理在初始化后生成",
+        "销毁走 PreDestroy/destroy"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：完整流程**：\n\n\n**展开要点**：\n1. 实例化→属性填充→Aware\n2. 初始化前后 BeanPostProcessor\n3. AOP 代理在初始化后生成\n4. 销毁走 PreDestroy/destroy\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-007",
+      "title": "AOP 是什么以及有哪些通知类型",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "AOP",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "AOP",
+        "通知",
+        "切面"
+      ],
+      "question": "什么是 AOP？Spring AOP 有哪几种通知类型？",
+      "answer": "**AOP（Aspect Oriented Programming，面向切面编程）**：把**横切关注点**（日志、事务、权限、监控、缓存）从业务代码中抽离出来，通过**切面 + 织入**的方式在方法执行前后统一增强，避免代码重复和污染业务逻辑。\n\n**核心概念**：切面（Aspect）、连接点（JoinPoint）、切点（Pointcut，匹配规则）、通知（Advice）、织入（Weaving）、目标对象、代理对象。\n\n**五种通知类型**：\n- `@Before`：目标方法执行前；\n- `@After`（finally）：目标方法执行后（无论是否异常）；\n- `@AfterReturning`：目标方法**正常返回**后，可拿到返回值；\n- `@AfterThrowing`：目标方法**抛出异常**后；\n- `@Around`：**环绕通知**，功能最强，可以控制是否执行目标方法、修改参数和返回值、捕获异常。",
+      "analysis": "常见应用：声明式事务（`@Transactional`）、日志记录、权限校验、接口耗时监控、缓存、幂等校验、重试。`@Around` 内部通过 `ProceedingJoinPoint.proceed()` 调用目标方法。",
+      "keyPoints": [
+        "抽取横切关注点",
+        "切面/切点/通知/织入",
+        "五种通知类型",
+        "Around 功能最强"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/ioc-and-aop.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：AOP（Aspect Oriented Programming，面向切面编程）**：把**横切关注点**（日志、事务、权限、监控、缓存）从业务代码中抽离出来，通过**切面 + 织入**的方式在方法执行前后统一增强，避免代码重复和污染业务逻辑。\n\n**展开要点**：\n1. 抽取横切关注点\n2. 切面/切点/通知/织入\n3. 五种通知类型\n4. Around 功能最强\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-008",
+      "title": "Spring AOP 与 AspectJ AOP 的区别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "AOP 实现",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Spring AOP",
+        "AspectJ",
+        "织入"
+      ],
+      "question": "Spring AOP 和 AspectJ AOP 有什么区别？",
+      "answer": "| 对比项 | Spring AOP | AspectJ |\n| --- | --- | --- |\n| 实现方式 | **运行时**通过动态代理（JDK Proxy / CGLIB） | **编译期/类加载期**字节码织入（编译时织入、LTW） |\n| 织入时机 | 运行期 | 编译期、类加载期 |\n| 连接点 | **仅支持方法级别** | 支持方法、构造器、字段、静态初始化块等 |\n| 性能 | 有代理调用开销 | 无代理开销，性能更高 |\n| 使用方式 | `@Aspect` + `@EnableAspectJAutoProxy`，Spring 原生集成 | 需要 AspectJ 编译器或 LTW agent |\n\nSpring AOP **借用了 AspectJ 的注解和切点表达式语法**（`@Aspect`、`execution(...)`、`@annotation(...)`），但底层织入机制完全不同。",
+      "analysis": "Spring AOP 的局限：因为基于代理，**只有通过代理对象调用的外部方法才会被增强**——同类内部自调用（`this.method()`）不会走代理，AOP 失效；同理 `@Transactional`、`@Async`、`@Cacheable` 自调用都会失效。",
+      "keyPoints": [
+        "Spring AOP 运行期动态代理",
+        "AspectJ 编译期字节码织入",
+        "Spring AOP 只支持方法连接点",
+        "同类自调用 AOP 失效"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-009",
+      "title": "Spring 循环依赖与三级缓存",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "循环依赖",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "循环依赖",
+        "三级缓存",
+        "IoC"
+      ],
+      "question": "Spring 循环依赖是怎么解决的？三级缓存分别存什么？",
+      "answer": "**Spring 通过三级缓存 + 提前曝光解决单例 Bean 的属性注入循环依赖**：\n\n1. **一级缓存 `singletonObjects`**：存放**完整的、已初始化**的单例 Bean；\n2. **二级缓存 `earlySingletonObjects`**：存放**提前曝光的半成品 Bean**（已实例化但未填充属性/未初始化）；\n3. **三级缓存 `singletonFactories`**：存放**对象工厂**（`ObjectFactory`），用于在需要时生成 Bean 的代理对象。\n\n**流程（A 依赖 B，B 依赖 A）**：创建 A → 实例化后把 A 的工厂放入三级缓存 → 填充属性发现需要 B → 创建 B → B 填充属性需要 A → 从三级缓存拿到 A 的工厂，生成 A 的**早期引用**（如果 A 需要 AOP 代理，这里生成的就是代理对象）放入二级缓存 → B 拿到 A 的早期引用完成初始化 → A 拿到完整的 B 完成初始化 → A 移入一级缓存。\n\n**第三级缓存的作用**：为了在循环依赖时才生成代理对象，避免「非循环依赖场景下也提前生成代理」。",
+      "analysis": "**Spring 能解决的**：单例 Bean 的**属性注入（Setter/字段）**循环依赖。**解决不了的**：构造器注入的循环依赖（对象还没实例化，无法提前曝光）、prototype 作用域的循环依赖（不缓存）、`@Async` 代理导致的某些场景。Spring Boot 2.6+ 默认**禁止循环依赖**（`spring.main.allow-circular-references=false`），推荐重构代码。",
+      "keyPoints": [
+        "三级缓存结构",
+        "提前曝光半成品对象",
+        "第三级用于生成代理",
+        "构造器循环依赖无法解决"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：Spring 通过三级缓存 + 提前曝光解决单例 Bean 的属性注入循环依赖**：\n\n\n**展开要点**：\n1. 三级缓存结构\n2. 提前曝光半成品对象\n3. 第三级用于生成代理\n4. 构造器循环依赖无法解决\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-010",
+      "title": "构造器注入的循环依赖能否解决",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "循环依赖",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "循环依赖",
+        "构造器注入"
+      ],
+      "question": "两个单例 Bean A、B 互相通过**构造器**注入对方（`A(B b)`、`B(A a)`），Spring 能否解决这个循环依赖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "能，三级缓存会提前曝光构造器注入的半成品对象"
+        },
+        {
+          "key": "B",
+          "text": "不能，构造器注入时对象尚未实例化，无法提前曝光，会抛 BeanCurrentlyInCreationException"
+        },
+        {
+          "key": "C",
+          "text": "能，Spring 会自动把其中一个改成属性注入"
+        },
+        {
+          "key": "D",
+          "text": "能，Spring 会延迟到第一次调用时才创建其中一个"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：三级缓存的「提前曝光」发生在**实例化之后、属性填充之前**；构造器注入要求在实例化时就拿到对方对象，而此时对方还没创建，因此无法解决，会抛 `BeanCurrentlyInCreationException`。\n- A 错：构造器注入没有「实例化后」的时机可以缓存。\n- C 错：Spring 不会擅自修改注入方式。\n- D 错：单例 Bean 默认在容器启动时创建。\n- 解决办法：改为 Setter/字段注入、加 `@Lazy`、或重构消除循环依赖。",
+      "keyPoints": [
+        "构造器注入无法提前曝光",
+        "抛 BeanCurrentlyInCreationException",
+        "可用 @Lazy 或改属性注入",
+        "Spring Boot 2.6+ 默认禁止循环依赖"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-011",
+      "title": "Spring 事务的传播行为有哪些",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务传播",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "事务传播",
+        "@Transactional",
+        "Spring"
+      ],
+      "question": "Spring 事务有哪几种传播行为？常用场景是什么？",
+      "answer": "Spring 定义了 7 种传播行为（`Propagation`）：\n\n| 传播行为 | 含义 |\n| --- | --- |\n| **REQUIRED**（默认） | 有事务就加入，没有就新建 |\n| **SUPPORTS** | 有事务就加入，没有就以非事务执行 |\n| **MANDATORY** | 必须有事务，没有就抛异常 |\n| **REQUIRES_NEW** | **总是新建事务**，挂起当前事务（两个事务互不影响提交/回滚） |\n| **NOT_SUPPORTED** | 以非事务执行，挂起当前事务 |\n| **NEVER** | 必须非事务执行，有事务就抛异常 |\n| **NESTED** | 嵌套事务，用数据库**保存点（savepoint）**，子事务回滚不影响外层 |\n\n**常用场景**：\n- `REQUIRED`：绝大多数场景；\n- `REQUIRES_NEW`：日志记录、积分等「即使主业务失败也要提交」的独立操作；\n- `NESTED`：主事务部分失败时只回滚子步骤。",
+      "analysis": "注意 `REQUIRES_NEW` 需要**两个数据库连接**，在高并发下会占用更多连接池资源；`NESTED` 依赖数据库 savepoint（Spring JDBC 支持，JPA 部分实现不支持）。",
+      "keyPoints": [
+        "7 种传播行为",
+        "REQUIRED 默认",
+        "REQUIRES_NEW 独立事务",
+        "NESTED 用保存点"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-transaction.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：Spring 定义了 7 种传播行为（`Propagation`）：\n\n\n**展开要点**：\n1. 7 种传播行为\n2. REQUIRED 默认\n3. REQUIRES_NEW 独立事务\n4. NESTED 用保存点\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-012",
+      "title": "Spring 事务的隔离级别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务隔离级别",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "事务",
+        "隔离级别",
+        "Spring"
+      ],
+      "question": "Spring 事务支持哪些隔离级别？它和数据库隔离级别是什么关系？",
+      "answer": "Spring 的 `Isolation` 枚举：\n- **DEFAULT**（默认）：**使用数据库自身的默认隔离级别**（MySQL InnoDB 是 REPEATABLE READ，Oracle/PostgreSQL 是 READ COMMITTED）；\n- **READ_UNCOMMITTED**：读未提交（会脏读、不可重复读、幻读）；\n- **READ_COMMITTED**：读已提交（解决脏读）；\n- **REPEATABLE_READ**：可重复读（解决不可重复读，MySQL 通过 MVCC + Next-Key Lock 解决幻读）；\n- **SERIALIZABLE**：串行化（全部解决，性能最差）。\n\n**关系**：Spring 只是在开启事务时把这些级别**设置到数据库连接**上，真正执行隔离的是数据库。隔离级别只在**当前事务**生效，事务结束后连接恢复默认。",
+      "analysis": "常见追问「Spring 事务隔离级别和数据库隔离级别的区别」——Spring 只是代理层，最终交给数据库执行；如果配置了比数据库支持的更高级别，数据库会报错或降级。",
+      "keyPoints": [
+        "DEFAULT 用数据库默认",
+        "四种标准隔离级别",
+        "Spring 只是把级别设给连接",
+        "MySQL 默认 RR"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-transaction.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-013",
+      "title": "Spring 事务的默认隔离级别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务隔离级别",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "事务",
+        "默认隔离级别"
+      ],
+      "question": "使用 `@Transactional` 时如果不指定 `isolation`，Spring 使用的是什么隔离级别？",
+      "options": [
+        {
+          "key": "A",
+          "text": "READ_COMMITTED，Spring 统一规定的默认值"
+        },
+        {
+          "key": "B",
+          "text": "REPEATABLE_READ，Spring 统一规定的默认值"
+        },
+        {
+          "key": "C",
+          "text": "DEFAULT，即使用数据库自身的默认隔离级别"
+        },
+        {
+          "key": "D",
+          "text": "SERIALIZABLE，最安全的默认值"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：`Isolation.DEFAULT` 是默认值，含义是「使用底层数据库的默认隔离级别」，Spring 不会主动修改。MySQL InnoDB 默认是 REPEATABLE READ，PostgreSQL/Oracle 默认是 READ COMMITTED。\n- A、B 错：Spring 没有规定固定默认值。\n- D 错：串行化性能太差，不会作为默认。",
+      "keyPoints": [
+        "默认 Isolation.DEFAULT",
+        "由数据库决定",
+        "MySQL 默认 RR",
+        "PostgreSQL/Oracle 默认 RC"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-014",
+      "title": "@Transactional 默认回滚哪些异常",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务回滚",
+      "questionType": "judge",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "@Transactional",
+        "回滚",
+        "异常"
+      ],
+      "question": "判断：`@Transactional` 默认只对 `RuntimeException` 和 `Error` 回滚，抛出受检异常（如 `IOException`）时**不会**回滚。",
+      "answer": "true",
+      "analysis": "正确。Spring 默认的 `DefaultTransactionAttribute.rollbackOn()` 只对 `RuntimeException` 和 `Error` 回滚，受检异常（Checked Exception）默认**不回滚**。如果希望受检异常也回滚，需要显式指定 `@Transactional(rollbackFor = Exception.class)`。这与 EJB 的约定一致，但常常与开发者的直觉不符，是线上事故高发点。",
+      "keyPoints": [
+        "默认回滚 RuntimeException 和 Error",
+        "受检异常不回滚",
+        "需 rollbackFor=Exception.class",
+        "注意自定义异常继承关系"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-015",
+      "title": "哪些情况会导致 @Transactional 失效",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务失效",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "@Transactional",
+        "事务失效",
+        "自调用"
+      ],
+      "question": "下列哪些情况会导致 `@Transactional` **事务不生效**？",
+      "options": [
+        {
+          "key": "A",
+          "text": "在同一个类中，方法 A 调用方法 B（B 上有 @Transactional）"
+        },
+        {
+          "key": "B",
+          "text": "方法被 private、final 或 static 修饰"
+        },
+        {
+          "key": "C",
+          "text": "抛出的异常是受检异常且未指定 rollbackFor"
+        },
+        {
+          "key": "D",
+          "text": "异常被 catch 住后没有重新抛出"
+        },
+        {
+          "key": "E",
+          "text": "类没有被 Spring 容器管理（没有 @Service 等注解）"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "analysis": "五个选项都会导致事务失效。\n- A：同类自调用走的是 `this` 而不是代理对象，AOP 不生效。\n- B：private 方法无法被 CGLIB 重写；final/static 同样无法被代理增强。\n- C：受检异常默认不回滚（事务「提交了」但业务失败）。\n- D：异常被吞掉，Spring 认为方法正常返回，事务会提交。\n- E：非 Spring 管理的类没有代理。\n- 其他：多线程中调用、数据库引擎不支持事务（如 MyISAM）也会失效。",
+      "keyPoints": [
+        "同类自调用失效",
+        "private/final/static 失效",
+        "受检异常不回滚",
+        "异常被吞事务会提交",
+        "非 Spring 管理类失效"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-016",
+      "title": "Spring 框架中用到了哪些设计模式",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "设计模式",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "设计模式",
+        "Spring"
+      ],
+      "question": "Spring 框架中用到了哪些设计模式？各举例说明。",
+      "answer": "- **工厂模式**：`BeanFactory`、`ApplicationContext` 负责创建和获取 Bean；\n- **单例模式**：默认作用域 singleton（由容器保证，不是 `private constructor` 那种）；\n- **代理模式**：AOP 用 JDK 动态代理 / CGLIB；\n- **模板方法模式**：`JdbcTemplate`、`RestTemplate`、`AbstractApplicationContext.refresh()`；\n- **观察者模式**：Spring 事件模型（`ApplicationEvent` / `ApplicationListener` / `ApplicationEventPublisher`）；\n- **适配器模式**：Spring MVC 的 `HandlerAdapter`、`AdvisorAdapter`；\n- **装饰者模式**：`BeanWrapper`、`HttpServletRequestWrapper`；\n- **策略模式**：`Resource` 接口的不同实现（ClassPathResource、FileSystemResource、UrlResource）；\n- **责任链模式**：Spring MVC 拦截器链、过滤器链。",
+      "analysis": "面试时能说出 3~4 个并结合源码举例即可，重点是「模板方法 + 观察者 + 代理」这三个 Spring 中最典型的模式。",
+      "keyPoints": [
+        "工厂与单例",
+        "代理实现 AOP",
+        "模板方法 JdbcTemplate",
+        "观察者事件模型",
+        "适配器 HandlerAdapter"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-design-patterns-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-017",
+      "title": "Spring MVC 的工作原理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Spring MVC",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Spring MVC",
+        "DispatcherServlet",
+        "请求流程"
+      ],
+      "question": "Spring MVC 的核心组件有哪些？一个 HTTP 请求的完整处理流程是什么？",
+      "answer": "**核心组件**：`DispatcherServlet`（前端控制器）、`HandlerMapping`（处理器映射）、`HandlerAdapter`（处理器适配器）、`Handler`（Controller）、`ViewResolver`（视图解析器）、`View`、`HandlerInterceptor`（拦截器）、`HandlerExceptionResolver`（异常解析器）。\n\n**请求流程**：\n1. 请求到达 `DispatcherServlet`；\n2. `HandlerMapping` 根据 URL 找到对应的 Handler（`@RequestMapping` 映射的方法）和拦截器链；\n3. `HandlerAdapter` 适配并调用 Handler（通过反射），返回 `ModelAndView`（或 `@ResponseBody` 直接写响应体）；\n4. `HandlerExceptionResolver` 处理过程中抛出的异常；\n5. `ViewResolver` 解析视图名找到 `View`；\n6. `View` 渲染模型数据，返回响应。\n\n**REST 接口**（`@RestController`）不需要视图解析，`HttpMessageConverter` 直接把返回值序列化成 JSON 写入响应体。",
+      "analysis": "常见追问「Spring MVC 与 Struts2 的区别」——Spring MVC 是**方法级**拦截（一个方法对应一个请求），Struts2 是类级别（一个 Action 类对应多个请求），因此 Spring MVC 更轻量、更容易做 REST。",
+      "keyPoints": [
+        "DispatcherServlet 前端控制器",
+        "HandlerMapping 找处理器",
+        "HandlerAdapter 反射调用",
+        "ViewResolver 或 HttpMessageConverter"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：核心组件**：`DispatcherServlet`（前端控制器）、`HandlerMapping`（处理器映射）、`HandlerAdapter`（处理器适配器）、`Handler`（Controller）、`ViewResolver`（视图解析器）、`View`、`Handl\n\n**展开要点**：\n1. DispatcherServlet 前端控制器\n2. HandlerMapping 找处理器\n3. HandlerAdapter 反射调用\n4. ViewResolver 或 HttpMessageConverter\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-018",
+      "title": "多个切面的执行顺序如何控制",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "切面顺序",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "AOP",
+        "@Order",
+        "切面顺序"
+      ],
+      "question": "关于 Spring AOP 中多个切面的执行顺序，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "执行顺序由切面类名的字母顺序决定"
+        },
+        {
+          "key": "B",
+          "text": "可以用 @Order 注解或实现 Ordered 接口控制，值越小优先级越高；前置通知按优先级从高到低执行，后置通知顺序相反（呈洋葱模型）"
+        },
+        {
+          "key": "C",
+          "text": "多个切面只能有一个生效，其余会被忽略"
+        },
+        {
+          "key": "D",
+          "text": "@Order 只能用在 @Aspect 类上，不能用在 @Bean 方法上"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`@Order`（或 `Ordered` 接口）值越小优先级越高。整个执行过程类似**洋葱模型**：优先级高的切面先执行前置通知、最后执行后置通知。\n- A 错：与类名无关，未指定顺序时顺序不确定。\n- C 错：多个切面会**嵌套**执行，全部生效。\n- D 错：`@Order` 也可以标注在 `@Bean` 方法上（对 `Ordered` 类型的 Bean 生效）。",
+      "keyPoints": [
+        "@Order 值越小优先级越高",
+        "Ordered 接口同样有效",
+        "洋葱模型嵌套执行",
+        "未指定顺序时不确定"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-019",
+      "title": "Spring Bean 是否线程安全",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "Bean 线程安全",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "单例",
+        "线程安全",
+        "无状态"
+      ],
+      "question": "关于 Spring 单例 Bean 的线程安全性，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spring 容器保证了所有单例 Bean 都是线程安全的"
+        },
+        {
+          "key": "B",
+          "text": "单例 Bean 本身不是线程安全的；如果 Bean 持有可变成员变量，多线程并发访问可能出问题"
+        },
+        {
+          "key": "C",
+          "text": "只要方法上加了 @Transactional 就线程安全"
+        },
+        {
+          "key": "D",
+          "text": "prototype 作用域的 Bean 一定是线程安全的"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：Spring 只保证**同一个 Bean 实例被复用**，不保证其内部状态的线程安全。若 Bean 只有**无状态**（只调用 dao/service、不保存请求相关数据），则天然线程安全。\n- A 错：容器不提供同步保护。\n- C 错：事务与线程安全是两回事。\n- D 错：prototype 只是每次获取新实例，如果把 prototype Bean 注入到单例 Bean 中，它仍被单例持有，仍可能被并发访问。\n- 实践：避免在单例 Bean 中使用可变的成员变量保存请求数据，必要时用 ThreadLocal 或改为 prototype。",
+      "keyPoints": [
+        "单例 Bean 不保证线程安全",
+        "无状态 Bean 才安全",
+        "避免可变成员变量",
+        "prototype 注入单例仍不安全"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-020",
+      "title": "Spring 中注入 Bean 的注解有哪些",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "依赖注入",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "@Autowired",
+        "@Resource",
+        "@Value",
+        "注入"
+      ],
+      "question": "下列哪些注解可以用于在 Spring 中注入依赖？",
+      "options": [
+        {
+          "key": "A",
+          "text": "@Autowired"
+        },
+        {
+          "key": "B",
+          "text": "@Resource"
+        },
+        {
+          "key": "C",
+          "text": "@Inject"
+        },
+        {
+          "key": "D",
+          "text": "@Value"
+        },
+        {
+          "key": "E",
+          "text": "@Component"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "- A 对：Spring 原生，按类型注入。\n- B 对：JSR-250 标准注解，按名称优先。\n- C 对：JSR-330 标准注解，需引入 `javax.inject`/`jakarta.inject` 依赖，行为类似 `@Autowired`。\n- D 对：`@Value` 用于注入配置值、SpEL 表达式或基本类型值。\n- E 错：`@Component` 是**声明** Bean 的注解，不是注入注解。",
+      "keyPoints": [
+        "@Autowired/@Resource/@Inject",
+        "@Value 注入配置",
+        "@Component 是声明 Bean",
+        "构造器注入最推荐"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-021",
+      "title": "单例 Bean 的成员变量是否线程安全",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "线程安全",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "单例",
+        "线程安全"
+      ],
+      "question": "判断：在单例 `@Service` Bean 中定义一个普通的成员变量（如 `private int counter;`）并在多个请求中修改它，是线程安全的。",
+      "answer": "false",
+      "analysis": "错误。单例 Bean 全局只有一个实例，多个请求线程会并发访问同一个成员变量，存在**竞态条件**（丢失更新、可见性问题）。正确做法：使用局部变量、原子类（`AtomicInteger`）、`ThreadLocal`，或把 Bean 改为 prototype 作用域（但注意 prototype 注入单例时仍会被单例持有）。",
+      "keyPoints": [
+        "单例 Bean 全局唯一",
+        "成员变量存在竞态",
+        "用局部变量或原子类",
+        "ThreadLocal 也可解决"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring 5.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-022",
+      "title": "Spring Boot 是什么以及有什么优势",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "Spring Boot 基础",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "Spring Boot",
+        "约定优于配置",
+        "Starter"
+      ],
+      "question": "Spring Boot 是什么？它相比直接用 Spring 有什么优势？",
+      "answer": "Spring Boot 是 Spring 官方提供的**快速开发脚手架**，目标是「让 Spring 应用开箱即用」，核心是**约定优于配置**。\n\n**优势**：\n1. **自动装配**：根据引入的依赖自动配置 Bean（如引入 `spring-boot-starter-web` 就自动配置 DispatcherServlet、内嵌 Tomcat）；\n2. **Starter 依赖**：一个依赖搞定一类功能，避免版本冲突；\n3. **内嵌 Web 容器**：打包成可执行 jar，`java -jar` 即可运行，无需部署到外部 Tomcat；\n4. **外部化配置**：`application.yml`/`properties` + Profile，配置与代码分离；\n5. **生产就绪特性**：Actuator 提供健康检查、指标、端点监控；\n6. **零 XML 配置**：全注解 + Java Config。\n\n**与 Spring 的关系**：Spring Boot 不是替代 Spring，而是在 Spring 之上的一层封装，底层依然是 Spring IoC/AOP。",
+      "analysis": "Spring Boot 3.x 最低要求 **JDK 17**，并从 `javax.*` 迁移到 `jakarta.*` 命名空间；升级时要注意依赖兼容。",
+      "keyPoints": [
+        "约定优于配置",
+        "自动装配与 Starter",
+        "内嵌容器可执行 jar",
+        "Actuator 生产监控",
+        "Boot 3.x 需 JDK 17"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：Spring Boot 是 Spring 官方提供的**快速开发脚手架**，目标是「让 Spring 应用开箱即用」，核心是**约定优于配置**。\n\n**展开要点**：\n1. 约定优于配置\n2. 自动装配与 Starter\n3. 内嵌容器可执行 jar\n4. Actuator 生产监控\n5. Boot 3.x 需 JDK 17\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-023",
+      "title": "Spring Boot 自动装配的原理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "自动装配",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "自动装配",
+        "@EnableAutoConfiguration",
+        "AutoConfigurationImportSelector"
+      ],
+      "question": "Spring Boot 是如何实现自动装配的？",
+      "answer": "**核心链路**：\n1. `@SpringBootApplication` = `@SpringBootConfiguration`（本质是 `@Configuration`）+ `@ComponentScan` + `@EnableAutoConfiguration`；\n2. `@EnableAutoConfiguration` 通过 `@Import(AutoConfigurationImportSelector.class)` 导入选择器；\n3. `AutoConfigurationImportSelector` 从 classpath 下读取**自动配置类候选列表**：\n   - Spring Boot 2.7 及之前：`META-INF/spring.factories` 中的 `EnableAutoConfiguration` 键；\n   - Spring Boot 2.7+ / 3.x：`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`；\n4. 用 `@Conditional` 系列注解过滤掉不满足条件的配置类（如 `@ConditionalOnClass`、`@ConditionalOnMissingBean`、`@ConditionalOnProperty`）；\n5. 把剩余的自动配置类注册为 Bean 定义。\n\n**关键点**：自动装配是「**按需生效**」的——条件不满足就不会创建 Bean，所以引入什么 Starter 就自动配置什么。",
+      "analysis": "Spring Boot 3.x 已**彻底废弃** `spring.factories` 中的 `EnableAutoConfiguration` 配置方式，必须使用 `AutoConfiguration.imports` 文件。",
+      "keyPoints": [
+        "@SpringBootApplication 三合一",
+        "AutoConfigurationImportSelector",
+        "spring.factories 与 imports 文件",
+        "@Conditional 条件过滤"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：核心链路**：\n\n\n**展开要点**：\n1. @SpringBootApplication 三合一\n2. AutoConfigurationImportSelector\n3. spring.factories 与 imports 文件\n4. @Conditional 条件过滤\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-024",
+      "title": "@Conditional 条件装配注解",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "条件装配",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "@Conditional",
+        "自动装配",
+        "按需生效"
+      ],
+      "question": "在 Spring Boot 自动配置类中，`@ConditionalOnMissingBean` 的作用是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "当容器中不存在该类型的 Bean 时，才创建当前 Bean（用户自定义优先）"
+        },
+        {
+          "key": "B",
+          "text": "当容器中存在该类型的 Bean 时，才创建当前 Bean"
+        },
+        {
+          "key": "C",
+          "text": "当 classpath 中不存在指定类时才生效"
+        },
+        {
+          "key": "D",
+          "text": "当配置文件中存在指定属性时才生效"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：`@ConditionalOnMissingBean` 让自动配置「**退让**」——用户自己定义了同类型 Bean 时，自动配置就不再生效，这是 Spring Boot「约定优于配置但允许覆盖」的基石。\n- B 错：这是 `@ConditionalOnBean` 的作用。\n- C 错：这是 `@ConditionalOnClass` 的作用（常用于判断某个第三方类是否存在）。\n- D 错：这是 `@ConditionalOnProperty` 的作用。",
+      "keyPoints": [
+        "OnMissingBean 用户优先",
+        "OnBean 存在才生效",
+        "OnClass 判断类是否存在",
+        "OnProperty 判断配置项"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-025",
+      "title": "如何自定义一个 Spring Boot Starter",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "Starter 开发",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "Starter",
+        "自动装配",
+        "SPI"
+      ],
+      "question": "如何自己写一个 Spring Boot Starter？目录结构和关键步骤是什么？",
+      "answer": "**命名规范**：官方 Starter 叫 `spring-boot-starter-xxx`，自定义建议叫 `xxx-spring-boot-starter`。\n\n**步骤**：\n1. **新建 Maven/Gradle 模块**，引入 `spring-boot-autoconfigure` 和需要的第三方依赖（`optional` 或 `compileOnly`）；\n2. **编写属性类**：`@ConfigurationProperties(prefix = \"xxx\")` 绑定配置；\n3. **编写自动配置类**：`@Configuration` + `@ConditionalOnClass`（判断目标类存在）+ `@ConditionalOnMissingBean`（用户可覆盖）+ `@EnableConfigurationProperties`；\n4. **注册自动配置类**：\n   - Spring Boot 3.x：`src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`，每行一个全限定类名；\n   - Spring Boot 2.x：`META-INF/spring.factories` 中 `org.springframework.boot.autoconfigure.EnableAutoConfiguration=...`；\n5. 打包发布，其他项目引入依赖即可自动生效。",
+      "analysis": "常见坑：自动配置类不要放在业务包路径下被 `@ComponentScan` 扫到（会导致条件注解失效），应只通过 imports 文件注册。",
+      "keyPoints": [
+        "命名 xxx-spring-boot-starter",
+        "属性类 @ConfigurationProperties",
+        "自动配置类 + 条件注解",
+        "注册到 imports 文件"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-026",
+      "title": "Spring Boot 可执行 jar 的原理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "可执行 JAR",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "可执行 jar",
+        "打包",
+        "类加载"
+      ],
+      "question": "Spring Boot 打出来的可执行 jar 和普通 jar 有什么区别？为什么能直接 `java -jar` 运行？",
+      "answer": "**普通 jar** 的 `MANIFEST.MF` 里 `Main-Class` 指向业务主类，但**无法加载 jar 内的依赖 jar**（`Class-Path` 只能引用外部路径）。\n\n**Spring Boot 可执行 jar（fat/uber jar）** 的结构：\n```\nBOOT-INF/classes/      # 业务编译产物\nBOOT-INF/lib/          # 所有依赖 jar\nMETA-INF/MANIFEST.MF   # Main-Class: org.springframework.boot.loader.JarLauncher\n                       # Start-Class: com.example.Application\norg/springframework/boot/loader/  # 启动器类\n```\n\n**关键**：\n- `Main-Class` 是 Spring Boot 的 **`JarLauncher`**（不是业务主类）；\n- `Start-Class` 才是真正的业务启动类；\n- `JarLauncher` 自定义类加载器，能**从嵌套 jar 中加载类**（`BOOT-INF/lib`），然后反射调用 `Start-Class` 的 `main` 方法。\n\n所以可以直接 `java -jar app.jar` 运行，不需要外部容器。",
+      "analysis": "副作用：可执行 jar **不能被其他项目当作普通依赖引用**（嵌套 jar 无法被标准类加载器识别）。如果需要同时作为库使用，要额外配置 classifier 或使用普通 jar + 外置 lib 目录。",
+      "keyPoints": [
+        "BOOT-INF/classes 与 lib",
+        "Main-Class 是 JarLauncher",
+        "Start-Class 是业务主类",
+        "自定义类加载器加载嵌套 jar"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-boot-executable-jar.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-027",
+      "title": "Spring Boot 配置文件的加载优先级",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "外部化配置",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "配置文件",
+        "优先级",
+        "Profile"
+      ],
+      "question": "Spring Boot 配置文件的加载顺序和优先级是怎样的？外部配置能覆盖 jar 内的配置吗？",
+      "answer": "**常见优先级（从高到低，高优先级覆盖低优先级）**：\n1. 命令行参数：`java -jar app.jar --server.port=8081`；\n2. 环境变量、系统属性；\n3. jar 包**外部**的 `application-{profile}.yml`；\n4. jar 包**外部**的 `application.yml`；\n5. jar 包**内部**的 `application-{profile}.yml`；\n6. jar 包**内部**的 `application.yml`。\n\n**规则**：\n- **外部配置优先级高于内部**（运维覆盖开发配置）；\n- **`application-{profile}.yml` 高于 `application.yml`**；\n- 同一目录下 `properties` 优先级高于 `yml`（Spring Boot 2.4+ 有调整，建议只保留一种格式）；\n- Profile 通过 `spring.profiles.active` 激活（可命令行、环境变量或 `spring.config.activate.on-profile`）。",
+      "analysis": "生产实践：用 jar 内默认配置 + 外部挂载的 `application-prod.yml` 覆盖，敏感信息（密码、密钥）通过环境变量或配置中心注入，不要打进 jar。",
+      "keyPoints": [
+        "命令行参数优先级最高",
+        "外部配置高于内部",
+        "profile 文件高于默认",
+        "敏感配置用环境变量"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-028",
+      "title": "外部配置能否覆盖 jar 内配置",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "外部化配置",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "配置文件",
+        "覆盖"
+      ],
+      "question": "判断：Spring Boot 应用打包后，可以通过 jar 包外部的 `application.yml`（或命令行参数）覆盖 jar 内部的同名配置。",
+      "answer": "true",
+      "analysis": "正确。Spring Boot 的外部化配置设计原则就是「**外部优先**」：jar 外部同目录下的 `application.yml`、`application-{profile}.yml`、环境变量、命令行参数都会覆盖 jar 内部的配置，运维无需重新打包即可调整参数。",
+      "keyPoints": [
+        "外部优先于内部",
+        "命令行参数优先级最高",
+        "无需重新打包",
+        "适合运维调整参数"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-029",
+      "title": "spring.factories 与 AutoConfiguration.imports 的区别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "自动装配注册",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "spring.factories",
+        "imports",
+        "Spring Boot 3"
+      ],
+      "question": "在 Spring Boot 3.x 中注册自动配置类，**必须**使用的方式是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "META-INF/spring.factories 中的 EnableAutoConfiguration 键"
+        },
+        {
+          "key": "B",
+          "text": "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports 文件，每行一个全限定类名"
+        },
+        {
+          "key": "C",
+          "text": "在 application.yml 中配置 auto-configuration-classes 列表"
+        },
+        {
+          "key": "D",
+          "text": "在启动类上加 @ImportScan 注解"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：Spring Boot 2.7 引入了 `AutoConfiguration.imports`，**3.x 已彻底移除** `spring.factories` 中 `EnableAutoConfiguration` 的支持。\n- A 错：2.7 之前的方式，3.x 不再生效（其他键如 `ApplicationContextInitializer` 仍支持）。\n- C、D 错：不存在这两种机制。",
+      "keyPoints": [
+        "3.x 必须用 imports 文件",
+        "2.7 引入并兼容",
+        "每行一个全限定类名",
+        "spring.factories 其他键仍可用"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-030",
+      "title": "@SpringBootApplication 包含哪些注解",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "核心注解",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "@SpringBootApplication",
+        "注解"
+      ],
+      "question": "`@SpringBootApplication` 注解实际上是哪三个注解的组合？",
+      "options": [
+        {
+          "key": "A",
+          "text": "@Configuration、@ComponentScan、@EnableAutoConfiguration"
+        },
+        {
+          "key": "B",
+          "text": "@Service、@Repository、@Controller"
+        },
+        {
+          "key": "C",
+          "text": "@Bean、@Autowired、@Value"
+        },
+        {
+          "key": "D",
+          "text": "@RestController、@RequestMapping、@ResponseBody"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：`@SpringBootApplication` = `@SpringBootConfiguration`（本质是 `@Configuration`）+ `@ComponentScan`（扫描启动类所在包及子包）+ `@EnableAutoConfiguration`（开启自动装配）。\n- B 错：这是声明 Bean 的 stereotype 注解。\n- C 错：这是 Bean 定义与注入注解。\n- D 错：这是 Spring MVC 的 Web 注解。\n- 补充：`@SpringBootApplication` 还支持 `exclude`/`excludeName` 排除自动配置类。",
+      "keyPoints": [
+        "@SpringBootConfiguration",
+        "@ComponentScan",
+        "@EnableAutoConfiguration",
+        "支持 exclude 排除自动配置"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-031",
+      "title": "Spring Boot 默认使用哪种 AOP 代理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "AOP 代理",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "CGLIB",
+        "JDK 代理",
+        "Spring Boot"
+      ],
+      "question": "判断：Spring Boot 2.x 及之后版本中，`spring.aop.proxy-target-class` 默认为 `true`，即**统一使用 CGLIB** 代理，即使目标类实现了接口。",
+      "answer": "true",
+      "analysis": "正确。Spring Framework 默认是「有接口用 JDK 动态代理，无接口用 CGLIB」，但 Spring Boot 2.0 起把 `spring.aop.proxy-target-class` 默认值改为 `true`，统一使用 CGLIB，原因是 JDK 代理只能注入接口类型，容易出现「按实现类注入时报 NoSuchBeanDefinitionException」的坑。CGLIB 的代价是 final 类/方法无法代理，且需要无参构造器。",
+      "keyPoints": [
+        "Spring Boot 默认 CGLIB",
+        "避免接口注入的坑",
+        "final 类/方法无法代理",
+        "需要无参构造器"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-032",
+      "title": "Spring Boot 的启动流程",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "启动流程",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "启动流程",
+        "SpringApplication",
+        "refresh"
+      ],
+      "question": "Spring Boot 应用启动时，`SpringApplication.run()` 内部主要做了哪些事情？",
+      "answer": "1. **创建 `SpringApplication` 对象**：推断应用类型（Servlet/Reactive/None）、加载 `ApplicationContextInitializer` 和 `ApplicationListener`（通过 `spring.factories`）；\n2. **准备环境**：创建 `Environment`，加载命令行参数、系统属性、环境变量、配置文件（`application.yml`），发布 `ApplicationEnvironmentPreparedEvent`；\n3. **创建 ApplicationContext**：根据应用类型创建 `AnnotationConfigServletWebServerApplicationContext` 等；\n4. **调用 `refresh()`**（Spring 核心流程）：\n   - `invokeBeanFactoryPostProcessors`：执行 `ConfigurationClassPostProcessor`，解析 `@Configuration`、**处理自动装配**（`AutoConfigurationImportSelector`）；\n   - `registerBeanPostProcessors`：注册 BeanPostProcessor（AOP 在此注册）；\n   - `finishBeanFactoryInitialization`：实例化所有非懒加载单例 Bean；\n   - `onRefresh`：Servlet 环境下启动**内嵌 Tomcat**；\n5. **执行 `ApplicationRunner` / `CommandLineRunner`**；\n6. **发布 `ApplicationReadyEvent`**，应用就绪。",
+      "analysis": "启动慢排查思路：看启动日志各阶段耗时（Spring Boot 3.4+ 支持 `-Dspring.context.reporting=true` 或 `--debug` 打印条件评估报告），重点排查「Bean 初始化慢」「大量自动配置」「扫描包过大」。",
+      "keyPoints": [
+        "创建 SpringApplication",
+        "准备 Environment",
+        "refresh 核心流程",
+        "内嵌容器在 onRefresh 启动",
+        "Runner 与 ReadyEvent"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-033",
+      "title": "Spring Boot 常用注解与全局异常处理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "常用注解",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "@RestControllerAdvice",
+        "异常处理",
+        "注解"
+      ],
+      "question": "Spring Boot 开发中常用的注解有哪些？如何做统一的全局异常处理？",
+      "answer": "**常用注解**：\n- 声明 Bean：`@Component`、`@Service`、`@Repository`、`@Controller`、`@RestController`、`@Configuration`、`@Bean`；\n- 注入：`@Autowired`、`@Resource`、`@Value`、`@ConfigurationProperties`；\n- Web：`@RequestMapping`、`@GetMapping`、`@PostMapping`、`@RequestBody`、`@PathVariable`、`@RequestParam`、`@ResponseBody`；\n- 校验：`@Valid`、`@NotNull`、`@NotBlank`、`@Size`、`@Min`（需引入 `spring-boot-starter-validation`）；\n- 事务：`@Transactional`；\n- 异步：`@Async`；定时：`@Scheduled`。\n\n**全局异常处理**：\n```java\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n    @ExceptionHandler(BusinessException.class)\n    public Result<Void> handleBiz(BusinessException e) {\n        return Result.fail(e.getCode(), e.getMessage());\n    }\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public Result<Void> handleValid(MethodArgumentNotValidException e) { ... }\n    @ExceptionHandler(Exception.class)\n    public Result<Void> handleOther(Exception e) { // 兜底，记录日志\n        return Result.fail(500, \"系统繁忙\");\n    }\n}\n```\n\n`@RestControllerAdvice` = `@ControllerAdvice` + `@ResponseBody`，返回的会自动序列化成 JSON。",
+      "analysis": "实践建议：自定义业务异常继承 `RuntimeException`（配合 `@Transactional` 默认回滚），错误码统一枚举；兜底 `Exception` 处理器要记录完整堆栈日志，但不要把内部错误信息暴露给前端。",
+      "keyPoints": [
+        "声明/注入/Web/校验注解",
+        "@RestControllerAdvice 全局处理",
+        "@ExceptionHandler 分类型处理",
+        "兜底处理器记录日志"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-common-annotations.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Boot 3.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-034",
+      "title": "微服务拆分原则与治理内容",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "微服务治理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "微服务",
+        "拆分",
+        "治理"
+      ],
+      "question": "微服务应该怎么拆分？服务治理包含哪些内容？",
+      "answer": "**拆分原则**：\n- **单一职责**：一个服务只做一件事，边界清晰；\n- **按业务领域（DDD 限界上下文）拆分**，而不是按技术分层拆（不要拆成「controller 服务」「dao 服务」）；\n- **数据私有**：每个服务独占自己的数据库，禁止跨服务直连数据库；\n- **粒度适中**：太细则调用链过长、运维复杂；太粗则退化为单体；\n- **变更频率与团队规模**：高频变更、团队独立的模块优先独立。\n\n**服务治理内容**：\n- **注册与发现**：服务实例上线/下线自动感知；\n- **负载均衡**：客户端/服务端负载均衡；\n- **限流、熔断、降级、重试、超时**：防止雪崩；\n- **配置中心**：配置集中管理与动态推送；\n- **链路追踪与监控**：TraceId 贯穿、指标采集、日志聚合；\n- **API 网关**：统一入口、鉴权、路由、限流。",
+      "analysis": "微服务的代价：分布式事务、数据一致性、调用链变长、运维复杂度上升。**不要为了微服务而微服务**，团队规模小、业务简单时单体 + 模块化更划算。",
+      "keyPoints": [
+        "按业务领域拆分",
+        "数据私有不共享库",
+        "注册发现/限流熔断/配置/追踪",
+        "权衡收益与复杂度"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/distributed-system/microservices-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-035",
+      "title": "服务注册与发现的原理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "注册中心",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "注册中心",
+        "Eureka",
+        "Nacos"
+      ],
+      "question": "服务注册与发现是怎么工作的？Eureka 和 Nacos 有什么区别？",
+      "answer": "**工作流程**：\n1. 服务提供者启动时向注册中心**注册**自己的地址、元数据；\n2. 注册中心维护服务实例列表（并通过心跳/健康检查剔除失效实例）；\n3. 服务消费者从注册中心**拉取**实例列表并本地缓存，通过负载均衡算法选择实例发起调用；\n4. 注册中心通过**长轮询/推送**通知实例变更。\n\n**Eureka vs Nacos**：\n| 对比项 | Eureka | Nacos |\n| --- | --- | --- |\n| 一致性 | **AP**（优先可用性） | 支持 **AP 和 CP** 切换（临时实例 AP、持久化实例 CP，基于 Raft） |\n| 健康检查 | 客户端心跳 | 心跳 + 服务端主动探测（TCP/HTTP） |\n| 配置中心 | 不支持 | **内置配置中心** |\n| 维护状态 | Netflix 已停止新功能开发 | 阿里活跃维护 |\n| Spring Cloud | `spring-cloud-starter-netflix-eureka` | `spring-cloud-starter-alibaba-nacos-discovery` |",
+      "analysis": "AP 还是 CP 的选择：注册中心的数据是「服务实例列表」，短暂不一致影响较小，但不可用会导致全站调用失败，因此**绝大多数场景选 AP**（Eureka、Nacos 临时实例）。",
+      "keyPoints": [
+        "注册-拉取-心跳-变更通知",
+        "Eureka 是 AP",
+        "Nacos 支持 AP/CP 切换",
+        "Nacos 内置配置中心"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/distributed-system/microservices-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：工作流程**：\n\n\n**展开要点**：\n1. 注册-拉取-心跳-变更通知\n2. Eureka 是 AP\n3. Nacos 支持 AP/CP 切换\n4. Nacos 内置配置中心\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-036",
+      "title": "注册中心应该选 AP 还是 CP",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "CAP 选型",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "CAP",
+        "注册中心",
+        "Eureka"
+      ],
+      "question": "对于服务注册中心（如 Eureka、Nacos 临时实例），通常选择 CAP 中的哪种组合？主要理由是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "CP：保证实例列表强一致，避免调用到错误的实例"
+        },
+        {
+          "key": "B",
+          "text": "AP：注册中心短暂的数据不一致影响有限，但不可用会导致全站调用失败，因此优先保证可用性"
+        },
+        {
+          "key": "C",
+          "text": "CA：注册中心不需要考虑分区容错"
+        },
+        {
+          "key": "D",
+          "text": "必须同时满足三者"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：注册中心的数据是服务实例列表，短暂不一致最多导致个别请求失败（客户端还有重试、熔断兜底）；但如果注册中心整体不可用，新服务无法上线、调用方拿不到列表，会造成全站故障。所以选 AP。\n- A 错：CP（如 ZooKeeper）选主期间不可用，对注册中心是灾难性的。\n- C 错：分布式系统无法避免网络分区，不能放弃 P。\n- D 错：CAP 三者不可兼得。",
+      "keyPoints": [
+        "注册中心选 AP",
+        "不一致影响有限",
+        "不可用影响全局",
+        "客户端有缓存与重试兜底"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-037",
+      "title": "Eureka 属于 AP 还是 CP",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "Eureka",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "Eureka",
+        "AP",
+        "CAP"
+      ],
+      "question": "判断：Eureka 是 AP 模型的注册中心，在网络分区时优先保证可用性，允许返回可能过期的服务实例列表。",
+      "answer": "true",
+      "analysis": "正确。Eureka 采用 AP 模型：各节点之间异步复制注册信息，不保证强一致；网络分区时 Eureka 仍会返回本地缓存的实例列表（可能包含已下线的实例），由客户端的负载均衡、重试和熔断机制兜底。其自我保护机制（默认开启）还会保留「心跳大量丢失」的实例，避免误删。",
+      "keyPoints": [
+        "Eureka 是 AP",
+        "异步复制不强一致",
+        "自我保护避免误删",
+        "客户端重试熔断兜底"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-038",
+      "title": "熔断、降级与限流的区别",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "服务稳定性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "熔断",
+        "降级",
+        "限流",
+        "Sentinel"
+      ],
+      "question": "限流、熔断、降级分别是什么？它们有什么区别和联系？",
+      "answer": "- **限流（Rate Limiting）**：**主动**控制入口流量，超过阈值直接拒绝或排队，保护自身不被打垮。算法有固定窗口、滑动窗口、漏桶、令牌桶；Sentinel、Guava RateLimiter、Redis + Lua 都可实现。\n- **熔断（Circuit Breaker）**：当下游服务**故障率/慢调用比例**超过阈值时，熔断器**打开**，后续请求直接快速失败（不再调用下游），避免线程被拖死；经过冷却时间后进入**半开**状态放行少量请求，成功则关闭熔断器。\n- **降级（Degradation）**：主动**关闭或简化非核心功能**，把资源让给核心链路（如大促时关闭推荐、积分），或返回兜底数据（Fallback）。\n\n**三者关系**：限流是「保护自己」，熔断是「保护调用链」，降级是「有损服务换取整体可用」。通常配合使用：入口限流 → 调用熔断 → 失败降级。",
+      "analysis": "Sentinel 中 `blockHandler`（被限流/熔断拦截时走）和 `fallback`（业务异常时走）有区别：前者处理 Sentinel 规则触发，后者处理业务异常，两者可以共存。",
+      "keyPoints": [
+        "限流保护自己",
+        "熔断保护调用链",
+        "降级有损换可用",
+        "熔断器打开-半开-关闭",
+        "blockHandler 与 fallback 区别"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/high-availability/fallback-and-circuit-breaker.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **限流（Rate Limiting）**：**主动**控制入口流量，超过阈值直接拒绝或排队，保护自身不被打垮。\n\n**展开要点**：\n1. 限流保护自己\n2. 熔断保护调用链\n3. 降级有损换可用\n4. 熔断器打开-半开-关闭\n5. blockHandler 与 fallback 区别\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-spring-039",
+      "title": "Spring Cloud Gateway 的作用与工作流程",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "API 网关",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Gateway",
+        "网关",
+        "路由"
+      ],
+      "question": "Spring Cloud Gateway 是什么？它的核心概念和工作流程是什么？",
+      "answer": "**Spring Cloud Gateway** 是 Spring Cloud 官方基于 **WebFlux（Reactor 响应式、非阻塞）** 的 API 网关，用于统一入口。\n\n**核心概念**：\n- **Route（路由）**：由 ID、目标 URI、断言、过滤器组成；\n- **Predicate（断言）**：匹配请求的条件，如 Path、Method、Header、Query、Cookie；\n- **Filter（过滤器）**：对请求/响应做处理，分**局部过滤器**（只对某个路由生效）和**全局过滤器**（对所有路由生效）。\n\n**工作流程**：客户端请求 → Gateway HandlerMapping 根据断言匹配 Route → 构建 Filter 链（pre 过滤器依次执行）→ 转发到下游服务 → 响应回来执行 post 过滤器 → 返回客户端。\n\n**常见用途**：统一鉴权、路由转发、限流（RequestRateLimiter）、日志/TraceId 注入、跨域处理、请求改写、灰度发布。\n\n**动态路由**：把路由配置放到 Nacos/Apollo 等配置中心，监听变更后刷新 RouteDefinitionRepository，实现不重启更新路由。",
+      "analysis": "与 Zuul 的区别：Zuul 1.x 基于 Servlet 阻塞模型（线程池），Spring Cloud Gateway 基于 WebFlux 非阻塞模型，性能更好，且原生支持 WebSocket、长连接；Gateway 不支持 Servlet API 相关组件。",
+      "keyPoints": [
+        "基于 WebFlux 非阻塞",
+        "Route/Predicate/Filter 三大概念",
+        "全局与局部过滤器",
+        "支持动态路由与限流"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/distributed-system/spring-cloud-gateway-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-040",
+      "title": "为什么需要配置中心",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "配置中心",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "配置中心",
+        "Nacos",
+        "Apollo"
+      ],
+      "question": "为什么要用配置中心？它解决了什么问题？设计时要注意什么？",
+      "answer": "**解决的问题**：\n1. **配置分散**：多服务多环境配置散落在各 jar 包中，改一个参数要重新打包发布；\n2. **动态生效**：限流阈值、开关、特征开关需要不发版就能调整；\n3. **环境隔离**：dev/test/prod 配置统一管理、权限控制；\n4. **敏感信息管理**：数据库密码、密钥集中托管并加密；\n5. **审计与回滚**：配置变更留痕，出问题可回滚。\n\n**核心设计要点**：\n- **推送机制**：长轮询（Apollo/Nacos）比定时轮询更实时、开销更低；\n- **客户端容灾**：本地缓存 + 快照文件，配置中心挂了也能用上次配置启动；\n- **启动顺序**：配置中心要在应用之前可用，或支持「先启动后拉取」；\n- **灰度发布**：配置按实例/分组灰度推送，避免全量生效造成事故。\n\n**常见选型**：Nacos（注册+配置一体）、Apollo（权限/审计更完善）、Spring Cloud Config（功能较基础）。",
+      "analysis": "注意配置变更的风险：把「行为开关」类配置做成可动态推送时，必须有灰度和回滚机制，否则一次错误推送可能打挂所有实例。",
+      "keyPoints": [
+        "配置集中与动态生效",
+        "多环境隔离与权限",
+        "长轮询推送",
+        "本地缓存容灾",
+        "灰度与回滚"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/distributed-system/distributed-configuration-center.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-spring-041",
+      "title": "Spring Cloud 常见组件及其职责",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "组件职责",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Spring Cloud",
+        "组件",
+        "选型"
+      ],
+      "question": "下列 Spring Cloud 组件与其职责的对应关系，**正确**的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spring Cloud Gateway —— API 网关，统一入口与路由"
+        },
+        {
+          "key": "B",
+          "text": "Nacos / Eureka —— 服务注册与发现"
+        },
+        {
+          "key": "C",
+          "text": "Sentinel / Resilience4j —— 限流、熔断、降级"
+        },
+        {
+          "key": "D",
+          "text": "OpenFeign —— 声明式 HTTP 客户端，用于服务间调用"
+        },
+        {
+          "key": "E",
+          "text": "Spring Cloud Config —— 分布式配置中心"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "analysis": "五个对应关系都正确。\n- A：Gateway 是官方网关（替代 Zuul）。\n- B：Nacos（阿里）和 Eureka（Netflix）都是注册中心。\n- C：Sentinel（阿里）和 Resilience4j 是当前主流的稳定性组件（Hystrix 已停止维护）。\n- D：OpenFeign 用接口 + 注解声明 HTTP 调用，底层可配合负载均衡。\n- E：Spring Cloud Config 是官方配置中心（功能相对基础，实际常用 Nacos/Apollo）。",
+      "keyPoints": [
+        "Gateway 网关",
+        "Nacos/Eureka 注册",
+        "Sentinel 限流熔断",
+        "OpenFeign 声明式调用",
+        "Config 配置中心"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-spring-042",
+      "title": "分布式链路追踪与可观测性",
+      "categoryId": "spring",
+      "subCategoryId": "spring-cloud",
+      "knowledgePoint": "可观测性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "链路追踪",
+        "TraceId",
+        "可观测性"
+      ],
+      "question": "微服务如何做链路追踪？可观测性的三大支柱是什么？",
+      "answer": "**可观测性三大支柱**：\n- **Metrics（指标）**：QPS、延迟、错误率、资源使用率 —— 回答「有没有问题」；\n- **Logs（日志）**：带 TraceId 的结构化日志 —— 回答「具体哪里出错」；\n- **Traces（链路）**：一次请求跨服务的完整调用链 —— 回答「慢在哪里」。\n\n**链路追踪原理**：\n1. 入口生成全局唯一 **TraceId**，每次跨服务调用生成 **SpanId**（并记录父子关系）；\n2. 通过 HTTP Header（或 RPC 隐式参数）把 TraceId/SpanId 传给下游；\n3. 各服务上报 Span 数据到追踪系统（SkyWalking、Jaeger、Zipkin、OTel）；\n4. 追踪系统按 TraceId 拼接出完整调用树，展示每段耗时。\n\n**实践要点**：\n- 用 MDC 把 TraceId 写入日志上下文，保证日志可关联；\n- 异步/线程池场景要**显式传递上下文**（ThreadLocal 不跨线程）；\n- 采样率要合理（全量上报成本高）。",
+      "analysis": "Spring Boot 3.x 推荐使用 **Micrometer Tracing**（替代已停止维护的 Spring Cloud Sleuth），并搭配 OpenTelemetry/OTLP 协议上报；SkyWalking 因无侵入（Java Agent）在国内使用广泛。",
+      "keyPoints": [
+        "指标/日志/链路三支柱",
+        "TraceId 跨服务传递",
+        "SpanId 父子关系",
+        "异步场景显式传递上下文",
+        "Micrometer Tracing 替代 Sleuth"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/distributed-system/microservices-interview-questions.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "Spring Cloud 2023.x",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "ApplicationContext"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-spring-043",
+      "title": "ApplicationContext 常用检索与发布事件",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "ApplicationContext",
+      "question": "ApplicationContext 日常最常用的 API 有哪些？",
+      "answer": "- `getBean(Class)` / `getBean(name, Class)`\n- `getBeansOfType`：找出某类型全部 Bean\n- `publishEvent`：发布应用事件\n- `getEnvironment()`：读配置\n- 实现 `ApplicationContextAware` 谨慎使用，优先构造注入",
+      "keyPoints": [
+        "getBean",
+        "publishEvent",
+        "Environment",
+        "少用 Aware"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "RestTemplate",
+        "WebClient"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-spring-044",
+      "title": "RestTemplate 与 WebClient 选用",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "HTTP 客户端",
+      "question": "同步调用外部 HTTP 接口时 RestTemplate 与 WebClient 怎么选？注意什么？",
+      "answer": "**RestTemplate**：同步阻塞，API 成熟，但进入维护模式，新项目更推荐 **WebClient**（可同步 `block` 也可响应式）。\n\n注意：配置连接/读超时、错误处理、连接池（如 Apache HttpClient / Reactor Netty），避免每次 `new RestTemplate()`。",
+      "keyPoints": [
+        "RestTemplate 维护模式",
+        "WebClient",
+        "超时与连接池"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用类",
+        "Transactional"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-spring-045",
+      "title": "@Transactional 失效的常见原因",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务失效",
+      "question": "列出 @Transactional 不生效的典型原因。",
+      "answer": "1. 方法非 public\n2. 同类内部自调用，没走代理\n3. 异常被吞或抛的是受检异常且未 `rollbackFor`\n4. 数据库引擎不支持事务\n5. 多线程中调用，事务在新线程不传播\n6. 未启用事务管理 / 错误的代理模式",
+      "keyPoints": [
+        "代理失效",
+        "自调用",
+        "rollbackFor",
+        "异常被吞"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch08",
+  "name": "JVM 教材题库 · 字节码执行引擎",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch08-001",
+      "title": "关于运行时栈帧（Stack Frame）的组成，下列描述正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "运行时栈帧结构",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "运行时栈帧结构"
+      ],
+      "question": "关于运行时栈帧（Stack Frame）的组成，下列描述正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "栈帧由局部变量表、操作数栈、动态连接、方法返回地址等部分组成"
+        },
+        {
+          "key": "B",
+          "text": "栈帧只包含局部变量表，方法的字节码存放在栈帧中"
+        },
+        {
+          "key": "C",
+          "text": "栈帧的大小在运行时动态决定，编译期无法确定"
+        },
+        {
+          "key": "D",
+          "text": "每个线程只能有一个栈帧"
+        }
+      ],
+      "answer": "A",
+      "analysis": "栈帧是虚拟机栈的基本单位，每个方法调用对应一个栈帧，包含局部变量表、操作数栈、动态连接、方法返回地址以及附加信息。栈帧大小在编译期就已确定（max_locals、max_stack 写入 Code 属性），运行期只做分配。\n\n**逐项辨析**\n- **B**：错误。方法字节码存放在方法区的 Code 属性中，栈帧存放的是执行所需的运行时数据。\n- **C**：错误。栈帧所需的内存在编译期即可确定。\n- **D**：错误。每次方法调用都会压入一个新栈帧，线程可有多个栈帧。",
+      "keyPoints": [
+        "运行时栈帧结构",
+        "教材依据：第8章 虚拟机字节码执行引擎",
+        "栈帧由局部变量表、操作数栈、动态连接、方法返回地址等部分组成"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-002",
+      "title": "已知重载方法 show(Object) 与 show(String)，执行 show(\"abc\") 时实际调用的是 show(String)。这一选择发生在什么阶段，依据是什么？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "方法调用：解析与分派",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法调用：解析与分派"
+      ],
+      "question": "已知重载方法 show(Object) 与 show(String)，执行 show(\"abc\") 时实际调用的是 show(String)。这一选择发生在什么阶段，依据是什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "运行期，依据对象的实际类型决定"
+        },
+        {
+          "key": "B",
+          "text": "编译期，依据「静态类型」（引用变量的声明类型）进行静态分派"
+        },
+        {
+          "key": "C",
+          "text": "运行期，依据虚方法表顺序决定"
+        },
+        {
+          "key": "D",
+          "text": "类加载的解析阶段，依据符号引用决定"
+        }
+      ],
+      "answer": "B",
+      "analysis": "方法重载属于静态分派：编译器依据参数的「静态类型」（声明类型）选择最匹配的重载版本，编译期就确定了目标方法。动态分派（重写）才依据对象的实际类型在运行期决定。\n\n**逐项辨析**\n- **A**：错误。实际类型只在动态分派（重写）中起作用。\n- **C**：错误。虚方法表用于加速动态分派，与重载无关。\n- **D**：错误。解析阶段处理的是 invokestatic/invokespecial 等编译期确定的目标，重载选择发生在编译期。",
+      "keyPoints": [
+        "方法调用：解析与分派",
+        "教材依据：第8章 虚拟机字节码执行引擎",
+        "编译期，依据「静态类型」（引用变量的声明类型）进行静态分派"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-004",
+      "title": "关于 invokedynamic 指令，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "invokedynamic与动态类型语言支持",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "invokedynamic与动态类型语言支持"
+      ],
+      "question": "关于 invokedynamic 指令，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "JDK 7 引入，最初为动态类型语言提供支持"
+        },
+        {
+          "key": "B",
+          "text": "调用目标由「引导方法（Bootstrap Method）」在运行期动态确定"
+        },
+        {
+          "key": "C",
+          "text": "Lambda 表达式的实现依赖 invokedynamic 与 LambdaMetafactory"
+        },
+        {
+          "key": "D",
+          "text": "invokedynamic 的调用点只会被链接一次，链接后变为直接引用，避免反射开销"
+        },
+        {
+          "key": "E",
+          "text": "使用 invokedynamic 的 Lambda 会为每个表达式生成独立的 .class 文件"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "invokedynamic 把「调用哪个方法」的决定权交给用户代码（引导方法），在运行期链接调用点并缓存为直接引用，避免了反射的性能开销。Lambda 表达式正是通过它配合 LambdaMetafactory 在运行期生成函数式接口实现类。\n\n**逐项辨析**\n- **E**：错误。Lambda 不会在编译期生成独立的 .class 文件，这是它与匿名内部类的重要区别。",
+      "keyPoints": [
+        "invokedynamic与动态类型语言支持",
+        "教材依据：第8章 虚拟机字节码执行引擎",
+        "JDK 7 引入，最初为动态类型语言提供支持",
+        "调用目标由「引导方法（Bootstrap Method）」在运行期动态确定",
+        "Lambda 表达式的实现依赖 invokedynamic 与 LambdaMetafactory",
+        "invokedynamic 的调用点只会被链接一次，链接后变为直接引用，避免反射开销"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-016",
+      "title": "下列关于运行时栈帧结构的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "运行时栈帧结构",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "运行时栈帧结构"
+      ],
+      "question": "下列关于运行时栈帧结构的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "只有位于栈顶的栈帧才是有效的，称为当前栈帧"
+        },
+        {
+          "key": "B",
+          "text": "操作数栈的深度在运行时根据需要动态增长无上限"
+        },
+        {
+          "key": "C",
+          "text": "方法返回地址指向方法的调用者的局部变量表"
+        },
+        {
+          "key": "D",
+          "text": "栈帧包括局部变量表、操作数栈、动态连接、方法返回地址等信息"
+        },
+        {
+          "key": "E",
+          "text": "当前栈帧对应的方法称为当前方法"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。栈顶有效原则；栈帧组成；当前方法概念。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：栈顶有效原则\n- **B**：错误表述：编译期确定最大深度\n- **C**：错误表述：指向方法返回位置\n- **D**：正确表述：栈帧组成\n- **E**：正确表述：当前方法概念",
+      "keyPoints": [
+        "运行时栈帧结构",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.2",
+        "只有位于栈顶的栈帧才是有效的，称为当前栈帧",
+        "栈帧包括局部变量表、操作数栈、动态连接、方法返回地址等信息",
+        "当前栈帧对应的方法称为当前方法"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-031",
+      "title": "下列关于方法调用：解析与分派的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "方法调用：解析与分派",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "方法调用：解析与分派"
+      ],
+      "question": "下列关于方法调用：解析与分派的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "动态分派在运行期根据实际类型确定方法版本"
+        },
+        {
+          "key": "B",
+          "text": "重载方法的选择在运行期根据对象实际类型决定"
+        },
+        {
+          "key": "C",
+          "text": "静态方法可以被子类重写并体现多态"
+        },
+        {
+          "key": "D",
+          "text": "静态方法、私有方法、构造器方法等都适合用解析方式调用"
+        },
+        {
+          "key": "E",
+          "text": "静态分派依据变量的静态类型来确定方法版本"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。动态分派依据；非虚方法；静态分派依据。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：动态分派依据\n- **B**：错误表述：重载依据静态类型\n- **C**：错误表述：静态方法属于类不可重写\n- **D**：正确表述：非虚方法\n- **E**：正确表述：静态分派依据",
+      "keyPoints": [
+        "方法调用：解析与分派",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.3",
+        "动态分派在运行期根据实际类型确定方法版本",
+        "静态方法、私有方法、构造器方法等都适合用解析方式调用",
+        "静态分派依据变量的静态类型来确定方法版本"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-046",
+      "title": "下列关于invokedynamic与动态类型语言支持的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "invokedynamic与动态类型语言支持",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "invokedynamic与动态类型语言支持"
+      ],
+      "question": "下列关于invokedynamic与动态类型语言支持的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 8 的 Lambda 表达式主要依靠 invokedynamic 实现"
+        },
+        {
+          "key": "B",
+          "text": "MethodHandle 与反射 API 的权限检查规则完全一致"
+        },
+        {
+          "key": "C",
+          "text": "Java 8 的 Lambda 表达式会被编译成匿名内部类"
+        },
+        {
+          "key": "D",
+          "text": "invokedynamic 的方法分派逻辑由用户设定的引导方法决定"
+        },
+        {
+          "key": "E",
+          "text": "java.lang.invoke 包提供 MethodHandle 机制实现类似函数指针的调用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。Lambda 实现基础；引导方法决定分派；MethodHandle 作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：Lambda 实现基础\n- **B**：错误表述：权限检查规则不同\n- **C**：错误表述：主要用 invokedynamic\n- **D**：正确表述：引导方法决定分派\n- **E**：正确表述：MethodHandle 作用",
+      "keyPoints": [
+        "invokedynamic与动态类型语言支持",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.4",
+        "Java 8 的 Lambda 表达式主要依靠 invokedynamic 实现",
+        "invokedynamic 的方法分派逻辑由用户设定的引导方法决定",
+        "java.lang.invoke 包提供 MethodHandle 机制实现类似函数指针的调用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-054",
+      "title": "下列有关基于栈的字节码解释执行引擎的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "基于栈的字节码解释执行引擎",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基于栈的字节码解释执行引擎"
+      ],
+      "question": "下列有关基于栈的字节码解释执行引擎的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "基于栈的指令集与具体硬件架构紧密绑定"
+        },
+        {
+          "key": "B",
+          "text": " javac 编译产生的字节码需要经解释器或即时编译器执行"
+        },
+        {
+          "key": "C",
+          "text": "Java 虚拟机的执行引擎只能使用解释执行一种方式"
+        },
+        {
+          "key": "D",
+          "text": "基于栈的指令集执行速度一定快于基于寄存器的指令集"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。字节码执行路径。其余选项与《深入理解Java虚拟机（第3版）》第8章 虚拟机字节码执行引擎 · 8.5的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：它是平台无关的\n- **B**：正确表述：字节码执行路径\n- **C**：错误表述：还有即时编译\n- **D**：错误表述：通常更慢",
+      "keyPoints": [
+        "基于栈的字节码解释执行引擎",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.5",
+        " javac 编译产生的字节码需要经解释器或即时编译器执行"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-061",
+      "title": "下列关于基于栈的字节码解释执行引擎的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "基于栈的字节码解释执行引擎",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基于栈的字节码解释执行引擎"
+      ],
+      "question": "下列关于基于栈的字节码解释执行引擎的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "解释执行是指把字节码逐条翻译为本地机器码执行"
+        },
+        {
+          "key": "B",
+          "text": "解释执行会把字节码一次性全部编译成本地代码"
+        },
+        {
+          "key": "C",
+          "text": "操作数栈中的元素可以通过寄存器名称直接访问"
+        },
+        {
+          "key": "D",
+          "text": "基于栈的指令集具有可移植性好的优点"
+        },
+        {
+          "key": "E",
+          "text": "基于寄存器的指令集通常执行速度更快"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。解释执行含义；可移植性强；寄存器指令速度优势。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：解释执行含义\n- **B**：错误表述：这是即时编译的特点\n- **C**：错误表述：通过栈操作指令访问\n- **D**：正确表述：可移植性强\n- **E**：正确表述：寄存器指令速度优势",
+      "keyPoints": [
+        "基于栈的字节码解释执行引擎",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.5",
+        "解释执行是指把字节码逐条翻译为本地机器码执行",
+        "基于栈的指令集具有可移植性好的优点",
+        "基于寄存器的指令集通常执行速度更快"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-069",
+      "title": "下列有关局部变量表与操作数栈的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "局部变量表与操作数栈",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "局部变量表与操作数栈"
+      ],
+      "question": "下列有关局部变量表与操作数栈的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "局部变量表的大小在方法运行期间动态增长"
+        },
+        {
+          "key": "B",
+          "text": "long 和 double 类型只占用一个变量槽"
+        },
+        {
+          "key": "C",
+          "text": "相邻栈帧的操作数栈可以部分重叠以节省空间"
+        },
+        {
+          "key": "D",
+          "text": "iload 指令用于从操作数栈中弹出整型数据"
+        }
+      ],
+      "answer": "C",
+      "analysis": "正确选项为 C。栈帧重叠优化。其余选项与《深入理解Java虚拟机（第3版）》第8章 虚拟机字节码执行引擎 · 8.2.1、8.2.2的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：编译期确定\n- **B**：错误表述：占两个槽\n- **C**：正确表述：栈帧重叠优化\n- **D**：错误表述：iload 从局部变量表加载",
+      "keyPoints": [
+        "局部变量表与操作数栈",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.2.1、8.2.2",
+        "相邻栈帧的操作数栈可以部分重叠以节省空间"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch08-076",
+      "title": "下列关于局部变量表与操作数栈的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "局部变量表与操作数栈",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "局部变量表与操作数栈"
+      ],
+      "question": "下列关于局部变量表与操作数栈的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "操作数栈的最大深度在编译期写入 Code 属性的 max_stack 中"
+        },
+        {
+          "key": "B",
+          "text": "静态方法第 0 个槽位也存放 this 引用"
+        },
+        {
+          "key": "C",
+          "text": "操作数栈的最大深度在运行时由 JVM 动态计算"
+        },
+        {
+          "key": "D",
+          "text": "long 和 double 类型数据占用两个变量槽"
+        },
+        {
+          "key": "E",
+          "text": "实例方法的局部变量表第 0 个槽位用于存放 this 引用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。max_stack 来源；长整型占双槽；this 占第 0 槽。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：max_stack 来源\n- **B**：错误表述：静态方法没有 this\n- **C**：错误表述：编译期确定\n- **D**：正确表述：长整型占双槽\n- **E**：正确表述：this 占第 0 槽",
+      "keyPoints": [
+        "局部变量表与操作数栈",
+        "教材依据：第8章 虚拟机字节码执行引擎 · 8.2.1、8.2.2",
+        "操作数栈的最大深度在编译期写入 Code 属性的 max_stack 中",
+        "long 和 double 类型数据占用两个变量槽",
+        "实例方法的局部变量表第 0 个槽位用于存放 this 引用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

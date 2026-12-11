@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch13",
+  "name": "JVM 教材题库 · 线程安全与锁优化",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch13-001",
+      "title": "HotSpot 中 synchronized 锁的升级顺序是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "synchronized实现原理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "synchronized实现原理"
+      ],
+      "question": "HotSpot 中 synchronized 锁的升级顺序是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无锁 → 轻量级锁 → 偏向锁 → 重量级锁"
+        },
+        {
+          "key": "B",
+          "text": "无锁 → 偏向锁 → 轻量级锁 → 重量级锁"
+        },
+        {
+          "key": "C",
+          "text": "无锁 → 重量级锁 → 轻量级锁 → 偏向锁"
+        },
+        {
+          "key": "D",
+          "text": "偏向锁 → 轻量级锁 → 无锁 → 重量级锁"
+        }
+      ],
+      "answer": "B",
+      "analysis": "HotSpot 的锁升级路径为：无锁 → 偏向锁（适用于始终由同一线程加锁的场景）→ 轻量级锁（出现第二个线程竞争时）→ 重量级锁（竞争加剧时依赖操作系统互斥量）。锁只能升级不能降级。\n\n**逐项辨析**\n- **A**：错误。偏向锁在轻量级锁之前。\n- **C**：错误。重量级锁是最终状态，不会回退到轻量级锁。\n- **D**：错误。锁不会降级，也不存在从偏向锁回到无锁的路径。",
+      "keyPoints": [
+        "synchronized实现原理",
+        "教材依据：第13章 线程安全与锁优化",
+        "无锁 → 偏向锁 → 轻量级锁 → 重量级锁"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-002",
+      "title": "下列属于 HotSpot 锁优化技术的有？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "锁优化技术",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "锁优化技术"
+      ],
+      "question": "下列属于 HotSpot 锁优化技术的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "自旋锁与自适应自旋：让线程忙等而不是阻塞，并按历史成功率动态调整自旋次数"
+        },
+        {
+          "key": "B",
+          "text": "锁消除：基于逃逸分析去掉不可能被其他线程访问对象的锁"
+        },
+        {
+          "key": "C",
+          "text": "锁粗化：把连续多次加解锁合并为一次"
+        },
+        {
+          "key": "D",
+          "text": "轻量级锁：通过 CAS 把对象头 Mark Word 替换为指向栈中锁记录的指针"
+        },
+        {
+          "key": "E",
+          "text": "锁降级：竞争消失后把重量级锁降回偏向锁"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "HotSpot 的锁优化包括自旋锁、自适应自旋、锁消除、锁粗化、轻量级锁与偏向锁。锁升级只升不降，不存在「锁降级」这一优化。\n\n**逐项辨析**\n- **E**：错误。锁只能升级不能降级，这是 HotSpot 锁优化的重要前提。",
+      "keyPoints": [
+        "锁优化技术",
+        "教材依据：第13章 线程安全与锁优化",
+        "自旋锁与自适应自旋：让线程忙等而不是阻塞，并按历史成功率动态调整自旋次数",
+        "锁消除：基于逃逸分析去掉不可能被其他线程访问对象的锁",
+        "锁粗化：把连续多次加解锁合并为一次",
+        "轻量级锁：通过 CAS 把对象头 Mark Word 替换为指向栈中锁记录的指针"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-004",
+      "title": "使用 CAS 更新一个「指向链表的引用」时，若值从 A 变为 B 又变回 A，CAS 会误判为未被修改。这一问题与解决方案分别是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "CAS与ABA问题",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "CAS与ABA问题"
+      ],
+      "question": "使用 CAS 更新一个「指向链表的引用」时，若值从 A 变为 B 又变回 A，CAS 会误判为未被修改。这一问题与解决方案分别是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ABA 问题；可使用 AtomicStampedReference 携带版本号或 AtomicMarkableReference 携带标记位"
+        },
+        {
+          "key": "B",
+          "text": "死锁问题；可使用 synchronized 替代 CAS"
+        },
+        {
+          "key": "C",
+          "text": "可见性问题；可使用 volatile 修饰变量"
+        },
+        {
+          "key": "D",
+          "text": "有序性问题；可插入内存屏障解决"
+        }
+      ],
+      "answer": "A",
+      "analysis": "ABA 问题指变量值经历了 A→B→A 的变化，CAS 只比较当前值与预期值，无法感知中间变化，可能导致基于旧状态的错误更新。解决方案是引入版本号（AtomicStampedReference）或布尔标记（AtomicMarkableReference），让 CAS 同时校验版本。\n\n**逐项辨析**\n- **B**：错误。这是 ABA 问题，不是死锁；用锁替代 CAS 只是规避而非解决。\n- **C**：错误。ABA 与可见性无关，CAS 本身已保证原子性。\n- **D**：错误。ABA 不是重排序导致的有序性问题。",
+      "keyPoints": [
+        "CAS与ABA问题",
+        "教材依据：第13章 线程安全与锁优化",
+        "ABA 问题；可使用 AtomicStampedReference 携带版本号或 AtomicMarkableRe..."
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-009",
+      "title": "下列有关线程安全的实现方法的说法，哪一项是正确的？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "线程安全的实现方法",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "线程安全的实现方法"
+      ],
+      "question": "下列有关线程安全的实现方法的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ThreadLocal 属于互斥同步方案"
+        },
+        {
+          "key": "B",
+          "text": "互斥同步一定比非阻塞同步性能更好"
+        },
+        {
+          "key": "C",
+          "text": "synchronized 是可中断锁"
+        },
+        {
+          "key": "D",
+          "text": "无同步方案包括可重入代码与线程本地存储"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。无同步方案。其余选项与《深入理解Java虚拟机（第3版）》第13章 线程安全与锁优化 · 13.2的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：属于无同步方案\n- **B**：错误表述：取决于竞争程度\n- **C**：错误表述：不可中断\n- **D**：正确表述：无同步方案",
+      "keyPoints": [
+        "线程安全的实现方法",
+        "教材依据：第13章 线程安全与锁优化 · 13.2",
+        "无同步方案包括可重入代码与线程本地存储"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-016",
+      "title": "下列关于线程安全的实现方法的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "线程安全的实现方法",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "线程安全的实现方法"
+      ],
+      "question": "下列关于线程安全的实现方法的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "非阻塞同步常使用 CAS 指令实现"
+        },
+        {
+          "key": "B",
+          "text": "ReentrantLock 不支持公平锁"
+        },
+        {
+          "key": "C",
+          "text": "CAS 操作一定需要加锁才能完成"
+        },
+        {
+          "key": "D",
+          "text": "synchronized 是一种块结构的互斥同步手段"
+        },
+        {
+          "key": "E",
+          "text": "ReentrantLock 相比 synchronized 增加了可中断锁与公平锁等特性"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。非阻塞同步；synchronized 定位；ReentrantLock 特性。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：非阻塞同步\n- **B**：错误表述：支持公平锁\n- **C**：错误表述：是无锁操作\n- **D**：正确表述：synchronized 定位\n- **E**：正确表述：ReentrantLock 特性",
+      "keyPoints": [
+        "线程安全的实现方法",
+        "教材依据：第13章 线程安全与锁优化 · 13.2",
+        "非阻塞同步常使用 CAS 指令实现",
+        "synchronized 是一种块结构的互斥同步手段",
+        "ReentrantLock 相比 synchronized 增加了可中断锁与公平锁等特性"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-031",
+      "title": "下列关于synchronized实现原理的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "synchronized实现原理",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "synchronized实现原理"
+      ],
+      "question": "下列关于synchronized实现原理的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "持有锁的线程释放锁之前，其他线程无法获得该锁"
+        },
+        {
+          "key": "B",
+          "text": "synchronized 修饰静态方法时锁住的是当前实例对象"
+        },
+        {
+          "key": "C",
+          "text": "synchronized 会导致线程响应中断并释放锁"
+        },
+        {
+          "key": "D",
+          "text": "synchronized 修饰的方法通过 ACC_SYNCHRONIZED 标志实现同步"
+        },
+        {
+          "key": "E",
+          "text": "synchronized 是可重入锁，同一线程可重复进入同一锁"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。互斥性；方法同步实现；可重入性。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：互斥性\n- **B**：错误表述：锁住 Class 对象\n- **C**：错误表述：不可中断\n- **D**：正确表述：方法同步实现\n- **E**：正确表述：可重入性",
+      "keyPoints": [
+        "synchronized实现原理",
+        "教材依据：第13章 线程安全与锁优化 · 13.2.2",
+        "持有锁的线程释放锁之前，其他线程无法获得该锁",
+        "synchronized 修饰的方法通过 ACC_SYNCHRONIZED 标志实现同步",
+        "synchronized 是可重入锁，同一线程可重复进入同一锁"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-061",
+      "title": "下列关于CAS与ABA问题的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "CAS与ABA问题",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "CAS与ABA问题"
+      ],
+      "question": "下列关于CAS与ABA问题的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "AtomicInteger 等原子类基于 CAS 实现"
+        },
+        {
+          "key": "B",
+          "text": "AtomicInteger 基于 synchronized 实现"
+        },
+        {
+          "key": "C",
+          "text": "CAS 属于悲观锁思想"
+        },
+        {
+          "key": "D",
+          "text": "CAS 在 Java 中通过 Unsafe 类与/sun.misc 相关方法实现"
+        },
+        {
+          "key": "E",
+          "text": "CAS 存在 ABA 问题，可通过版本号或 AtomicStampedReference 解决"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。原子类实现；Java CAS 实现；ABA 问题与解决。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：原子类实现\n- **B**：错误表述：基于 CAS\n- **C**：错误表述：属于乐观锁\n- **D**：正确表述：Java CAS 实现\n- **E**：正确表述：ABA 问题与解决",
+      "keyPoints": [
+        "CAS与ABA问题",
+        "教材依据：第13章 线程安全与锁优化 · 13.2.2",
+        "AtomicInteger 等原子类基于 CAS 实现",
+        "CAS 在 Java 中通过 Unsafe 类与/sun.misc 相关方法实现",
+        "CAS 存在 ABA 问题，可通过版本号或 AtomicStampedReference 解决"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-069",
+      "title": "下列有关偏向锁与轻量级锁原理的说法，哪一项是正确的？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "偏向锁与轻量级锁原理",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "偏向锁与轻量级锁原理"
+      ],
+      "question": "下列有关偏向锁与轻量级锁原理的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mark Word 中不记录对象的分代年龄"
+        },
+        {
+          "key": "B",
+          "text": "锁状态可以从重量级锁降级回偏向锁"
+        },
+        {
+          "key": "C",
+          "text": "偏向锁适用于多线程高并发竞争的场景"
+        },
+        {
+          "key": "D",
+          "text": "Java 15 起偏向锁默认关闭并在后续版本被移除"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。偏向锁演进。其余选项与《深入理解Java虚拟机（第3版）》第13章 线程安全与锁优化 · 13.3.4、13.3.5的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：记录了分代年龄\n- **B**：错误表述：升级单向不可逆\n- **C**：错误表述：适合单线程重复进入\n- **D**：正确表述：偏向锁演进",
+      "keyPoints": [
+        "偏向锁与轻量级锁原理",
+        "教材依据：第13章 线程安全与锁优化 · 13.3.4、13.3.5",
+        "Java 15 起偏向锁默认关闭并在后续版本被移除"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-076",
+      "title": "下列关于偏向锁与轻量级锁原理的描述，正确的有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "偏向锁与轻量级锁原理",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "偏向锁与轻量级锁原理"
+      ],
+      "question": "下列关于偏向锁与轻量级锁原理的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "偏向锁的撤销需要等待全局安全点"
+        },
+        {
+          "key": "B",
+          "text": "轻量级锁一定会升级为重量级锁"
+        },
+        {
+          "key": "C",
+          "text": "偏向锁的撤销可以在任意时刻立即完成"
+        },
+        {
+          "key": "D",
+          "text": "偏向锁在对象头中记录持有锁的线程 ID"
+        },
+        {
+          "key": "E",
+          "text": "轻量级锁通过 CAS 更新 Mark Word 与锁记录实现"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。偏向锁撤销；偏向锁实现；轻量级锁实现。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：偏向锁撤销\n- **B**：错误表述：无竞争时不会\n- **C**：错误表述：需等待安全点\n- **D**：正确表述：偏向锁实现\n- **E**：正确表述：轻量级锁实现",
+      "keyPoints": [
+        "偏向锁与轻量级锁原理",
+        "教材依据：第13章 线程安全与锁优化 · 13.3.4、13.3.5",
+        "偏向锁的撤销需要等待全局安全点",
+        "偏向锁在对象头中记录持有锁的线程 ID",
+        "轻量级锁通过 CAS 更新 Mark Word 与锁记录实现"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch13-080",
+      "title": "一个同步块内只有简单的赋值操作且执行时间极短，锁竞争偶发。HotSpot 为降低加锁开销最可能采用的优化组合是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "锁优化技术",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "锁优化技术"
+      ],
+      "question": "一个同步块内只有简单的赋值操作且执行时间极短，锁竞争偶发。HotSpot 为降低加锁开销最可能采用的优化组合是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "直接进入重量级锁，不做任何优化"
+        },
+        {
+          "key": "B",
+          "text": "通过偏向锁与轻量级锁减少互斥开销，必要时再升级为重量级锁"
+        },
+        {
+          "key": "C",
+          "text": "把所有锁都消除，完全不做同步"
+        },
+        {
+          "key": "D",
+          "text": "把锁粗化为覆盖整个方法甚至整个对象生命周期"
+        }
+      ],
+      "answer": "B",
+      "analysis": "HotSpot 的锁优化会按无锁→偏向锁→轻量级锁→重量级锁的方向升级。对竞争少、持有时间短的锁，偏向锁与轻量级锁可避免重量级互斥；只有竞争加剧时才升级。锁消除需满足逃逸分析条件，锁粗化针对连续多次加锁。\n\n**逐项辨析**\n- **A**：HotSpot 会先尝试低开销的锁实现。\n- **C**：只有证明无共享竞争时才会锁消除。\n- **D**：锁粗化有特定适用场景，不是默认做法。",
+      "keyPoints": [
+        "锁优化技术",
+        "教材依据：第13章 线程安全与锁优化 · 13.3",
+        "通过偏向锁与轻量级锁减少互斥开销，必要时再升级为重量级锁"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

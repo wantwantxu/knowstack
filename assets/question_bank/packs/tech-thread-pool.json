@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-thread-pool",
+  "name": "线程池进阶专项",
+  "module": "tech",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-thread-pool-001",
+      "title": "ThreadPoolExecutor 的 execute 与 submit 有什么区别？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "execute 与 submit",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "execute 与 submit"
+      ],
+      "question": "比较两个提交任务的方法在异常与返回值上的差异。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- `execute(Runnable)`：无返回值；任务抛出未捕获异常时，工作线程会退出，线程池补充新线程，异常打印到控制台。\n- `submit(Callable/Runnable)`：返回 `Future`，可 `get()` 获取结果；任务异常被包装进 Future，只有调用 `get()` 时才以 `ExecutionException` 抛出，不调用则异常被“吞掉”。\n- 需要感知任务失败时优先 submit + get（或 FutureTask）；只关心执行且不关心结果时可用 execute。\n- 通过重写 `afterExecute` 或自定义 `UncaughtExceptionHandler` 可统一收集 execute 的异常。",
+      "analysis": "“submit 吞异常”是生产事故高频考点。",
+      "keyPoints": [
+        "execute",
+        "submit",
+        "Future",
+        "ExecutionException"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-002",
+      "title": "当线程池队列已满且线程数达到 maximumPoolSize 时，默认拒绝策略是？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "拒绝策略",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "拒绝策略"
+      ],
+      "question": "ThreadPoolExecutor 默认的拒绝策略是哪一个？",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "CallerRunsPolicy"
+        },
+        {
+          "key": "B",
+          "text": "AbortPolicy"
+        },
+        {
+          "key": "C",
+          "text": "DiscardPolicy"
+        },
+        {
+          "key": "D",
+          "text": "DiscardOldestPolicy"
+        }
+      ],
+      "answer": "B",
+      "analysis": "默认使用 AbortPolicy，直接抛出 RejectedExecutionException。CallerRunsPolicy 让提交任务的线程自己执行（天然背压）；DiscardPolicy 静默丢弃；DiscardOldestPolicy 丢弃队列中最老的任务后重试。",
+      "keyPoints": [
+        "AbortPolicy",
+        "CallerRunsPolicy",
+        "背压"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-003",
+      "title": "线程池中常用阻塞队列有哪些？各自对线程创建的影响是什么？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "队列选型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "队列选型"
+      ],
+      "question": "说明不同 BlockingQueue 与 corePoolSize/maxPoolSize 的互动。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- `ArrayBlockingQueue`：有界数组队列，容量固定，最常用，便于控制风险。\n- `LinkedBlockingQueue`：默认无界（Integer.MAX_VALUE），**任务持续入队会导致 maximumPoolSize 失效**，可能 OOM；建议指定容量。Executors.newFixedThreadPool 使用的就是无界 LinkedBlockingQueue。\n- `SynchronousQueue`：不存储元素，每个 put 必须等待 take，任务直接交给线程，因此来一个任务就可能创建线程直到 maxPoolSize；newCachedThreadPool 使用它。\n- `PriorityBlockingQueue`：无界优先级队列，按优先级执行，同样有 OOM 风险。\n- `DelayedWorkQueue`：延时队列，用于 ScheduledThreadPoolExecutor。\n\n**执行流程**：core 线程未满→创建 core 线程；否则入队；队列满且线程数 < max→创建非 core 线程；再满则触发拒绝策略。",
+      "analysis": "要讲清“无界队列让 maxPoolSize 失效”这一关键结论。",
+      "keyPoints": [
+        "ArrayBlockingQueue",
+        "LinkedBlockingQueue",
+        "SynchronousQueue",
+        "执行流程"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-004",
+      "title": "CPU 密集与 IO 密集任务的线程池大小如何估算？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "线程池 sizing",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "线程池 sizing"
+      ],
+      "question": "给出两类任务线程数的经验公式与理由。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- **CPU 密集型**（加密、压缩、计算）：线程数 ≈ CPU 核数 或 核数 + 1。线程过多只会增加上下文切换，不会提升 CPU 利用率。\n- **IO 密集型**（网络请求、数据库访问、文件 IO）：线程数 ≈ CPU 核数 × (1 + IO 等待时间 / CPU 计算时间)。例如等待占 90%，则系数约 10，4 核约 40 线程。也可先用 `Ncpu * 2` 起步压测调整。\n- 通用经验：`线程数 = Ncpu * Ucpu * (1 + W/C)`，其中 Ucpu 为期望 CPU 利用率（0~1）。\n- 注意线程数还受下游（数据库连接池、限流、文件句柄）约束，避免“线程等连接”造成堆积。",
+      "analysis": "最好能说出 W/C 公式，并指出连接池容量应与线程数匹配。",
+      "keyPoints": [
+        "CPU 密集",
+        "IO 密集",
+        "W/C",
+        "上下文切换"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-005",
+      "title": "ThreadPoolExecutor 的生命周期状态如何流转？shutdown 与 shutdownNow 有何区别？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "线程池状态",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "线程池状态"
+      ],
+      "question": "说明 RUNNING/SHUTDOWN/STOP/TIDYING/TERMINATED 与关闭方法差异。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "**状态流转**：RUNNING（接收新任务、处理队列任务）→ SHUTDOWN（不接收新任务，但处理队列任务）→ STOP（不接收新任务、不处理队列任务、中断进行中任务）→ TIDYING（所有任务结束，workCount=0）→ TERMINATED（terminated() 执行完）。\n\n- `shutdown()`：平滑关闭，已提交任务继续执行，队列任务处理完再关闭，不中断正在运行的任务。\n- `shutdownNow()`：立即关闭，尝试中断正在执行的任务，返回队列中未执行的任务列表。\n- `awaitTermination(timeout)` 常配合 shutdown 使用，等待关闭完成。",
+      "analysis": "区别要落在“是否处理队列任务”和“是否中断在跑的任务”两点。",
+      "keyPoints": [
+        "RUNNING",
+        "SHUTDOWN",
+        "STOP",
+        "shutdownNow"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-006",
+      "title": "线程池中任务抛异常会导致什么后果？如何统一捕获？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "异常处理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "异常处理"
+      ],
+      "question": "描述工作线程异常逃逸的影响与捕获方案。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- `execute` 提交的任务抛出未捕获异常：该工作线程会终止退出，线程池检测到 worker 数不足后补充新线程；异常堆栈默认输出到控制台。\n- `submit` 提交的任务异常被存进 Future，不调用 get() 就“消失”。\n- **统一捕获方案**：\n  1. 自定义 ThreadFactory，给线程设置 `UncaughtExceptionHandler`（对 execute 有效）；\n  2. 重写 `afterExecute(Runnable r, Throwable t)`（execute 场景 t 非空；submit 的异常在 FutureTask 内部，需特殊处理）；\n  3. 任务内部 try-catch 兜底并记录日志（最可靠）；\n  4. 对 submit 的 Future 统一注册回调或在 get() 处捕获 ExecutionException。",
+      "analysis": "面试常结合“为什么线上线程池 silently 丢任务”追问。",
+      "keyPoints": [
+        "UncaughtExceptionHandler",
+        "afterExecute",
+        "ExecutionException",
+        "兜底"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-007",
+      "title": "为什么阿里巴巴规约不建议使用 Executors 创建线程池？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "Executors 风险",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "Executors 风险"
+      ],
+      "question": "选择所有正确的理由。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "newFixedThreadPool 使用无界队列，可能堆积导致 OOM"
+        },
+        {
+          "key": "B",
+          "text": "newCachedThreadPool 最大线程数近似无限，可能创建大量线程"
+        },
+        {
+          "key": "C",
+          "text": "Executors 返回的线程池不支持异步执行"
+        },
+        {
+          "key": "D",
+          "text": "显式使用 ThreadPoolExecutor 便于明确队列容量与拒绝策略"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "analysis": "C 错误：Executors 创建的线程池当然支持异步执行。风险在于隐藏的默认参数：无界队列与近乎无限线程数，且不易自定义拒绝策略与监控，因此推荐显式构造 ThreadPoolExecutor。",
+      "keyPoints": [
+        "newFixedThreadPool",
+        "newCachedThreadPool",
+        "OOM",
+        "显式配置"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-008",
+      "title": "线程池中使用 ThreadLocal 为什么容易发生内存泄漏？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "ThreadLocal 泄漏",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "ThreadLocal 泄漏"
+      ],
+      "question": "说明 ThreadLocalMap 弱引用与线程复用的关系。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- ThreadLocalMap 的 key 是 ThreadLocal 的**弱引用**，value 是强引用。\n- 当 ThreadLocal 变量不再被外部强引用时，key 被 GC 回收变为 null，但 value 仍被 Entry 强引用，若线程长期存活（线程池核心线程不会销毁），value 永远无法回收 → 内存泄漏。\n- 线程池复用线程，一个任务放入的 ThreadLocal 若不清理，会被后续任务看到，造成**数据串用**。\n- **正确做法**：使用完在 finally 中调用 `threadLocal.remove()`；尽量用 static final 修饰 ThreadLocal；不要在线程池中存放大对象。",
+      "analysis": "要能画出“弱引用 key + 强引用 value + 长生命周期线程”的因果链。",
+      "keyPoints": [
+        "弱引用",
+        "ThreadLocalMap",
+        "remove",
+        "线程复用"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-009",
+      "title": "ForkJoinPool 的工作窃取机制是什么？适合什么场景？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "ForkJoinPool",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "ForkJoinPool"
+      ],
+      "question": "说明 work-stealing 原理与适用任务类型。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- 每个工作线程维护一个**双端队列（Deque）**：自己 fork 出的子任务从队尾 push/pop（LIFO），而其他线程窃取时从队头 take（FIFO），减少竞争。\n- 线程空闲时主动从其他线程队列头“窃取”任务执行，保持 CPU 利用率。\n- 适合**可拆分的分治任务**（递归、排序、矩阵计算、并行流），`parallelStream` 默认使用公共 ForkJoinPool（commonPool，并行度 = CPU 核数 - 1）。\n- 不适合阻塞型 IO 任务：线程阻塞会降低窃取效率；Java 19+ 的虚拟线程更适合高并发 IO。",
+      "analysis": "注意“自己的任务 LIFO、窃取别人的 FIFO”这一细节。",
+      "keyPoints": [
+        "工作窃取",
+        "双端队列",
+        "分治",
+        "parallelStream"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-010",
+      "title": "CompletableFuture 相比 Future 有哪些优势？异常处理如何做？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "CompletableFuture",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "常用API",
+        "CompletableFuture"
+      ],
+      "question": "说明 CompletableFuture 的异步编排能力。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "- `Future` 只能阻塞 get() 拿结果，无法回调；`CompletableFuture` 实现 CompletionStage，支持 `thenApply/thenAccept/thenCompose/thenCombine/allOf/anyOf` 等链式编排。\n- 可指定线程池执行（`thenApplyAsync(fn, executor)`），避免默认使用 ForkJoinPool.commonPool。\n- 异常处理：`exceptionally(fn)` 提供降级值；`handle((v, ex) -> ...)` 无论成功失败都处理；`whenComplete` 只做副作用不改变结果。\n- 注意：`allOf().get()` 不会自动丢弃已完成 Future 的结果，需手动遍历；异常不处理会被静默包装在 CompletionException 中。",
+      "analysis": "常追问“allOf 中有任务失败会怎样”——join 抛 CompletionException。",
+      "keyPoints": [
+        "CompletionStage",
+        "异步编排",
+        "exceptionally",
+        "allOf"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-011",
+      "title": "设置 allowCoreThreadTimeOut(true) 后，核心线程在空闲时也会被回收。",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "allowCoreThreadTimeOut",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "allowCoreThreadTimeOut"
+      ],
+      "question": "判断该说法是否正确。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确"
+        },
+        {
+          "key": "B",
+          "text": "错误"
+        }
+      ],
+      "answer": "A",
+      "analysis": "默认情况下核心线程即使空闲也不会被销毁（keepAliveTime 只对非核心线程生效）。调用 `allowCoreThreadTimeOut(true)` 后，核心线程在超过 keepAliveTime 仍无任务时会被回收，适合流量波动大、希望释放资源的场景（该值为 true 时 keepAliveTime 必须大于 0）。",
+      "keyPoints": [
+        "allowCoreThreadTimeOut",
+        "keepAliveTime",
+        "核心线程"
+      ]
+    },
+    {
+      "id": "tech-thread-pool-012",
+      "title": "生产环境应如何监控线程池？关键指标有哪些？",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "线程池监控",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "常用API",
+        "线程池监控"
+      ],
+      "question": "列举线程池监控指标与告警思路。",
+      "sourceName": "KnowStack 原创（依据 JDK/中间件官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 ThreadPoolExecutor/ForkJoinPool",
+      "reviewStatus": "pending",
+      "answer": "**关键指标**：\n- `getPoolSize()` 当前线程数、`getCorePoolSize()` / `getMaximumPoolSize()`；\n- `getActiveCount()` 活跃线程数（近似值）、`getQueue().size()` 队列积压量；\n- `getCompletedTaskCount()` 已完成任务数、`getTaskCount()` 总任务数；\n- 拒绝次数（自定义 RejectedExecutionHandler 计数）、任务执行耗时（afterExecute 统计）。\n\n**告警思路**：队列持续接近容量、active/poolSize 长期接近 1、拒绝次数 > 0、任务 P99 耗时突增、等待获取下游连接超时增多。\n\n**实践**：把指标接入 Micrometer/Prometheus，按线程池名称打标签；给线程设置有意义的名称（自定义 ThreadFactory）便于 jstack 定位。",
+      "analysis": "能说出“队列积压 + 拒绝次数 + 活跃比”三个核心指标即可。",
+      "keyPoints": [
+        "getActiveCount",
+        "queue size",
+        "拒绝次数",
+        "Micrometer"
+      ]
+    }
+  ]
+}

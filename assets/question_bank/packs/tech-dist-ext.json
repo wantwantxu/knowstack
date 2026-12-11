@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-dist-ext",
+  "name": "分布式与系统设计（进阶）",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-dist-ext-001",
+      "title": "CAP 定理是什么？如何理解三选二",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-theory",
+      "knowledgePoint": "CAP定理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "CAP定理"
+      ],
+      "question": "CAP 定理是什么？如何理解三选二",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**CAP 定理**：分布式系统中，一致性（C）、可用性（A）、分区容错性（P）**三者不可同时满足**，最多满足两个。\n\n- **C（Consistency）一致性**：所有节点同一时刻看到相同的数据（强一致）。\n- **A（Availability）可用性**：每个请求都能收到响应（不保证最新数据）。\n- **P（Partition tolerance）分区容错性**：网络分区（节点间通信中断）时系统仍能运行。\n\n**为什么三选二**：分布式系统**必须容忍分区（P）**（网络故障客观存在），所以实际是在 **CP 和 AP 之间取舍**：\n- **CP**：保证一致性，分区时拒绝服务（如 Zookeeper、HBase、Redis Cluster 的某些场景）。\n- **AP**：保证可用性，分区时返回可能过期的数据（如 Cassandra、Eureka）。\n\n**注意**：CAP 的 C 是**强一致性**；放弃 C 不等于完全不一致，而是接受最终一致。CAP 描述的是**读写单个数据**的取舍，不是整个系统。",
+      "analysis": "CAP 必考。核心：P是必然，实际是CP vs AP取舍。要纠正\"三选二\"的通俗误解——分布式必须选P。",
+      "keyPoints": [
+        "C一致性/A可用性/P分区容错",
+        "分布式必选P",
+        "CP vs AP取舍",
+        "放弃强一致≠不一致"
+      ],
+      "interviewAnswer": "**一句话回答**：CAP 定理**：分布式系统中，一致性（C）、可用性（A）、分区容错性（P）**三者不可同时满足**，最多满足两个。\n\n**展开要点**：\n1. C一致性/A可用性/P分区容错\n2. 分布式必选P\n3. CP vs AP取舍\n4. 放弃强一致≠不一致\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-002",
+      "title": "BASE 理论是什么？与 ACID 的区别",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-theory",
+      "knowledgePoint": "BASE理论",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "BASE理论"
+      ],
+      "question": "BASE 理论是什么？与 ACID 的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**BASE**：Basically Available（基本可用）、Soft state（软状态）、Eventually consistent（最终一致性）。是对 CAP 中 AP 的延伸，牺牲强一致换取可用性。\n\n- **基本可用**：故障时允许损失部分可用性（响应时间变长、部分功能降级）。\n- **软状态**：数据存在中间状态，允许不同副本间数据同步有延迟。\n- **最终一致性**：不要求实时一致，但经过一段时间后所有副本最终一致。\n\n**与 ACID（传统事务）对比**：\n- ACID：原子性、一致性、隔离性、持久性——追求**强一致**，适合传统数据库事务。\n- BASE：追求**最终一致**，适合分布式/高并发场景。\n\n**最终一致性变体**：因果一致、读己之所写、会话一致、单调读等。\n\n**应用**：电商下单（订单创建成功，库存异步扣减）、社交动态、DNS。",
+      "analysis": "BASE 三要素要记住，核心是\"牺牲强一致换可用、接受中间状态、最终一致\"。与ACID对比是常见追问。",
+      "keyPoints": [
+        "基本可用/软状态/最终一致",
+        "AP的延伸",
+        "对比ACID强一致",
+        "最终一致变体"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-003",
+      "title": "强一致、弱一致、最终一致的区别",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-theory",
+      "knowledgePoint": "一致性模型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "一致性模型"
+      ],
+      "question": "强一致、弱一致、最终一致的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**强一致性（线性一致）**：写操作完成后，任何后续读都能读到最新值，如同操作单个副本。用户体验最好，但分布式下代价高（需协调多数节点、延迟高）。\n\n**弱一致性**：写完后不保证立即读到最新值，也不保证何时达到一致。\n\n**最终一致性**：写完后**不保证立即**读到最新，但**经过一段时间后**最终会一致（弱一致的特例，有明确\"最终\"承诺）。最广泛使用。\n\n**中间的一致性模型**（从强到弱）：线性一致 > 顺序一致 > 因果一致 > 读己之所写/单调读 > 最终一致。\n\n**因果一致**：有因果关系的操作保序，无因果的可并发。\n\n**实现手段**：读写多数派（Quorum，W+R>N）、版本向量、向量时钟、Gossip 协议、反熵。",
+      "analysis": "要区分强/弱/最终一致，并了解最终一致的内部细分（因果、读己之所写等）。Quorum机制 W+R>N 是常见考点。",
+      "keyPoints": [
+        "强一致立即读最新",
+        "最终一致一段时间后一致",
+        "因果/读己之所写等",
+        "Quorum W+R>N"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-004",
+      "title": "雪花算法（Snowflake）的原理及优缺点",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-id-lock",
+      "knowledgePoint": "雪花算法",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "雪花算法"
+      ],
+      "question": "雪花算法（Snowflake）的原理及优缺点",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**Snowflake**：Twitter 开源的**分布式全局唯一 ID**生成算法，生成一个 **64 bit 的 long**：\n\n```\n| 1bit符号位 | 41bit时间戳(毫秒) | 10bit机器ID | 12bit序列号 |\n```\n- **41 bit 时间戳**：当前时间 - 起始时间（可用约 69 年）。\n- **10 bit 机器 ID**：区分节点（5bit datacenter + 5bit worker，最多 1024 节点）。\n- **12 bit 序列号**：同一毫秒内同一机器的自增序号（每毫秒每节点 4096 个 ID）。\n\n**特点**：本地生成、无 DB 依赖、高性能、ID **大致按时间递增**（有利于数据库索引）。\n\n**缺点**：\n- **时钟回拨**：机器时钟倒退可能生成重复 ID —— 需处理（等待、抛异常、借位序列号）。\n- 依赖机器 ID 分配（需协调避免冲突，常用 ZK/配置中心分配）。\n- 41bit 时间戳有上限（约 69 年）。\n\n**改进**：UidGenerator（百度）、TinyID（滴滴）、Leaf（美团，号段模式+Snowflake）。",
+      "analysis": "Snowflake 是分布式ID必考。要能画出64位结构、说出时钟回拨问题及处理、大致递增利于索引。",
+      "keyPoints": [
+        "64bit时间戳+机器ID+序列号",
+        "本地生成高性能",
+        "大致递增利于索引",
+        "时钟回拨问题"
+      ],
+      "interviewAnswer": "**一句话回答**：Snowflake**：Twitter 开源的**分布式全局唯一 ID**生成算法，生成一个 **64 bit 的 long**：\n\n\n**展开要点**：\n1. 64bit时间戳+机器ID+序列号\n2. 本地生成高性能\n3. 大致递增利于索引\n4. 时钟回拨问题\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-005",
+      "title": "分布式全局唯一 ID 有哪些生成方案",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-id-lock",
+      "knowledgePoint": "全局唯一ID方案",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "全局唯一ID方案"
+      ],
+      "question": "分布式全局唯一 ID 有哪些生成方案",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**方案对比**：\n\n1. **UUID**：本地生成，简单，但**无序、字符串长、占用索引空间大、影响 B+ 树性能**。\n2. **数据库自增 ID**：简单有序，但单点瓶颈、分库分表后需单独发号（如 MySQL 自增 + 步长）。\n3. **Redis INCR**：原子递增、性能好，但依赖 Redis、需考虑持久化。\n4. **雪花算法（Snowflake）**：本地生成、有序、高性能，主流方案；需处理时钟回拨。\n5. **号段模式（Leaf-segment）**：DB 批量分配号段（一次取一批 ID 到内存），减少 DB 压力，支持平滑扩容。\n6. **美团 Leaf / 百度 UidGenerator / 滴滴 TinyID**：成熟的分布式 ID 服务。\n\n**核心要求**：全局唯一、趋势递增（利于 DB 索引）、高性能、高可用、不依赖单点。\n\n**选择**：高并发分布式首选 Snowflake 或号段模式；简单场景 Redis INCR。",
+      "analysis": "要能横向对比各方案优缺点，重点是 UUID(无序) vs 自增(单点) vs Snowflake(主流)。全局ID要求要清楚。",
+      "keyPoints": [
+        "UUID无序占空间",
+        "DB自增单点",
+        "Redis INCR",
+        "Snowflake主流",
+        "号段模式"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-006",
+      "title": "实现分布式锁有哪些方案？各自优劣",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-id-lock",
+      "knowledgePoint": "分布式锁方案对比",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "分布式锁方案对比"
+      ],
+      "question": "实现分布式锁有哪些方案？各自优劣",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**方案对比**：\n\n1. **Redis（SET NX EX + Lua）**：性能高、实现简单，最常用。但主从切换可能丢锁（需 Redlock/Redisson MultiLock 增强），依赖时钟。\n2. **Zookeeper（临时顺序节点）**：创建临时节点 + 序号，最小序号获锁；临时节点会话断开自动删除（**无需担心死锁/过期**），CP 强一致可靠。但性能低于 Redis（写需多数派）。\n3. **etcd（LEASE + txn）**：类似 ZK，基于 Raft，用租约和事务实现，可靠。\n4. **数据库（唯一索引 / 行锁 / 乐观锁）**：实现简单（插入唯一记录抢锁），但性能差、有死锁风险，适合低并发。\n\n**选择**：\n- 追求**性能**、能接受极小概率不一致 → Redis（红锁增强）。\n- 追求**强一致可靠**、锁竞争不极端 → Zookeeper/etcd。\n\n**共同要点**：互斥、防死锁（超时/临时节点）、可重入、高可用、防误删。",
+      "analysis": "分布式锁三大方案 Redis/ZK/DB 对比。核心差异：Redis性能高但主从丢锁，ZK临时节点自动释放更可靠但慢。",
+      "keyPoints": [
+        "Redis高性能主从丢锁",
+        "ZK临时顺序节点自动释放",
+        "etcd租约",
+        "DB简单但性能差"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-007",
+      "title": "什么是分布式事务？有哪些解决方案",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-transaction",
+      "knowledgePoint": "分布式事务",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "分布式事务"
+      ],
+      "question": "什么是分布式事务？有哪些解决方案",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**分布式事务**：一个业务操作跨多个服务/数据库，要保证所有节点要么全成功要么全回滚（如订单+S库存+支付）。本地 ACID 事务无法跨服务。\n\n**解决方案**：\n\n1. **2PC（两阶段提交）**：Prepare（预提交）+ Commit/Rollback。协调者统一调度。缺点：同步阻塞、协调者单点、数据不一致风险（第二阶段部分失败）。\n2. **3PC（三阶段提交）**：加 CanCommit 阶段 + 超时机制，减少阻塞，但更复杂。\n3. **TCC（Try-Confirm-Cancel）**：业务层面补偿。Try 预留资源，Confirm 确认，Cancel 回滚。侵入业务，需写三个方法。适合强一致要求高的核心场景。\n4. **SAGA**：长事务拆成多个本地事务，每个配一个补偿事务，失败时逆向补偿。适合长流程。\n5. **可靠消息最终一致（事务消息）**：RocketMQ 半消息 + 本地事务 + 回查，异步保证最终一致。常用。\n6. **最大努力通知**：多次重试通知，适合对一致性要求低的场景。\n\n**取舍**：强一致（2PC/TCC）性能低、复杂；最终一致（消息/SAGA）性能好但接受中间状态。",
+      "analysis": "分布式事务方案要能横向列举并说出取舍。核心：2PC/TCC/SAGA/可靠消息最终一致，强一致vs最终一致。",
+      "keyPoints": [
+        "2PC两阶段",
+        "TCC补偿",
+        "SAGA长事务",
+        "可靠消息最终一致",
+        "强一致vs最终一致"
+      ],
+      "interviewAnswer": "**一句话回答**：分布式事务**：一个业务操作跨多个服务/数据库，要保证所有节点要么全成功要么全回滚（如订单+S库存+支付）。\n\n**展开要点**：\n1. 2PC两阶段\n2. TCC补偿\n3. SAGA长事务\n4. 可靠消息最终一致\n5. 强一致vs最终一致\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-008",
+      "title": "什么是幂等性？如何保证接口幂等",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-transaction",
+      "knowledgePoint": "幂等性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "幂等性"
+      ],
+      "question": "什么是幂等性？如何保证接口幂等",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**幂等性**：同一个操作**重复执行多次**与执行一次的效果相同（如支付接口重复调用不能扣两次钱）。\n\n**为什么需要**：网络重试、MQ 重复消费、用户重复点击、超时补偿都会导致请求重复。\n\n**保证方案**：\n1. **唯一请求号/幂等 Key**：客户端生成全局唯一号（token），服务端用 Redis `SETNX` 或数据库唯一索引去重，重复请求直接返回首次结果。\n2. **Token 机制**：先获取 token，提交时校验并删除 token（原子），防重复提交。\n3. **数据库唯一索引**：利用唯一键约束（如订单号唯一），重复插入失败。\n4. **状态机/CAS**：`UPDATE ... WHERE status=旧状态`，只有状态匹配才更新（乐观锁）。\n5. **乐观锁（version 字段）**：`UPDATE ... WHERE version=旧版本`，更新时版本号+1。\n6. **分布式锁**：同一业务 key 加锁，串行处理。\n\n**区分**：查询天然幂等；删除多次效果相同（幂等）；**更新需小心**（如 `set count=count+1` 非幂等，`set count=1` 幂等）。",
+      "analysis": "幂等是高频。核心：幂等Key去重+唯一索引+状态机CAS+乐观锁。要能区分哪些操作天然幂等。",
+      "keyPoints": [
+        "重复执行效果相同",
+        "幂等Key/SETNX",
+        "唯一索引",
+        "状态机CAS/乐观锁",
+        "增量更新非幂等"
+      ],
+      "interviewAnswer": "**一句话回答**：幂等性**：同一个操作**重复执行多次**与执行一次的效果相同（如支付接口重复调用不能扣两次钱）。\n\n**展开要点**：\n1. 重复执行效果相同\n2. 幂等Key/SETNX\n3. 唯一索引\n4. 状态机CAS/乐观锁\n5. 增量更新非幂等\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-009",
+      "title": "关于 TCC 和 SAGA 分布式事务模式，下列说法错误的是",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-transaction",
+      "knowledgePoint": "TCC与SAGA",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "TCC与SAGA"
+      ],
+      "question": "关于 TCC 和 SAGA 分布式事务模式，下列说法错误的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "TCC 分为 Try、Confirm、Cancel 三个阶段"
+        },
+        {
+          "key": "B",
+          "text": "TCC 对业务有侵入，需要编写补偿逻辑"
+        },
+        {
+          "key": "C",
+          "text": "SAGA 通过补偿事务回滚已成功的步骤"
+        },
+        {
+          "key": "D",
+          "text": "TCC 的 Try 阶段会真正提交业务数据"
+        }
+      ],
+      "answer": "D",
+      "analysis": "- D 错（本题选错误项）：TCC 的 **Try 阶段只是预留资源**（冻结/预占），**不会真正提交**业务数据；Confirm 才真正提交，Cancel 释放预留。\n- A、B、C 均正确。\n\n**补充**：TCC 是**强一致**补偿方案（业务层 2PC），侵入业务但一致性较好；SAGA 是**最终一致**，把长事务拆成多个本地事务 + 补偿，适合长流程、跨组织场景。",
+      "keyPoints": [
+        "TCC的Try只预留资源",
+        "Confirm提交Cancel回滚",
+        "SAGA补偿事务",
+        "TCC侵入业务"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-010",
+      "title": "常见限流算法有哪些及其特点",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-design",
+      "knowledgePoint": "限流算法",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "限流算法"
+      ],
+      "question": "常见限流算法有哪些及其特点",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**常见限流算法**：\n\n1. **固定窗口计数器**：单位时间计数，超阈值拒绝。简单，但**临界问题**（窗口边界瞬时流量翻倍）。\n2. **滑动窗口计数器**：记录每个请求的精确时间，统计最近 1 秒数量。解决临界问题，但存储成本高。\n3. **漏桶（Leaky Bucket）**：请求像水流入桶，桶以**固定速率**漏出，桶满则拒绝。特点是**恒定速率**输出，平滑流量，但无法应对突发。\n4. **令牌桶（Token Bucket）**：以固定速率往桶放令牌，请求需**取到令牌**才能通过。允许**一定突发**（桶内积压令牌），更灵活，最常用（Guava RateLimiter、Redis+Lua）。\n\n**分布式限流**：Redis + Lua 脚本（原子计数）、Redis Cell 模块。\n\n**限流维度**：QPS、并发数、连接数；按用户/IP/接口限流。\n\n**位置**：网关层（Nginx/Sentinel）、应用层。",
+      "analysis": "四种限流算法必考。核心区别：固定窗口有临界问题、漏桶恒定速率、令牌桶允许突发。分布式用Redis+Lua。",
+      "keyPoints": [
+        "固定窗口临界问题",
+        "滑动窗口精确",
+        "漏桶恒定速率",
+        "令牌桶允许突发最常用",
+        "Redis+Lua分布式限流"
+      ],
+      "interviewAnswer": "**一句话回答**：常见限流算法**：\n\n1. **固定窗口计数器**：单位时间计数，超阈值拒绝。\n\n**展开要点**：\n1. 固定窗口临界问题\n2. 滑动窗口精确\n3. 漏桶恒定速率\n4. 令牌桶允许突发最常用\n5. Redis+Lua分布式限流\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-011",
+      "title": "常见负载均衡算法及策略",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-design",
+      "knowledgePoint": "负载均衡",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "负载均衡"
+      ],
+      "question": "常见负载均衡算法及策略",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**常见算法**：\n- **轮询（Round Robin）**：依次分配，简单；加权轮询按权重分配（考虑机器性能差异）。\n- **随机（Random）**：随机选择；加权随机。\n- **最少连接（Least Connections）**：选当前连接数最少的节点，动态、更均衡。\n- **一致性哈希**：相同请求（按 key）总是路由到同一节点，节点增删时只影响少量请求（缓存场景常用）。\n- **源地址哈希**：按客户端 IP 哈希，保证同一 IP 固定路由（会话保持）。\n- **最快响应**：选响应时间最短的节点。\n\n**层次**：DNS 负载均衡（域名解析）、四层（LVS，传输层 TCP）、七层（Nginx，应用层 HTTP，可基于 URL/Header）。\n\n**健康检查**：自动剔除故障节点，保证流量不打挂掉的实例。\n\n**会话保持**：有状态服务需 sticky session 或把 session 抽到 Redis 无状态化。",
+      "analysis": "负载均衡算法要点：轮询/加权、最少连接、一致性哈希、源地址哈希；四层vs七层；健康检查。",
+      "keyPoints": [
+        "轮询/加权轮询",
+        "最少连接",
+        "一致性哈希缓存友好",
+        "四层LVS七层Nginx",
+        "健康检查"
+      ]
+    },
+    {
+      "id": "tech-dist-ext-012",
+      "title": "设计高并发系统常用的手段有哪些",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-design",
+      "knowledgePoint": "高并发设计",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "高并发设计"
+      ],
+      "question": "设计高并发系统常用的手段有哪些",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**核心手段（分层递进）**：\n\n1. **缓存**：多级缓存（CDN/本地/Redis），缓存热点数据，减少 DB 访问。\n2. **异步化**：MQ 削峰填谷，非核心流程异步处理。\n3. **限流**：令牌桶/漏桶，超出容量拒绝/降级，保护系统。\n4. **降级**：非核心功能关闭（如评论、推荐），保核心交易链路。\n5. **熔断**：下游故障时快速失败，防止雪崩（Sentinel/Hystrix/Resilience4j）。\n6. **数据库优化**：索引、读写分离、分库分表、连接池。\n7. **水平扩展**：无状态服务多实例 + 负载均衡。\n8. **CDN + 动静分离**：静态资源离用户更近。\n9. **池化**：线程池、连接池，复用资源。\n10. **预热与扩容**：大促前缓存预热、弹性扩容。\n\n**核心思想**：**分而治之**（水平扩展）+ **异步解耦** + **缓存为王** + **过载保护**。",
+      "analysis": "高并发手段要能系统列举，并说出核心思想。高频关键词：缓存、异步、限流、降级、熔断、分库分表、水平扩展。",
+      "keyPoints": [
+        "缓存为王",
+        "异步削峰",
+        "限流降级熔断",
+        "分库分表读写分离",
+        "水平扩展无状态"
+      ],
+      "interviewAnswer": "**一句话回答**：核心手段（分层递进）**：\n\n1. **缓存**：多级缓存（CDN/本地/Redis），缓存热点数据，减少 DB 访问。\n\n**展开要点**：\n1. 缓存为王\n2. 异步削峰\n3. 限流降级熔断\n4. 分库分表读写分离\n5. 水平扩展无状态\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-013",
+      "title": "秒杀系统的设计要点及如何防止超卖",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-cases",
+      "knowledgePoint": "秒杀系统设计",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "秒杀系统设计"
+      ],
+      "question": "秒杀系统的设计要点及如何防止超卖",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**秒杀特点**：瞬时超高并发、库存有限、读多写少。\n\n**设计要点**：\n\n1. **页面静态化 + CDN**：商品详情页静态化，扛住大量浏览。\n2. **缓存预热**：活动前把商品/库存加载到 Redis。\n3. **库存扣减防超卖**（核心）：\n   - **Redis 原子扣减**：`DECR` 库存（或用 Lua 脚本保证\"判断+扣减\"原子），扣减成功才允许下单。\n   - `SET NX` 限制每人限购一次。\n   - 最终以**数据库条件更新**兜底：`UPDATE stock SET count=count-1 WHERE id=? AND count>0`，影响行数=1 才成功。\n4. **异步下单**：Redis 扣库存成功后发 MQ，消费者异步创建订单、持久化 DB，削峰。\n5. **限流 + 排队**：网关限流、令牌桶、答题/验证码防刷。\n6. **熔断降级**：扛不住时降级（返回\"抢购失败\"）。\n\n**防止超卖关键**：库存判断与扣减必须**原子**（Redis Lua 或 DB 条件更新），不能先查后改。",
+      "analysis": "秒杀是系统设计必考。核心：缓存预热+Redis原子扣库存防超卖+MQ异步下单+限流降级。防超卖要强调原子性。",
+      "keyPoints": [
+        "页面静态化CDN",
+        "Redis原子扣库存防超卖",
+        "MQ异步下单削峰",
+        "限流防刷",
+        "DB条件更新兜底"
+      ],
+      "interviewAnswer": "**一句话回答**：秒杀特点**：瞬时超高并发、库存有限、读多写少。\n\n**展开要点**：\n1. 页面静态化CDN\n2. Redis原子扣库存防超卖\n3. MQ异步下单削峰\n4. 限流防刷\n5. DB条件更新兜底\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-dist-ext-014",
+      "title": "如何设计一个高可用的分布式 ID 生成服务",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-cases",
+      "knowledgePoint": "分布式ID系统设计",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计（进阶）",
+        "分布式ID系统设计"
+      ],
+      "question": "如何设计一个高可用的分布式 ID 生成服务",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "通用分布式系统理论",
+      "reviewStatus": "pending",
+      "answer": "**需求分析**：全局唯一、趋势递增（利于 DB 索引）、高性能（低延迟）、高可用、可扩展。\n\n**方案（号段模式 + Snowflake 混合，如美团 Leaf）**：\n\n1. **号段模式（Leaf-segment）**：\n   - DB 表存 `max_id` 和 `step`，服务启动时批量取一段 ID（如 1~1000）到内存，用完后再次取。\n   - 大幅减少 DB 访问，性能好；DB 宕机时还能撑一段。\n   - **双 buffer 优化**：当前号段用到 10% 时异步加载下一段，避免切换抖动。\n2. **Snowflake 模式**：本地生成，无 DB 依赖，处理时钟回拨（等待/异常/独立时钟源）。\n3. **服务化**：ID 生成做成独立**无状态服务**，多实例部署 + 负载均衡，高可用。\n\n**容灾**：多机房部署、机器 ID 自动分配（ZK/etcd/配置中心）、监控告警。\n\n**对比简单方案**：UUID 无序影响索引、DB 自增单点、Redis INCR 依赖 Redis。",
+      "analysis": "系统设计中分布式ID要讲清需求+方案。号段模式(双buffer)和Snowflake是重点，服务化无状态保证高可用。",
+      "keyPoints": [
+        "需求唯一递增高性能高可用",
+        "号段模式批量取+双buffer",
+        "Snowflake本地生成",
+        "服务化无状态多实例"
+      ]
+    }
+  ]
+}

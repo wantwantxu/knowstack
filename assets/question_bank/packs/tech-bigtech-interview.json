@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-bigtech-interview",
+  "name": "大厂高频面试题",
+  "module": "tech",
+  "version": 1,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-bigtech-interview-001",
+      "title": "HashMap 在 JDK 7 与 JDK 8 的实现差异",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "HashMap"
+      ],
+      "question": "HashMap 在 JDK 7 与 JDK 8 的实现差异",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "JDK 7 使用数组 + 链表，扩容时头插法，并发扩容可能形成环形链表导致 CPU 100%；JDK 8 改为数组 + 链表 + 红黑树，尾插法，链表长度超过 8 且数组容量 >= 64 时树化，扩容顺序保持原序。默认容量 16、负载因子 0.75、阈值 12，扩容为 2 倍。",
+      "analysis": "面试官想确认你是否理解数据结构演进、并发死循环的真实原因，以及树化阈值的设计意图。",
+      "keyPoints": [
+        "数组+链表",
+        "尾插法",
+        "树化阈值 8/64",
+        "负载因子 0.75",
+        "并发死循环"
+      ],
+      "interviewAnswer": "先讲结构差异，再说扩容与并发问题：JDK 7 头插法在并发扩容时会让链表成环，JDK 8 尾插法解决了这一点但 HashMap 仍非线程安全。"
+    },
+    {
+      "id": "tech-bigtech-interview-002",
+      "title": "ConcurrentHashMap JDK 7 与 JDK 8 的锁粒度变化",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ConcurrentHashMap",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "ConcurrentHashMap"
+      ],
+      "question": "ConcurrentHashMap JDK 7 与 JDK 8 的锁粒度变化",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "JDK 7 使用 Segment 分段锁，默认 16 段，锁的粒度是段；JDK 8 取消 Segment，改用 Node 数组 + CAS + synchronized 锁单个桶，锁粒度更细，并发度更高。JDK 8 中 `size()` 通过 CounterCell 分段计数避免全局竞争。",
+      "analysis": "考查对并发容器演进的理解，尤其锁粒度与并发度的关系。",
+      "keyPoints": [
+        "Segment 分段锁",
+        "CAS",
+        "synchronized 桶",
+        "CounterCell",
+        "并发度"
+      ],
+      "interviewAnswer": "回答时强调“锁粒度从段降到桶”，并说明 JDK 8 用 CAS 初始化与扩容、synchronized 只锁冲突桶。"
+    },
+    {
+      "id": "tech-bigtech-interview-003",
+      "title": "volatile 的语义：可见性、有序性与原子性边界",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-jmm",
+      "knowledgePoint": "volatile",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "volatile"
+      ],
+      "question": "volatile 的语义：可见性、有序性与原子性边界",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "volatile 保证变量对所有线程的可见性（写立即刷新主内存，读从主内存重新加载），并通过插入内存屏障禁止特定指令重排序。它不保证复合操作的原子性，`i++` 仍需 CAS 或锁。典型用法：状态标志位、双重检查单例。",
+      "analysis": "面试官常追问“volatile 能不能替代 synchronized”，需要明确原子性边界。",
+      "keyPoints": [
+        "可见性",
+        "禁止重排序",
+        "内存屏障",
+        "不保证原子性",
+        "DCL 单例"
+      ],
+      "interviewAnswer": "先给三个语义，再举一个正确场景和一个错误场景（`i++`），最后说与 synchronized 的取舍。"
+    },
+    {
+      "id": "tech-bigtech-interview-004",
+      "title": "AQS 的核心原理与 ReentrantLock 的实现",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-locks",
+      "knowledgePoint": "AQS",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "AQS"
+      ],
+      "question": "AQS 的核心原理与 ReentrantLock 的实现",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "AQS 维护一个 volatile int state 和一个 CLH 双向队列。独占模式下 state=0 表示锁空闲，线程通过 CAS 修改 state 抢锁，失败者入队并 LockSupport.park 挂起；释放时 state 减到 0 并唤醒后继节点。ReentrantLock 基于 AQS 实现可重入、公平/非公平锁。",
+      "analysis": "考查对 JUC 基石的理解，能否把 state、队列、CAS、park/unpark 串起来。",
+      "keyPoints": [
+        "state",
+        "CLH 队列",
+        "CAS",
+        "LockSupport",
+        "可重入"
+      ],
+      "interviewAnswer": "用“一个状态 + 一个队列 + CAS + 挂起唤醒”四句话概括，再落到 ReentrantLock 的可重入计数。"
+    },
+    {
+      "id": "tech-bigtech-interview-005",
+      "title": "线程池七大参数与执行流程",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-pool",
+      "knowledgePoint": "线程池",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "线程池"
+      ],
+      "question": "线程池七大参数与执行流程",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "corePoolSize、maximumPoolSize、keepAliveTime、unit、workQueue、threadFactory、handler。执行流程：核心线程未满则创建核心线程；否则入队；队列满且线程数小于最大值则创建非核心线程；仍满载则走拒绝策略。线程数估算：CPU 密集型约 CPU 核数，IO 密集型约 2×CPU 核数或按等待/计算比估算。",
+      "analysis": "这是大厂高频追问点，通常接着问队列选择和拒绝策略。",
+      "keyPoints": [
+        "七大参数",
+        "执行流程",
+        "有界队列",
+        "拒绝策略",
+        "线程数估算"
+      ],
+      "interviewAnswer": "按“参数 → 流程 → 估算 → 监控”四步回答，强调有界队列和显式拒绝策略。"
+    },
+    {
+      "id": "tech-bigtech-interview-006",
+      "title": "ThreadLocal 原理与内存泄漏",
+      "categoryId": "java-concurrent",
+      "subCategoryId": "concurrent-containers",
+      "knowledgePoint": "ThreadLocal",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "ThreadLocal"
+      ],
+      "question": "ThreadLocal 原理与内存泄漏",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "每个 Thread 内部有一个 ThreadLocalMap，key 是 ThreadLocal 的弱引用，value 是业务对象强引用。线程被池复用且不调用 remove，key 被 GC 后 value 无法回收形成脏 Entry，既泄漏又可能串号。正确做法是在 finally 中 remove。",
+      "analysis": "考查弱引用设计与工程清理习惯。",
+      "keyPoints": [
+        "ThreadLocalMap",
+        "弱引用 key",
+        "强引用 value",
+        "remove()",
+        "线程池复用"
+      ],
+      "interviewAnswer": "先讲数据结构，再讲弱引用为什么仍会泄漏，最后给出 finally remove 的最佳实践。"
+    },
+    {
+      "id": "tech-bigtech-interview-007",
+      "title": "JVM 运行时数据区中哪些是线程私有的",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-memory",
+      "knowledgePoint": "运行时数据区",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "运行时数据区"
+      ],
+      "question": "JVM 运行时数据区中哪些是线程私有的",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "线程私有：程序计数器、Java 虚拟机栈、本地方法栈；线程共享：Java 堆、方法区（含运行时常量池）。直接内存不属于 JVM 规范定义的运行时数据区，但常被 NIO 使用，不受 -Xmx 限制。程序计数器是唯一不会抛 OOM 的区域。",
+      "analysis": "基础但高频，常用来判断候选人是否真正理解内存模型。",
+      "keyPoints": [
+        "程序计数器",
+        "虚拟机栈",
+        "堆与方法区",
+        "直接内存",
+        "OOM 边界"
+      ],
+      "interviewAnswer": "用“三私两享一直属”口诀快速回答，再补一句程序计数器不会 OOM 加分。"
+    },
+    {
+      "id": "tech-bigtech-interview-008",
+      "title": "GC Roots 有哪些，三色标记法如何工作",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "GC Roots",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "GC Roots"
+      ],
+      "question": "GC Roots 有哪些，三色标记法如何工作",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "GC Roots 包括虚拟机栈中引用的对象、方法区静态属性/常量引用的对象、本地方法栈 JNI 引用、被 synchronized 持有的对象等。三色标记把对象分为白色（未访问）、灰色（已发现未扫描完）、黑色（已扫描完且存活）；并发标记期间通过读写屏障记录引用变化，避免漏标。",
+      "analysis": "考查可达性分析与并发标记的正确性保证。",
+      "keyPoints": [
+        "GC Roots",
+        "可达性分析",
+        "三色标记",
+        "漏标",
+        "读写屏障"
+      ],
+      "interviewAnswer": "先列 GC Roots，再讲三色状态迁移，最后说明并发场景为什么需要屏障。"
+    },
+    {
+      "id": "tech-bigtech-interview-009",
+      "title": "CMS、G1、ZGC 的适用场景与取舍",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "收集器选型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "收集器选型"
+      ],
+      "question": "CMS、G1、ZGC 的适用场景与取舍",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "CMS 追求低停顿但使用标记-清除可能产生碎片，并发失败会退化 Full GC；G1 面向服务端大堆，按 Region 回收并可预测停顿；ZGC 通过染色指针与读屏障实现亚毫秒级停顿，适合 TB 级堆与极低延迟要求。JDK 9 默认 G1，JDK 15 ZGC 转正。",
+      "analysis": "考查版本演进与真实选型能力，避免“越新越好”的教条回答。",
+      "keyPoints": [
+        "CMS",
+        "G1 Region",
+        "ZGC 染色指针",
+        "停顿目标",
+        "JDK 版本"
+      ],
+      "interviewAnswer": "按“算法—停顿—堆规模—版本状态”四个维度对比，最后给业务场景建议。"
+    },
+    {
+      "id": "tech-bigtech-interview-010",
+      "title": "双亲委派模型与打破它的典型场景",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classloading",
+      "knowledgePoint": "双亲委派",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "双亲委派"
+      ],
+      "question": "双亲委派模型与打破它的典型场景",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "类加载器收到请求先委派父加载器，父加载器无法完成才自己加载，保证类唯一性与安全。打破场景：SPI（线程上下文类加载器）、OSGi、Tomcat 多应用隔离、热部署。自定义加载器需重写 findClass，若要破坏双亲委派则重写 loadClass。",
+      "analysis": "常追问 Tomcat 如何实现不同 Web 应用同名类隔离。",
+      "keyPoints": [
+        "委派顺序",
+        "类唯一性",
+        "SPI",
+        "线程上下文加载器",
+        "Tomcat 隔离"
+      ],
+      "interviewAnswer": "先说流程与好处，再举 SPI 与 Tomcat 两个真实打破案例。"
+    },
+    {
+      "id": "tech-bigtech-interview-011",
+      "title": "Spring 三级缓存如何解决循环依赖",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "循环依赖",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "循环依赖"
+      ],
+      "question": "Spring 三级缓存如何解决循环依赖",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "singletonObjects 存完全初始化 Bean，earlySingletonObjects 存早期引用，singletonFactories 存 ObjectFactory。A 创建时提前暴露工厂，B 依赖 A 时从三级缓存拿到早期引用完成初始化，A 再完成属性填充。注意：构造器循环依赖无法解决，原型 Bean 也不支持。",
+      "analysis": "几乎是大厂 Spring 必问题，需能否说出三级缓存各自职责。",
+      "keyPoints": [
+        "三级缓存",
+        "早期引用",
+        "ObjectFactory",
+        "构造器循环依赖",
+        "原型 Bean"
+      ],
+      "interviewAnswer": "按 A/B 互相依赖的顺序推演一遍，最后主动说出两个不能解决的场景。"
+    },
+    {
+      "id": "tech-bigtech-interview-012",
+      "title": "@Transactional 常见失效场景",
+      "categoryId": "spring",
+      "subCategoryId": "spring-framework",
+      "knowledgePoint": "事务失效",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "事务失效"
+      ],
+      "question": "@Transactional 常见失效场景",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "常见有：同类内部方法自调用绕过代理；方法非 public；异常被 catch 未抛出；默认只回滚 RuntimeException/Error，受检异常需 rollbackFor；多线程中新线程不在同一事务；类未被 Spring 管理；传播行为配置错误。",
+      "analysis": "面试官会结合项目场景追问“你遇到过吗”。",
+      "keyPoints": [
+        "AOP 代理",
+        "自调用",
+        "回滚规则",
+        "多线程",
+        "Bean 管理"
+      ],
+      "interviewAnswer": "列场景时每条给一句原因，再讲一个真实排查案例更有说服力。"
+    },
+    {
+      "id": "tech-bigtech-interview-013",
+      "title": "Spring Boot 自动装配原理",
+      "categoryId": "spring",
+      "subCategoryId": "spring-boot",
+      "knowledgePoint": "自动装配",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "自动装配"
+      ],
+      "question": "Spring Boot 自动装配原理",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "启动类上的 @EnableAutoConfiguration 通过 @Import 导入 AutoConfigurationImportSelector，读取 META-INF/spring.factories（或 Spring Boot 3 的 AutoConfiguration.imports）中的配置类。条件注解 @ConditionalOnClass、@ConditionalOnMissingBean 等决定是否生效。自定义 Starter 需提供自动配置类与配置元数据。",
+      "analysis": "考查是否理解“约定优于配置”背后的机制。",
+      "keyPoints": [
+        "@EnableAutoConfiguration",
+        "spring.factories",
+        "条件注解",
+        "Starter",
+        "自动配置类"
+      ],
+      "interviewAnswer": "按“入口 → 加载配置 → 条件判断 → 自定义 Starter”四步回答。"
+    },
+    {
+      "id": "tech-bigtech-interview-014",
+      "title": "MySQL 索引失效的常见场景",
+      "categoryId": "database",
+      "subCategoryId": "mysql-index",
+      "knowledgePoint": "索引",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "索引"
+      ],
+      "question": "MySQL 索引失效的常见场景",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "隐式类型转换、对索引列使用函数或表达式、前置 %LIKE、联合索引不满足最左前缀、OR 连接非索引列、优化器判断全表更快、索引列参与计算。排查用 EXPLAIN 看 type、key、rows。",
+      "analysis": "高频实战题，通常接着问如何设计联合索引。",
+      "keyPoints": [
+        "隐式转换",
+        "函数",
+        "最左前缀",
+        "EXPLAIN",
+        "优化器估算"
+      ],
+      "interviewAnswer": "先列场景，再强调“用 EXPLAIN 验证，不靠经验猜测”。"
+    },
+    {
+      "id": "tech-bigtech-interview-015",
+      "title": "MVCC 与 InnoDB 快照读的实现",
+      "categoryId": "database",
+      "subCategoryId": "mysql-transaction",
+      "knowledgePoint": "MVCC",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "MVCC"
+      ],
+      "question": "MVCC 与 InnoDB 快照读的实现",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "InnoDB 通过 undo log 版本链 + ReadView 实现 MVCC。ReadView 记录当前活跃事务 ID 集合，判断版本链中哪个版本对当前事务可见。RC 每次快照读生成新 ReadView，RR 在事务首次快照读时生成并复用，从而避免不可重复读；幻读仍需间隙锁配合。",
+      "analysis": "这是区分“背过隔离级别”和“理解实现”的关键题。",
+      "keyPoints": [
+        "undo log",
+        "ReadView",
+        "版本链",
+        "RC vs RR",
+        "间隙锁"
+      ],
+      "interviewAnswer": "按“版本链 + ReadView + 隔离级别差异”讲，最后补 RR 下幻读仍需锁。"
+    },
+    {
+      "id": "tech-bigtech-interview-016",
+      "title": "间隙锁与幻读的关系",
+      "categoryId": "database",
+      "subCategoryId": "mysql-transaction",
+      "knowledgePoint": "间隙锁",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "间隙锁"
+      ],
+      "question": "间隙锁与幻读的关系",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "间隙锁锁定索引记录之间的区间，防止其他事务在区间内插入新记录。InnoDB 在 RR 下使用 next-key lock（记录锁 + 间隙锁）解决幻读。但如果是快照读，MVCC 已保证可重复读；当前读（如 SELECT ... FOR UPDATE）才依赖间隙锁。",
+      "analysis": "常追问“MVCC 已经解决幻读了吗”。",
+      "keyPoints": [
+        "gap lock",
+        "next-key lock",
+        "当前读",
+        "快照读",
+        "RR"
+      ],
+      "interviewAnswer": "明确区分快照读与当前读，再解释 next-key lock 的作用范围。"
+    },
+    {
+      "id": "tech-bigtech-interview-017",
+      "title": "Redis 五种基本数据类型及底层实现",
+      "categoryId": "redis",
+      "subCategoryId": "redis-ds",
+      "knowledgePoint": "Redis 数据结构",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "Redis 数据结构"
+      ],
+      "question": "Redis 五种基本数据类型及底层实现",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "String（SDS）、List（quicklist/ziplist）、Hash（ziplist/hashtable）、Set（intset/hashtable）、ZSet（ziplist/skiplist）。新版本使用 listpack 替代 ziplist。SDS 相比 C 字符串有长度字段、二进制安全、预分配空间等优势。",
+      "analysis": "大厂基础题，常追问为什么用跳表而不是红黑树。",
+      "keyPoints": [
+        "SDS",
+        "quicklist",
+        "hashtable",
+        "skiplist",
+        "listpack"
+      ],
+      "interviewAnswer": "按“类型 → 编码 → 适用条件”整理成表格式回答，跳表优势补充实现简单、范围查询友好。"
+    },
+    {
+      "id": "tech-bigtech-interview-018",
+      "title": "缓存穿透、击穿、雪崩的区别与方案",
+      "categoryId": "redis",
+      "subCategoryId": "redis-cache-problems",
+      "knowledgePoint": "缓存三大问题",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "缓存三大问题"
+      ],
+      "question": "缓存穿透、击穿、雪崩的区别与方案",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "穿透：查不存在的数据，用布隆过滤器或缓存空值；击穿：单个热点 Key 过期，用互斥重建/逻辑过期；雪崩：大量 Key 同时过期或缓存服务宕机，用 TTL 随机化、多级缓存、高可用与降级。",
+      "analysis": "几乎必问，关键在区分“单个 Key”与“大面积 Key”。",
+      "keyPoints": [
+        "布隆过滤器",
+        "互斥重建",
+        "TTL 随机化",
+        "多级缓存",
+        "降级"
+      ],
+      "interviewAnswer": "先用一句话区分三者，再逐个给方案，最后强调监控与压测。"
+    },
+    {
+      "id": "tech-bigtech-interview-019",
+      "title": "如何保证缓存与数据库的最终一致性",
+      "categoryId": "redis",
+      "subCategoryId": "redis-consistency",
+      "knowledgePoint": "缓存一致性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "缓存一致性"
+      ],
+      "question": "如何保证缓存与数据库的最终一致性",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "常用 Cache-Aside：读时先读缓存， miss 再读库并回填；写时先更新 DB 再删除缓存。删除失败要重试或投递消息；并发回填可用延迟双删或 binlog 订阅。强一致场景应直接读库或加锁，不依赖缓存事务。",
+      "analysis": "考查是否能说出“为什么删除优于更新”以及失败补偿。",
+      "keyPoints": [
+        "Cache-Aside",
+        "先删缓存",
+        "失败重试",
+        "延迟双删",
+        "最终一致"
+      ],
+      "interviewAnswer": "先给标准方案，再讲两个异常（删除失败、并发回填），最后谈一致性级别取舍。"
+    },
+    {
+      "id": "tech-bigtech-interview-020",
+      "title": "Redis 分布式锁的安全实现要点",
+      "categoryId": "redis",
+      "subCategoryId": "redis-lock",
+      "knowledgePoint": "分布式锁",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "分布式锁"
+      ],
+      "question": "Redis 分布式锁的安全实现要点",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "用 `SET key value NX EX` 原子加锁，value 必须唯一；解锁用 Lua 脚本“先比对 value 再删除”，防止误删；长任务需要看门狗续期；集群场景要评估 Redlock 争议与主从切换带来的锁失效。最后仍要在 DB 层做约束兜底。",
+      "analysis": "常追问 Redlock 是否安全，需能说出争议点。",
+      "keyPoints": [
+        "SET NX EX",
+        "唯一 value",
+        "Lua 删除",
+        "看门狗",
+        "DB 兜底"
+      ],
+      "interviewAnswer": "按“加锁—解锁—续期—兜底”四步回答，主动指出 Redis 锁不是绝对强一致。"
+    },
+    {
+      "id": "tech-bigtech-interview-021",
+      "title": "Kafka 如何保证消息不丢失",
+      "categoryId": "mq",
+      "subCategoryId": "mq-reliability",
+      "knowledgePoint": "消息可靠性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "消息可靠性"
+      ],
+      "question": "Kafka 如何保证消息不丢失",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "生产端：acks=all 且开启重试、幂等生产者；Broker 端：副本数 > 1、min.insync.replicas 合理、禁用 unclean leader election；消费端：关闭自动提交，业务处理成功后再手动提交 offset。任何“不丢”都是端到端设计，不是单个参数。",
+      "analysis": "面试官期望你按生产—存储—消费三段回答。",
+      "keyPoints": [
+        "acks=all",
+        "ISR",
+        "幂等生产者",
+        "手动提交 offset",
+        "端到端"
+      ],
+      "interviewAnswer": "按三段式回答，最后补一句“at-least-once 下业务仍需幂等”。"
+    },
+    {
+      "id": "tech-bigtech-interview-022",
+      "title": "RocketMQ/Kafka 如何保证消息顺序",
+      "categoryId": "mq",
+      "subCategoryId": "mq-advanced",
+      "knowledgePoint": "顺序消息",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "顺序消息"
+      ],
+      "question": "RocketMQ/Kafka 如何保证消息顺序",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "全局顺序需要单一分区/队列，吞吐极低；分区顺序通过相同业务 key 哈希到同一队列，并在单线程或单消费者内顺序处理。要注意重试队列可能打乱局部顺序，失败时需暂停该队列后续消息。",
+      "analysis": "常追问“顺序性与吞吐量如何取舍”。",
+      "keyPoints": [
+        "分区有序",
+        "业务 key 哈希",
+        "单队列消费",
+        "重试打乱",
+        "吞吐取舍"
+      ],
+      "interviewAnswer": "先区分全局有序与局部有序，再讲 key 路由与消费端串行。"
+    },
+    {
+      "id": "tech-bigtech-interview-023",
+      "title": "CAP 定理与注册中心选型",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-theory",
+      "knowledgePoint": "CAP/BASE",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "CAP/BASE"
+      ],
+      "question": "CAP 定理与注册中心选型",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "CAP 指在分布式系统中一致性、可用性、分区容错性无法同时满足，分区容错是客观存在，实际在 C 与 A 间取舍。ZooKeeper/CP 强调一致，Eureka/AP 强调可用，Nacos 支持 CP/AP 切换。BASE 是基本可用、软状态、最终一致。",
+      "analysis": "考查是否能把理论落到具体中间件。",
+      "keyPoints": [
+        "CAP",
+        "CP vs AP",
+        "分区容错",
+        "ZooKeeper",
+        "Eureka/Nacos"
+      ],
+      "interviewAnswer": "先讲定理，再给注册中心对照表，最后说明业务场景如何选。"
+    },
+    {
+      "id": "tech-bigtech-interview-024",
+      "title": "分布式事务主流方案对比",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-transaction",
+      "knowledgePoint": "分布式事务",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "分布式事务"
+      ],
+      "question": "分布式事务主流方案对比",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "2PC 强一致但阻塞且协调者单点；TCC 通过 Try/Confirm/Cancel 业务补偿，性能好但侵入业务；SAGA 长事务拆分为本地事务与补偿，适合长流程但最终一致；可靠消息最终一致适合跨系统异步场景；Seata AT 通过 undo log 自动补偿，侵入较小但存在锁竞争。",
+      "analysis": "大厂系统设计常考，重点是场景匹配而非背概念。",
+      "keyPoints": [
+        "2PC",
+        "TCC",
+        "SAGA",
+        "可靠消息",
+        "Seata AT"
+      ],
+      "interviewAnswer": "按“一致性强度—侵入性—性能—适用场景”四个维度对比。"
+    },
+    {
+      "id": "tech-bigtech-interview-025",
+      "title": "分布式 ID 生成方案与雪花算法问题",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-id-lock",
+      "knowledgePoint": "分布式 ID",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "分布式 ID"
+      ],
+      "question": "分布式 ID 生成方案与雪花算法问题",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "方案有 UUID（无序、索引不友好）、数据库号段（简单、需扩容）、Redis INCR、雪花算法（趋势递增、性能高）。雪花算法 64 位包含符号位、时间戳、机器 ID、序列号；风险是时钟回拨，需通过等待、拒绝或扩展位处理。",
+      "analysis": "常追问“雪花算法时钟回拨怎么办”。",
+      "keyPoints": [
+        "UUID",
+        "号段模式",
+        "Snowflake",
+        "时钟回拨",
+        "趋势递增"
+      ],
+      "interviewAnswer": "先列方案对比，再展开雪花位结构，最后给出时钟回拨的应对策略。"
+    },
+    {
+      "id": "tech-bigtech-interview-026",
+      "title": "接口幂等性的常见实现方案",
+      "categoryId": "distributed",
+      "subCategoryId": "dist-design",
+      "knowledgePoint": "幂等设计",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "大厂面试",
+        "幂等设计"
+      ],
+      "question": "接口幂等性的常见实现方案",
+      "sourceName": "KnowStack 原创（依据公开面经与官方文档整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8/11/17 与主流中间件",
+      "reviewStatus": "pending",
+      "answer": "通过业务唯一键 + 幂等表/Redis 标记实现；状态机保证重复请求不改变状态；Token 机制防重复提交；数据库唯一索引作为最后防线；MQ 消费以业务 key 判重。关键是幂等键要覆盖完整业务语义，且检查与写入要原子。",
+      "analysis": "支付/订单类岗位必问。",
+      "keyPoints": [
+        "业务唯一键",
+        "幂等表",
+        "状态机",
+        "Token",
+        "唯一索引"
+      ],
+      "interviewAnswer": "先定义幂等，再给方案，最后强调原子性与存储兜底。"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-distributed",
+  "name": "分布式与系统设计",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "官方文档与公开技术资料",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-distributed-001",
+      "title": "CAP 定理",
+      "categoryId": "dist-theory",
+      "knowledgePoint": "CAP定理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计",
+        "CAP定理"
+      ],
+      "question": "CAP 定理中的 C、A、P 分别指什么？分布式系统在分区容错时如何选择？",
+      "answer": "A",
+      "analysis": "- A 对：**CAP 定理**——**C（Consistency）一致性**：所有节点看到相同数据；**A（Availability）可用性**：每次请求都能获得响应（不保证最新）；**P（Partition tolerance）分区容错**：网络分区时系统仍能运行。分布式系统必须容忍分区（P 必然），因此只能在 **C 和 A 之间二选一**：CP 系统（如 ZooKeeper、HBase）保证一致性，分区时拒绝服务；AP 系统（如 Cassandra、Eureka）保证可用性，可能返回旧数据。\n- B、D 错：定义错误。\n- C 错：三者不可同时满足。\n\n**BASE 理论**是 AP 的延伸：基本可用（Basically Available）、软状态（Soft state）、最终一致性（Eventually consistent）。",
+      "keyPoints": [
+        "C一致性/A可用性/P分区容错",
+        "分区时C与A二选一",
+        "CP vs AP",
+        "BASE=最终一致"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "分布式系统",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "C=一致性，A=可用性，P=分区容错；网络分区时必须在 C 和 A 间取舍"
+        },
+        {
+          "key": "B",
+          "text": "C=缓存，A=认证，P=性能"
+        },
+        {
+          "key": "C",
+          "text": "三者可同时满足"
+        },
+        {
+          "key": "D",
+          "text": "C=一致性，A=可用性，P=性能"
+        }
+      ]
+    },
+    {
+      "id": "tech-distributed-002",
+      "title": "分布式事务方案",
+      "categoryId": "dist-transaction",
+      "knowledgePoint": "分布式事务",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "分布式与系统设计",
+        "分布式事务"
+      ],
+      "question": "分布式事务有哪些常见解决方案？各自适用什么场景？",
+      "answer": "**常见方案**：\n\n1. **2PC（两阶段提交）**：协调者主导的准备+提交两阶段，强一致但阻塞、性能差、协调者单点。\n2. **3PC（三阶段提交）**：增加 CanCommit 阶段，减少阻塞，但仍复杂。\n3. **TCC（Try-Confirm-Cancel）**：业务层面实现三个操作，性能好但代码侵入大、需实现补偿逻辑。\n4. **Saga**：长事务拆分为多个本地事务，每个配一个补偿事务，失败时逆向补偿；适合长流程。\n5. **本地消息表 / 事务消息**（如 RocketMQ）：把消息与本地事务绑定，异步保证最终一致性，解耦、性能好。\n6. **Seata AT 模式**：基于 undo_log 自动生成补偿，对业务侵入小。\n\n**选择**：强一致用 2PC/XA；高并发最终一致用消息队列/事务消息；复杂业务用 TCC/Saga。多数互联网场景选择**最终一致性**（BASE）而非强一致。",
+      "analysis": "面试常问\"如何保证分布式事务\"，要能对比 2PC/TCC/Saga/消息事务的优缺点。核心权衡：一致性强度 vs 性能 vs 复杂度。",
+      "keyPoints": [
+        "2PC强一致",
+        "TCC业务补偿",
+        "Saga长事务",
+        "消息事务最终一致",
+        "Seata"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "分布式系统",
+      "reviewStatus": "pending",
+      "interviewAnswer": "**一句话回答**：常见方案**：\n\n1. **2PC（两阶段提交）**：协调者主导的准备+提交两阶段，强一致但阻塞、性能差、协调者单点。\n\n**展开要点**：\n1. 2PC强一致\n2. TCC业务补偿\n3. Saga长事务\n4. 消息事务最终一致\n5. Seata\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-distributed-003",
+      "title": "限流算法",
+      "categoryId": "dist-design",
+      "knowledgePoint": "限流",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计",
+        "限流"
+      ],
+      "question": "常见的限流算法有哪些？滑动窗口和令牌桶的区别是什么？",
+      "answer": "**常见限流算法**：\n1. **固定窗口计数**：单位时间内计数，超过阈值拒绝；简单但有\"临界突变\"问题（窗口边界瞬间流量翻倍）。\n2. **滑动窗口计数**：把窗口细分小格，滑动统计，缓解临界问题，精度更高。\n3. **漏桶（Leaky Bucket）**：请求如水流注入桶，桶以固定速率漏出，超出容量溢出；**强制恒定速率**，平滑流量。\n4. **令牌桶（Token Bucket）**：以固定速率往桶里放令牌，请求需取令牌才能通过；**允许一定突发**（桶内可积累令牌），更灵活。\n\n**区别**：漏桶严格控制输出速率（平滑但不允许突发）；令牌桶允许突发流量（只要桶内有令牌），更适合互联网场景。\n\n**分布式限流**：基于 Redis + Lua 实现原子计数，或用 Sentinel 等组件。",
+      "analysis": "高频考点：令牌桶允许突发、漏桶强制平滑；固定窗口有临界问题。Guava RateLimiter 用的是令牌桶。",
+      "keyPoints": [
+        "固定/滑动窗口",
+        "漏桶恒定速率",
+        "令牌桶允许突发",
+        "Redis+Lua分布式限流"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "分布式系统",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-distributed-004",
+      "title": "一致性哈希",
+      "categoryId": "dist-design",
+      "knowledgePoint": "一致性哈希",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "分布式与系统设计",
+        "一致性哈希"
+      ],
+      "question": "一致性哈希解决了什么问题？它的原理是什么？虚拟节点有何作用？",
+      "answer": "**解决的问题**：普通哈希取模（hash(key) % N）在节点数量 N 变化时，会导致几乎所有数据重新映射，缓存大面积失效。一致性哈希使节点增减时**只有少量 key 需要迁移**。\n\n**原理**：把整个哈希值空间组织成一个**环**（0~2^32-1），节点按哈希值映射到环上；数据 key 也映射到环上，**顺时针找到的第一个节点**即为其存储节点。当增加/删除一个节点时，只影响该节点在环上逆时针相邻区间的数据，其他数据不受影响。\n\n**虚拟节点**：为解决**数据倾斜**（节点分布不均导致负载不均），为每个物理节点生成多个虚拟节点映射到环上，使数据分布更均匀。\n\n**应用**：Redis Cluster、Memcached 客户端分片、分布式存储（如 Dynamo）等。",
+      "analysis": "一致性哈希核心：哈希环+顺时针寻址；增减节点只影响相邻区间；虚拟节点解决数据倾斜。这是分布式缓存必考题。",
+      "keyPoints": [
+        "哈希环",
+        "顺时针寻址",
+        "节点增减少迁移",
+        "虚拟节点解决倾斜"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "分布式系统",
+      "reviewStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch05",
+  "name": "JVM 教材题库 · 调优案例分析与实战",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch05-001",
+      "title": "一个 Java 服务部署在内存限制为 4GB 的容器中，下列关于内存配置的判断正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "调优案例思路：堆与栈容量设置",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "调优案例思路：堆与栈容量设置"
+      ],
+      "question": "一个 Java 服务部署在内存限制为 4GB 的容器中，下列关于内存配置的判断正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "把 -Xmx 设置为 4GB 即可，JVM 只会用堆内存"
+        },
+        {
+          "key": "B",
+          "text": "堆之外还有元空间、直接内存、线程栈与 JVM 自身开销，-Xmx 应小于容器限制并留出余量"
+        },
+        {
+          "key": "C",
+          "text": "只要设置 -Xmx 小于 4GB 就一定不会被 OOM Killer 杀掉"
+        },
+        {
+          "key": "D",
+          "text": "-Xms 与 -Xmx 设成不同值可以节省内存，运行时不会产生任何额外开销"
+        }
+      ],
+      "answer": "B",
+      "analysis": "容器内存限制覆盖的是整个进程：堆 + 元空间 + 直接内存 + 线程栈（每线程默认约 1MB）+ JVM 自身代码与数据结构。因此 -Xmx 必须显著小于容器限制（通常留 20%~30% 余量），否则进程会因超出 cgroup 限制被 OOM Killer 杀掉。\n\n**逐项辨析**\n- **A**：错误。堆只是进程内存的一部分，还需计入元空间、直接内存等。\n- **C**：错误。若堆外内存占用过高，即便 -Xmx 较小也可能超出容器限制。\n- **D**：错误。堆在运行期扩缩会带来额外开销，生产环境通常建议 -Xms 与 -Xmx 设为相同值。",
+      "keyPoints": [
+        "调优案例思路：堆与栈容量设置",
+        "教材依据：第5章 调优案例分析与实战",
+        "堆之外还有元空间、直接内存、线程栈与 JVM 自身开销，-Xmx 应小于容器限制并留出余量"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch05-002",
+      "title": "关于「内存占用高」与「内存泄漏」的区别，下列说法正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "内存泄漏与频繁Full GC定位",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "内存泄漏与频繁Full GC定位"
+      ],
+      "question": "关于「内存占用高」与「内存泄漏」的区别，下列说法正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "两者完全相同，只要内存占用高就是内存泄漏"
+        },
+        {
+          "key": "B",
+          "text": "内存泄漏指对象不再使用但仍被引用链持有、无法被回收；缓存类占用高但可被回收属于容量规划问题"
+        },
+        {
+          "key": "C",
+          "text": "只要发生 Full GC 后老年代占用下降，就说明存在内存泄漏"
+        },
+        {
+          "key": "D",
+          "text": "内存泄漏只会发生在 Java 堆中"
+        }
+      ],
+      "answer": "B",
+      "analysis": "内存泄漏的本质是「对象不再被业务使用，但仍被 GC Roots 可达」，因此 GC 无法回收；缓存、无界集合虽然占用高，但只要可被回收就属于容量与设计问题。判断依据是「多次 Full GC 后老年代占用是否回落到稳定水平」。\n\n**逐项辨析**\n- **A**：错误，容量规划不当也会导致内存占用高。\n- **C**：恰恰相反：泄漏的表现是 Full GC 后老年代占用仍然居高不下。\n- **D**：错误，泄漏也可能出现在元空间（如 ClassLoader 泄漏）与直接内存。",
+      "keyPoints": [
+        "内存泄漏与频繁Full GC定位",
+        "教材依据：第5章 调优案例分析与实战",
+        "内存泄漏指对象不再使用但仍被引用链持有、无法被回收；缓存类占用高但可被回收属于容量规划问题"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch05-014",
+      "title": "下列关于调优案例思路：堆与栈容量设置的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "调优案例思路：堆与栈容量设置",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "调优案例思路：堆与栈容量设置"
+      ],
+      "question": "下列关于调优案例思路：堆与栈容量设置的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "堆容量设置过小会导致频繁 GC，过大则延长单次 GC 停顿"
+        },
+        {
+          "key": "B",
+          "text": "程序出现性能问题时首先应该重启服务"
+        },
+        {
+          "key": "C",
+          "text": "栈容量设置得越大，可以创建的线程数量越多"
+        },
+        {
+          "key": "D",
+          "text": "大内存硬件上部署多个 Java 实例时需考虑 GC 停顿与内存利用率"
+        },
+        {
+          "key": "E",
+          "text": "不恰当的数据结构可能导致远超预期内存占用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。堆容量权衡；大内存部署策略；数据结构影响内存。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：堆容量权衡\n- **B**：错误表述：应先定位问题\n- **C**：错误表述：栈越大线程数越少\n- **D**：正确表述：大内存部署策略\n- **E**：正确表述：数据结构影响内存",
+      "keyPoints": [
+        "调优案例思路：堆与栈容量设置",
+        "教材依据：第5章 调优案例分析与实战 · 5.2",
+        "堆容量设置过小会导致频繁 GC，过大则延长单次 GC 停顿",
+        "大内存硬件上部署多个 Java 实例时需考虑 GC 停顿与内存利用率",
+        "不恰当的数据结构可能导致远超预期内存占用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch05-029",
+      "title": "下列关于内存泄漏与频繁Full GC定位的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "内存泄漏与频繁Full GC定位",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "内存泄漏与频繁Full GC定位"
+      ],
+      "question": "下列关于内存泄漏与频繁Full GC定位的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "定位频繁 Full GC 应结合 GC 日志与堆快照分析"
+        },
+        {
+          "key": "B",
+          "text": "堆外内存溢出一定表现为 Java heap space"
+        },
+        {
+          "key": "C",
+          "text": "GC 日志正常就可以排除所有内存问题"
+        },
+        {
+          "key": "D",
+          "text": "堆外内存使用不当也会导致系统内存溢出错误"
+        },
+        {
+          "key": "E",
+          "text": "外部命令调用过慢可能导致系统响应迟缓"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。排查手段；堆外内存溢出；外部命令案例。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：排查手段\n- **B**：错误表述：是 Direct buffer memory 等\n- **C**：错误表述：堆外内存问题不体现在 GC 日志\n- **D**：正确表述：堆外内存溢出\n- **E**：正确表述：外部命令案例",
+      "keyPoints": [
+        "内存泄漏与频繁Full GC定位",
+        "教材依据：第5章 调优案例分析与实战 · 5.2",
+        "定位频繁 Full GC 应结合 GC 日志与堆快照分析",
+        "堆外内存使用不当也会导致系统内存溢出错误",
+        "外部命令调用过慢可能导致系统响应迟缓"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch05-037",
+      "title": "下列有关典型停顿案例：虚拟内存与安全点的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "典型停顿案例：虚拟内存与安全点",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "典型停顿案例：虚拟内存与安全点"
+      ],
+      "question": "下列有关典型停顿案例：虚拟内存与安全点的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "分析停顿问题需要结合操作系统层面指标"
+        },
+        {
+          "key": "B",
+          "text": "打印安全点统计会显著改变应用性能，绝不能在生产环境使用"
+        },
+        {
+          "key": "C",
+          "text": "所有长时间停顿都由垃圾收集造成"
+        },
+        {
+          "key": "D",
+          "text": "GC 日志中一定能看到安全点等待造成的停顿"
+        }
+      ],
+      "answer": "A",
+      "analysis": "正确选项为 A。系统指标配合。其余选项与《深入理解Java虚拟机（第3版）》第5章 调优案例分析与实战 · 5.2.7、5.2.8的表述不符。\n\n**逐项辨析**\n- **A**：正确表述：系统指标配合\n- **B**：错误表述：可短期开启排查\n- **C**：错误表述：换页与安全点也会造成\n- **D**：错误表述：不一定体现",
+      "keyPoints": [
+        "典型停顿案例：虚拟内存与安全点",
+        "教材依据：第5章 调优案例分析与实战 · 5.2.7、5.2.8",
+        "分析停顿问题需要结合操作系统层面指标"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch05-044",
+      "title": "下列关于典型停顿案例：虚拟内存与安全点的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-tuning",
+      "knowledgePoint": "典型停顿案例：虚拟内存与安全点",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "典型停顿案例：虚拟内存与安全点"
+      ],
+      "question": "下列关于典型停顿案例：虚拟内存与安全点的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "-XX:+PrintSafepointStatistics 可以帮助分析安全点停顿"
+        },
+        {
+          "key": "B",
+          "text": "安全点越多越好，可以在任意指令处插入"
+        },
+        {
+          "key": "C",
+          "text": "页面交换停顿只会出现在 Linux 系统上"
+        },
+        {
+          "key": "D",
+          "text": "安全点设置不当会造成线程进入安全点的等待时间过长"
+        },
+        {
+          "key": "E",
+          "text": "长循环中缺少安全点会延迟线程响应 GC 请求"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。安全点统计参数；安全点停顿；循环安全点问题。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：安全点统计参数\n- **B**：错误表述：过多会影响正常运行效率\n- **C**：错误表述：Windows 上同样出现\n- **D**：正确表述：安全点停顿\n- **E**：正确表述：循环安全点问题",
+      "keyPoints": [
+        "典型停顿案例：虚拟内存与安全点",
+        "教材依据：第5章 调优案例分析与实战 · 5.2.7、5.2.8",
+        "-XX:+PrintSafepointStatistics 可以帮助分析安全点停顿",
+        "安全点设置不当会造成线程进入安全点的等待时间过长",
+        "长循环中缺少安全点会延迟线程响应 GC 请求"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

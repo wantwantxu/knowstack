@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch09",
+  "name": "JVM 教材题库 · 类加载与执行子系统案例",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch09-001",
+      "title": "Tomcat 为实现同一容器内多个 Web 应用的类隔离，采用了怎样的类加载策略？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "类加载案例：Tomcat与OSGi",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载案例：Tomcat与OSGi"
+      ],
+      "question": "Tomcat 为实现同一容器内多个 Web 应用的类隔离，采用了怎样的类加载策略？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个 Web 应用使用独立的 WebappClassLoader，先尝试自己加载，失败后再委派给父加载器"
+        },
+        {
+          "key": "B",
+          "text": "完全遵循双亲委派，所有类都交给系统类加载器加载"
+        },
+        {
+          "key": "C",
+          "text": "所有 Web 应用共享同一个类加载器，靠包名区分隔离"
+        },
+        {
+          "key": "D",
+          "text": "为每个类都创建一个独立的类加载器"
+        }
+      ],
+      "answer": "A",
+      "analysis": "Tomcat 为每个 Web 应用提供独立的 WebappClassLoader，采用「先自加载后委派」的策略：除了 Java 核心类库与容器自身类外，应用自己的类优先由自身加载，从而实现应用间的类隔离与热部署。\n\n**逐项辨析**\n- **B**：错误。若完全遵循双亲委派，所有应用将共享同一份类，无法隔离。\n- **C**：错误。共享加载器会导致同名类冲突与依赖版本冲突。\n- **D**：错误。为每个类创建加载器会造成巨大开销。",
+      "keyPoints": [
+        "类加载案例：Tomcat与OSGi",
+        "教材依据：第9章 类加载及执行子系统的案例与实战",
+        "每个 Web 应用使用独立的 WebappClassLoader，先尝试自己加载，失败后再委派给父加载器"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch09-002",
+      "title": "某应用大量使用动态代理与 cglib，运行一段时间后抛出 OutOfMemoryError: Metaspace，最可能的原因是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "字节码生成与远程执行功能",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字节码生成与远程执行功能"
+      ],
+      "question": "某应用大量使用动态代理与 cglib，运行一段时间后抛出 OutOfMemoryError: Metaspace，最可能的原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "堆内存不足，应调大 -Xmx"
+        },
+        {
+          "key": "B",
+          "text": "动态生成的类不断加载进元空间，而承载它们的 ClassLoader 无法被回收，导致元空间被撑满"
+        },
+        {
+          "key": "C",
+          "text": "线程栈过小，应调大 -Xss"
+        },
+        {
+          "key": "D",
+          "text": "直接内存泄漏，应调大 -XX:MaxDirectMemorySize"
+        }
+      ],
+      "answer": "B",
+      "analysis": "动态代理、cglib 等字节码生成技术会持续创建新的类，这些类被加载到元空间；若持有它们的 ClassLoader（或其生成的类）仍被引用，类就无法卸载，最终撑满元空间。解决思路包括限制生成类数量、及时释放引用、必要时调大 -XX:MaxMetaspaceSize。\n\n**逐项辨析**\n- **A**：堆不足的异常是 Java heap space，而非 Metaspace。\n- **C**：栈过小会抛出 StackOverflowError。\n- **D**：直接内存不足的异常是 Direct buffer memory。",
+      "keyPoints": [
+        "字节码生成与远程执行功能",
+        "教材依据：第9章 类加载及执行子系统的案例与实战",
+        "动态生成的类不断加载进元空间，而承载它们的 ClassLoader 无法被回收，导致元空间被撑满"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch09-014",
+      "title": "下列关于类加载案例：Tomcat与OSGi的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "类加载案例：Tomcat与OSGi",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "类加载案例：Tomcat与OSGi"
+      ],
+      "question": "下列关于类加载案例：Tomcat与OSGi的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "OSGi 以 Bundle 为基本模块单位，支持模块热部署"
+        },
+        {
+          "key": "B",
+          "text": "Tomcat 的 Common 类加载器只加载单个应用的类"
+        },
+        {
+          "key": "C",
+          "text": "OSGi 不支持模块的热部署"
+        },
+        {
+          "key": "D",
+          "text": "Tomcat 的 Common 类加载器负责加载容器和所有应用共享的类库"
+        },
+        {
+          "key": "E",
+          "text": "OSGi 的类加载器架构是网状的而非严格的树形结构"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。OSGi Bundle；Common 加载器职责；OSGi 网状结构。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：OSGi Bundle\n- **B**：错误表述：加载共享类库\n- **C**：错误表述：支持热部署\n- **D**：正确表述：Common 加载器职责\n- **E**：正确表述：OSGi 网状结构",
+      "keyPoints": [
+        "类加载案例：Tomcat与OSGi",
+        "教材依据：第9章 类加载及执行子系统的案例与实战 · 9.2.1、9.2.2",
+        "OSGi 以 Bundle 为基本模块单位，支持模块热部署",
+        "Tomcat 的 Common 类加载器负责加载容器和所有应用共享的类库",
+        "OSGi 的类加载器架构是网状的而非严格的树形结构"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch09-029",
+      "title": "下列关于字节码生成与远程执行功能的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "字节码生成与远程执行功能",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字节码生成与远程执行功能"
+      ],
+      "question": "下列关于字节码生成与远程执行功能的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java Agent 可以通过 Instrumentation 在类加载前后修改字节码"
+        },
+        {
+          "key": "B",
+          "text": "大量生成类不会影响元空间"
+        },
+        {
+          "key": "C",
+          "text": "Java Agent 只能在程序启动时修改字节码"
+        },
+        {
+          "key": "D",
+          "text": "CGLib 通过生成目标类的子类来实现代理"
+        },
+        {
+          "key": "E",
+          "text": "字节码生成技术会带来额外的类加载与元空间占用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。Agent 机制；CGLib 实现原理；字节码生成影响。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：Agent 机制\n- **B**：错误表述：可能导致元空间溢出\n- **C**：错误表述：也支持运行时加载\n- **D**：正确表述：CGLib 实现原理\n- **E**：正确表述：字节码生成影响",
+      "keyPoints": [
+        "字节码生成与远程执行功能",
+        "教材依据：第9章 类加载及执行子系统的案例与实战 · 9.2.3、9.3",
+        "Java Agent 可以通过 Instrumentation 在类加载前后修改字节码",
+        "CGLib 通过生成目标类的子类来实现代理",
+        "字节码生成技术会带来额外的类加载与元空间占用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch09-037",
+      "title": "下列有关Backport工具与字节码生成的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "Backport工具与字节码生成",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Backport工具与字节码生成"
+      ],
+      "question": "下列有关Backport工具与字节码生成的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Backport 工具的作用是让旧版 JVM 运行新版编译的全部特性且无任何限制"
+        },
+        {
+          "key": "B",
+          "text": "动态生成的类同样需要经过验证、准备、解析与初始化"
+        },
+        {
+          "key": "C",
+          "text": "字节码生成技术只用于测试框架"
+        },
+        {
+          "key": "D",
+          "text": "ASM 只能读取字节码，不能修改"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。生成类的加载流程。其余选项与《深入理解Java虚拟机（第3版）》第9章 类加载及执行子系统的案例与实战 · 9.2.4的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：存在限制\n- **B**：正确表述：生成类的加载流程\n- **C**：错误表述：框架中广泛使用\n- **D**：错误表述：ASM 可修改",
+      "keyPoints": [
+        "Backport工具与字节码生成",
+        "教材依据：第9章 类加载及执行子系统的案例与实战 · 9.2.4",
+        "动态生成的类同样需要经过验证、准备、解析与初始化"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch09-044",
+      "title": "下列关于Backport工具与字节码生成的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-execution",
+      "knowledgePoint": "Backport工具与字节码生成",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Backport工具与字节码生成"
+      ],
+      "question": "下列关于Backport工具与字节码生成的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "字节码生成类库常用于 ORM、AOP 等框架"
+        },
+        {
+          "key": "B",
+          "text": "Retrolambda 把旧版字节码转换为 Java 8 字节码"
+        },
+        {
+          "key": "C",
+          "text": "动态生成的类不需要经过类加载过程"
+        },
+        {
+          "key": "D",
+          "text": "Backport 工具能把新版语言的特性回译到旧版 JVM 可执行的字节码"
+        },
+        {
+          "key": "E",
+          "text": "Retrolambda 可以把 Java 8 的 Lambda 回译到 Java 6/7 环境"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。典型应用场景；Backport 作用；Retrolambda 用途。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：典型应用场景\n- **B**：错误表述：方向相反\n- **C**：错误表述：同样需要加载\n- **D**：正确表述：Backport 作用\n- **E**：正确表述：Retrolambda 用途",
+      "keyPoints": [
+        "Backport工具与字节码生成",
+        "教材依据：第9章 类加载及执行子系统的案例与实战 · 9.2.4",
+        "字节码生成类库常用于 ORM、AOP 等框架",
+        "Backport 工具能把新版语言的特性回译到旧版 JVM 可执行的字节码",
+        "Retrolambda 可以把 Java 8 的 Lambda 回译到 Java 6/7 环境"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

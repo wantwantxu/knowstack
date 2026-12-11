@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1180" width="780" height="1180">
+  <defs>
+    <style>
+      .title { font: 800 22px "Microsoft YaHei","PingFang SC",sans-serif; fill:#0f172a; }
+      .sub { font: 13px "Microsoft YaHei","PingFang SC",sans-serif; fill:#334155; }
+      .label { font: 700 13px "Microsoft YaHei","PingFang SC",sans-serif; fill:#0f172a; }
+      .tiny { font: 11px "Microsoft YaHei","PingFang SC",sans-serif; fill:#334155; }
+      .dim { font: 10px Consolas,monospace; fill:#64748b; }
+      .warn { font: 700 11px "Microsoft YaHei","PingFang SC",sans-serif; fill:#b45309; }
+      .wall { fill:#f8fafc; stroke:#111; stroke-width:7; }
+      .part { fill:none; stroke:#111; stroke-width:3.5; }
+      .win { stroke:#2563eb; stroke-width:3; fill:none; }
+      .door { fill:none; stroke:#dc2626; stroke-width:1.6; }
+      .furn { stroke:#1e293b; stroke-width:1.1; }
+      .clear { fill:none; stroke:#ef4444; stroke-width:1; stroke-dasharray:3 3; opacity:0.55; }
+    </style>
+    <!-- 比例：1m = 72px；外轮廓对齐原图尺寸 -->
+  </defs>
+
+  <rect width="780" height="1180" fill="#fff"/>
+  <text x="40" y="40" class="title">原墙体不动 · 门窗避让布置（2老2大1小）</text>
+  <text x="40" y="62" class="sub">红弧=门开启范围（家具不得侵入）　蓝线=窗（高柜不挡窗）　墙厚按原图：外墙240 / 隔墙120</text>
+
+  <g transform="translate(140,90)">
+    <!-- ===== 外轮廓（与原图一致的房间框）===== -->
+    <!-- 卧室A 3.02×3.87 -->
+    <rect x="0" y="0" width="217" height="279" class="wall" fill="#eff6ff"/>
+    <!-- 厨房 2.17×1.86 -->
+    <rect x="217" y="0" width="156" height="134" class="wall" fill="#ecfdf5"/>
+    <!-- 厕所 0.95×1.86 -->
+    <rect x="373" y="0" width="68" height="134" class="wall" fill="#fdf2f8"/>
+    <!-- 客厅 3.34×3.02：在厨卫下方、卧室A右下侧 -->
+    <rect x="217" y="134" width="241" height="217" class="wall" fill="#fff7ed"/>
+    <!-- 卧室B 3.06×5.75 -->
+    <rect x="0" y="279" width="220" height="414" class="wall" fill="#f0fdf4"/>
+    <!-- 阳台 3.06×1.20 -->
+    <rect x="0" y="693" width="220" height="86" class="wall" fill="#e0f2fe"/>
+
+    <!-- 隔墙补线（厨房底、卫底已由矩形表达） -->
+    <line x1="217" y1="0" x2="217" y2="279" class="part"/>
+    <line x1="0" y1="279" x2="217" y2="279" class="part"/>
+
+    <!-- ===== 窗（蓝）===== -->
+    <!-- 卧室A北窗 -->
+    <line x1="40" y1="0" x2="170" y2="0" class="win"/>
+    <text x="78" y="-8" class="tiny" fill="#2563eb">窗·卧室A</text>
+    <!-- 厨房北窗 -->
+    <line x1="245" y1="0" x2="340" y2="0" class="win"/>
+    <text x="260" y="-8" class="tiny" fill="#2563eb">窗·厨房</text>
+    <!-- 厕所北小窗（原图窄间常有，按北外墙开口示意） -->
+    <line x1="388" y1="0" x2="428" y2="0" class="win"/>
+    <text x="386" y="-8" class="tiny" fill="#2563eb">窗</text>
+    <!-- 卧室B→阳台推拉门/落地窗 -->
+    <line x1="30" y1="693" x2="190" y2="693" class="win"/>
+    <text x="70" y="710" class="tiny" fill="#2563eb">推拉门·通阳台（勿挡）</text>
+    <!-- 阳台南向开口 -->
+    <line x1="40" y1="779" x2="180" y2="779" class="win"/>
+
+    <!-- ===== 门（红弧=开启净空）===== -->
+    <!-- 入户门：客厅右墙，向内开（朝左） -->
+    <line x1="458" y1="230" x2="458" y2="290" stroke="#dc2626" stroke-width="3"/>
+    <path d="M458 230 A60 60 0 0 0 398 290" class="door"/>
+    <circle cx="398" cy="290" r="2" fill="#dc2626"/>
+    <text x="462" y="262" class="tiny" fill="#dc2626">入户门</text>
+    <path d="M400 235 A55 55 0 0 0 455 285" class="clear"/>
+
+    <!-- 卧室A门：自客厅进A，开向卧室内（原图右下角弧） -->
+    <line x1="195" y1="279" x2="217" y2="279" stroke="#dc2626" stroke-width="3"/>
+    <path d="M217 279 A55 55 0 0 0 162 224" class="door"/>
+    <text x="130" y="250" class="tiny" fill="#dc2626">A门内开</text>
+
+    <!-- 卧室B门：自客厅进B，开向卧室内（原图左上门弧） -->
+    <line x1="200" y1="279" x2="220" y2="279" stroke="#111" stroke-width="2"/>
+    <line x1="217" y1="300" x2="217" y2="355" stroke="#dc2626" stroke-width="3"/>
+    <path d="M217 300 A55 55 0 0 1 162 355" class="door"/>
+    <text x="130" y="340" class="tiny" fill="#dc2626">B门内开</text>
+
+    <!-- 厕所门：自客厅进，开向卫内 -->
+    <line x1="373" y1="110" x2="373" y2="134" stroke="#dc2626" stroke-width="3"/>
+    <path d="M373 134 A40 40 0 0 0 413 94" class="door"/>
+    <text x="420" y="120" class="tiny" fill="#dc2626">卫门</text>
+
+    <!-- 厨房开口（无门扇，过道） -->
+    <line x1="280" y1="134" x2="340" y2="134" stroke="#fff" stroke-width="8"/>
+    <text x="285" y="150" class="tiny">厨门口（无门）</text>
+
+    <!-- ===== 家具：严格避门扇、不挡窗 ===== -->
+
+    <!-- 卧室A 二老：床头靠西墙（侧向采光），勿贴北窗；衣柜靠东墙但躲开门弧 -->
+    <text x="10" y="22" class="label">卧室A · 二老</text>
+    <text x="10" y="38" class="dim">3.02×3.87 · 北窗采光保留</text>
+    <!-- 床：西墙，床尾朝东，北侧留窗前通道 -->
+    <rect x="14" y="70" width="90" height="160" rx="3" class="furn" fill="#93c5fd"/>
+    <text x="32" y="155" class="tiny">1.5床</text>
+    <text x="22" y="170" class="tiny">头靠西墙</text>
+    <!-- 北窗前：禁止高柜，仅矮柜/通道 -->
+    <rect x="40" y="12" width="120" height="22" class="furn" fill="#dbeafe" opacity="0.85"/>
+    <text x="62" y="27" class="tiny">窗前通道≥0.6</text>
+    <!-- 衣柜：东墙南段，避开门开启扇 -->
+    <rect x="185" y="55" width="28" height="130" class="furn" fill="#fde68a"/>
+    <text x="189" y="125" class="tiny" transform="rotate(90 189,125)">衣柜</text>
+    <!-- 门扇净空示意 -->
+    <text x="145" y="210" class="warn">←门扇净空</text>
+
+    <!-- 厨房：操作台靠北窗下，不挡窗开启；灶具避开窗正中亦可 -->
+    <text x="227" y="22" class="label">厨房</text>
+    <rect x="228" y="40" width="134" height="26" class="furn" fill="#86efac"/>
+    <text x="260" y="58" class="tiny">窗下台面</text>
+    <rect x="228" y="72" width="40" height="40" class="furn" fill="#4ade80"/>
+    <text x="236" y="96" class="tiny">灶</text>
+    <rect x="318" y="72" width="40" height="40" class="furn" fill="#4ade80"/>
+    <text x="326" y="96" class="tiny">冰</text>
+    <text x="228" y="128" class="warn">冰箱勿堵厨门口</text>
+
+    <!-- 卫浴干湿：门内开→门口干区洗手；里端靠北窗湿区淋浴 -->
+    <text x="378" y="18" class="tiny" font-weight="700">卫·干湿</text>
+    <rect x="380" y="18" width="54" height="36" class="furn" fill="#67e8f9"/>
+    <line x1="380" y1="56" x2="434" y2="56" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="386" y="40" class="tiny">湿·淋浴</text>
+    <ellipse cx="407" cy="78" rx="12" ry="16" class="furn" fill="#fbcfe8"/>
+    <text x="392" y="82" class="tiny">厕</text>
+    <rect x="380" y="100" width="54" height="22" class="furn" fill="#f9a8d4"/>
+    <text x="388" y="115" class="tiny">干·洗手</text>
+    <text x="376" y="148" class="warn">开门侧不放机</text>
+
+    <!-- 客厅：玄关柜贴入户旁但不挡门扇；沙发电视避开各卧室门 -->
+    <text x="227" y="158" class="label">客厅 / 玄关</text>
+    <text x="227" y="174" class="dim">3.34×3.02 · 多门交汇，先保动线</text>
+    <!-- 玄关柜：入户门旁南侧墙，门扇扫过区外 -->
+    <rect x="430" y="300" width="24" height="45" class="furn" fill="#fdba74"/>
+    <text x="434" y="326" class="tiny" transform="rotate(90 434,326)">玄关</text>
+    <!-- 电视柜：东墙北段，躲开入户弧 -->
+    <rect x="430" y="150" width="24" height="55" class="furn" fill="#fb923c"/>
+    <text x="434" y="182" class="tiny" transform="rotate(90 434,182)">电视</text>
+    <!-- 沙发：靠卧室B北墙外侧（客厅南墙），避开B门 -->
+    <rect x="250" y="300" width="100" height="40" rx="3" class="furn" fill="#fdba74"/>
+    <text x="278" y="324" class="tiny">沙发</text>
+    <!-- 折叠餐桌：中央偏北，不挡厨门口与A/B门 -->
+    <rect x="270" y="210" width="70" height="45" rx="3" class="furn" fill="#fed7aa"/>
+    <text x="280" y="236" class="tiny">折叠餐桌</text>
+    <text x="230" y="270" class="warn">中央留十字动线：入户↔厨↔A↔B↔卫</text>
+
+    <!-- 卧室B：南区夫妻靠阳台推拉门，但床勿贴死推拉扇；北区儿童+书桌，躲开B门弧 -->
+    <text x="10" y="300" class="label">卧室B · 夫妻+儿童</text>
+    <text x="10" y="316" class="dim">3.06×5.75 · 南向推拉门保开启</text>
+
+    <!-- B门扇净空：右上角留空 -->
+    <rect x="150" y="290" width="65" height="70" fill="#fecaca" opacity="0.35"/>
+    <text x="152" y="328" class="warn">门扇区</text>
+
+    <!-- 儿童床：西北角，远离门弧 -->
+    <rect x="12" y="330" width="85" height="55" rx="3" class="furn" fill="#86efac"/>
+    <text x="26" y="362" class="tiny">儿童床</text>
+
+    <!-- 学习桌：西墙中段，侧光来自南阳台间接光；不挡门 -->
+    <rect x="12" y="400" width="70" height="48" rx="3" class="furn" fill="#a7f3d0"/>
+    <text x="22" y="428" class="tiny">学习桌</text>
+
+    <!-- 办公桌：东墙中段（非门洞段） -->
+    <rect x="138" y="420" width="70" height="48" rx="3" class="furn" fill="#6ee7b7"/>
+    <text x="148" y="448" class="tiny">办公桌</text>
+
+    <!-- 软隔断 -->
+    <line x1="16" y1="490" x2="204" y2="490" stroke="#059669" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="60" y="485" class="tiny" fill="#047857">帘/矮柜软隔断（不改墙）</text>
+
+    <!-- 夫妻床：南，床头靠西或东，床尾不贴推拉门——留出阳台通道 -->
+    <rect x="40" y="520" width="140" height="95" rx="3" class="furn" fill="#4ade80"/>
+    <text x="72" y="572" class="tiny">1.8双人床</text>
+    <rect x="12" y="540" width="20" height="28" class="furn" fill="#bbf7d0"/>
+    <rect x="188" y="540" width="20" height="28" class="furn" fill="#bbf7d0"/>
+
+    <!-- 通长衣柜：东墙南段，躲开推拉门轨道与门扇 -->
+    <rect x="188" y="580" width="28" height="95" class="furn" fill="#fde68a"/>
+    <text x="192" y="635" class="tiny" transform="rotate(90 192,635)">衣柜</text>
+
+    <!-- 推拉门前通道 -->
+    <rect x="30" y="655" width="150" height="32" fill="#bfdbfe" opacity="0.45"/>
+    <text x="55" y="675" class="warn">阳台通道≥0.6 · 不放床尾箱</text>
+
+    <!-- 阳台 -->
+    <text x="10" y="745" class="label">阳台</text>
+    <text x="10" y="762" class="dim">3.06×1.20 · 晾衣靠栏杆侧，推拉门内开侧留空</text>
+    <rect x="40" y="748" width="140" height="20" class="furn" fill="#7dd3fc"/>
+    <text x="85" y="762" class="tiny">晾衣</text>
+  </g>
+
+  <!-- 说明 -->
+  <g transform="translate(40,920)">
+    <rect x="0" y="0" width="700" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="16" y="28" class="label">门窗约束（本版已按此落位）</text>
+    <text x="16" y="52" class="sub">1. 入户门内开：玄关柜贴门旁墙垛，不进门扇弧。</text>
+    <text x="16" y="74" class="sub">2. 卧室A门内开：衣柜放东墙中段，门边留空；床靠西墙，北窗前只留通道、不放高柜。</text>
+    <text x="16" y="96" class="sub">3. 卧室B门内开：右上角空出门扇区；儿童床/学习桌靠西，办公桌靠东中段。</text>
+    <text x="16" y="118" class="sub">4. 南向推拉门：双人床北退，床尾到推拉门留 ≥0.6m 通道，衣柜不压轨道。</text>
+    <text x="16" y="140" class="sub">5. 厨北窗：台面可在窗下，冰箱不堵厨门口；卫门内开：干区洗手在门口，湿区淋浴在里端靠窗。</text>
+    <text x="16" y="162" class="sub">6. 客厅多门交汇：沙发靠南、餐桌居中可折，保证入户↔厨/卫/A/B 十字动线。</text>
+    <text x="16" y="184" class="sub">7. 墙体：外墙/隔墙位置与原图一致，未改门洞；卫浴仅加玻璃隔断（非砌墙）。</text>
+    <text x="16" y="206" class="tiny">矢量文件：docs/apartment-45-layout.svg　上一版示意忽略门扇处已作废</text>
+  </g>
+</svg>

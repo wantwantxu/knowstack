@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-redis",
+  "name": "Redis 与缓存",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "官方文档与公开技术资料",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-redis-001",
+      "title": "缓存穿透、击穿、雪崩的区别",
+      "categoryId": "redis",
+      "knowledgePoint": "缓存三大问题",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存",
+        "缓存三大问题"
+      ],
+      "question": "缓存穿透、缓存击穿、缓存雪崩分别是什么？各自如何应对？",
+      "answer": "**缓存穿透**：查询一个**根本不存在**的数据，缓存和数据库都没有，每次请求都穿透到 DB。\n- 应对：布隆过滤器（Bloom Filter）预先拦截；缓存空值（设置较短过期时间）；接口参数校验。\n\n**缓存击穿**：某个**热点 Key 过期**的瞬间，大量并发请求同时打到 DB。\n- 应对：热点 Key 永不过期（逻辑过期）；互斥锁/分布式锁，只让一个线程回源重建缓存；多级缓存。\n\n**缓存雪崩**：**大量 Key 同时过期**或缓存服务宕机，导致大量请求涌向 DB。\n- 应对：过期时间加随机值（打散）；多级缓存；缓存预热；熔断降级；Redis 高可用（哨兵/Cluster）。",
+      "analysis": "三大问题是 Redis 面试最高频。区分要点：穿透=数据不存在；击穿=单个热点过期；雪崩=大面积过期/宕机。",
+      "keyPoints": [
+        "穿透=查不存在(布隆过滤)",
+        "击穿=热点Key过期(加锁)",
+        "雪崩=大面积过期(随机过期时间)"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "subCategoryId": "redis-cache-problems",
+      "interviewAnswer": "**一句话回答**：缓存穿透**：查询一个**根本不存在**的数据，缓存和数据库都没有，每次请求都穿透到 DB。\n\n**展开要点**：\n1. 穿透=查不存在(布隆过滤)\n2. 击穿=热点Key过期(加锁)\n3. 雪崩=大面积过期(随机过期时间)\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-002",
+      "title": "Redis 数据类型与底层结构",
+      "categoryId": "redis-ds",
+      "knowledgePoint": "数据结构",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Redis 与缓存",
+        "数据结构"
+      ],
+      "question": "Redis 有哪些基本数据类型？各自典型的底层实现是什么？",
+      "answer": "**五种基本类型**：String、List、Hash、Set、Sorted Set（ZSet）。\n\n**底层结构**：\n- **String**：SDS（简单动态字符串），编码可为 int/embstr/raw；\n- **List**： quicklist（Redis 3.2+，双向链表+ziplist 结合）；\n- **Hash**：ziplist（元素少且小）或 hashtable；\n- **Set**：intset（整数集合）或 hashtable；\n- **ZSet**：ziplist 或 skiplist（跳表）+ hashtable。\n\n**高级类型**：Bitmap、HyperLogLog、Geo、Stream。\n\n**为何用跳表**：ZSet 用跳表实现有序性，查询/插入/删除都是 O(logN)，实现比红黑树简单，且支持范围查询。",
+      "analysis": "常考\"为什么 ZSet 用跳表而不用红黑树\"——跳表实现简单、范围查询友好、性能相当。SDS 相比 C 字符串：O(1) 获取长度、二进制安全、杜绝缓冲区溢出。",
+      "keyPoints": [
+        "String/List/Hash/Set/ZSet",
+        "ZSet=跳表",
+        "SDS",
+        "quicklist"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-redis-003",
+      "title": "Redis 持久化 RDB 与 AOF",
+      "categoryId": "redis-persistence",
+      "knowledgePoint": "持久化",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存",
+        "持久化"
+      ],
+      "question": "关于 Redis 的 RDB 和 AOF 持久化，下列说法正确的是？",
+      "answer": "B",
+      "analysis": "- B 对：**RDB** 是某一时刻的内存数据快照（二进制文件），文件紧凑、恢复快，但可能丢失最后一次快照后的数据；**AOF** 以日志形式记录每个写操作，数据安全性高（可配置 fsync 策略：always/everysec/no），但文件较大、恢复较慢。\n- A 错：说反了。\n- C 错：可同时使用（Redis 4.0+ 混合持久化，优先用 AOF 恢复）。\n- D 错：RDB 恢复通常更快。",
+      "keyPoints": [
+        "RDB=快照恢复快",
+        "AOF=日志更安全",
+        "可混合持久化"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "RDB 记录每条写命令，AOF 是内存快照"
+        },
+        {
+          "key": "B",
+          "text": "RDB 是某一时刻的内存快照，文件小、恢复快；AOF 记录写命令，数据安全性更高"
+        },
+        {
+          "key": "C",
+          "text": "两者不能同时使用"
+        },
+        {
+          "key": "D",
+          "text": "AOF 恢复速度一定比 RDB 快"
+        }
+      ]
+    },
+    {
+      "id": "tech-redis-004",
+      "title": "缓存与数据库一致性",
+      "categoryId": "redis-consistency",
+      "knowledgePoint": "缓存一致性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存",
+        "缓存一致性"
+      ],
+      "question": "如何保证缓存与数据库的数据一致性？有哪些方案与注意点？",
+      "answer": "**常用方案**：\n\n1. **Cache Aside（旁路缓存，最常用）**：\n- 读：先读缓存，未命中读 DB 并回填缓存；\n- 写：**先更新 DB，再删除缓存**（而非更新缓存）。\n\n2. **先删缓存再更新 DB**：可能导致脏数据（读线程回填旧值），一般不推荐。\n\n3. **延迟双删**：删除缓存 → 更新 DB → 延迟再删一次缓存，缓解并发脏数据。\n\n4. **基于 binlog 订阅**（如 Canal）：异步同步，解耦但存在延迟。\n\n**为何\"更新 DB 后删缓存\"而非\"更新缓存\"**：避免并发写导致缓存被旧值覆盖；删除比更新简单幂等。\n\n**注意**：强一致性需引入分布式锁或消息队列；多数业务接受**最终一致性**。设置合理的缓存过期时间作为兜底。",
+      "analysis": "Cache Aside 是面试标准答案。核心：读缓存未命中回填；写时先更新 DB 再删缓存。要能说清为何不更新缓存、为何不先删缓存。",
+      "keyPoints": [
+        "Cache Aside",
+        "先更新DB再删缓存",
+        "最终一致性",
+        "延迟双删/binlog"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "interviewAnswer": "**一句话回答**：常用方案**：\n\n1. **Cache Aside（旁路缓存，最常用）**：\n- 读：先读缓存，未命中读 DB 并回填缓存；\n- 写：**先更新 DB，再删除缓存**（而非更新缓存）。\n\n**展开要点**：\n1. Cache Aside\n2. 先更新DB再删缓存\n3. 最终一致性\n4. 延迟双删/binlog\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-redis-005",
+      "title": "分布式锁实现",
+      "categoryId": "redis-lock",
+      "knowledgePoint": "分布式锁",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "Redis 与缓存",
+        "分布式锁"
+      ],
+      "question": "如何用 Redis 实现分布式锁？需要注意哪些问题？Redlock 是什么？",
+      "answer": "**基本实现**：`SET key value NX EX timeout`——NX 保证互斥（key 不存在才设置），EX 设置过期时间防止死锁，value 用唯一值（如 UUID）用于安全释放。\n\n**释放锁**：必须用 Lua 脚本保证原子性——先比对 value 是否是自己的，是才删除（防止误删他人的锁，因锁可能已过期被他人持有）。\n\n**注意问题**：\n- **死锁**：必须设置过期时间；\n- **误删**：value 唯一标识 + Lua 原子校验删除；\n- **锁过期但业务未完成**：Redisson 的\"看门狗\"机制自动续期；\n- **主从切换**：锁信息丢失问题。\n\n**Redlock**：在多个独立 Redis 主节点上加锁，超过半数成功才算成功，用于解决单节点故障问题（实现复杂，业界有争议）。\n\n**更稳妥选择**：生产环境优先考虑 Redisson 或 etcd/ZooKeeper 实现的锁。",
+      "analysis": "手写 SETNX 分布式锁的三大坑：死锁（加过期）、误删（唯一 value + Lua 校验）、锁超时（看门狗续期）。要能说出 Redisson 更好。",
+      "keyPoints": [
+        "SET NX EX",
+        "Lua原子释放",
+        "看门狗续期",
+        "Redlock"
+      ],
+      "sourceName": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Redis 7.x",
+      "reviewStatus": "pending",
+      "interviewAnswer": "**一句话回答**：基本实现**：`SET key value NX EX timeout`——NX 保证互斥（key 不存在才设置），EX 设置过期时间防止死锁，value 用唯一值（如 UUID）用于安全释放。\n\n**展开要点**：\n1. SET NX EX\n2. Lua原子释放\n3. 看门狗续期\n4. Redlock\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    }
+  ]
+}

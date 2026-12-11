@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch04",
+  "name": "JVM 教材题库 · 监控与故障处理工具",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch04-001",
+      "title": "想实时观察某个 JVM 进程的 GC 次数、耗时以及各内存区域使用率，最直接使用的命令行工具是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "基础故障处理工具",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基础故障处理工具"
+      ],
+      "question": "想实时观察某个 JVM 进程的 GC 次数、耗时以及各内存区域使用率，最直接使用的命令行工具是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "jps"
+        },
+        {
+          "key": "B",
+          "text": "jstat -gcutil <pid> 1000"
+        },
+        {
+          "key": "C",
+          "text": "jstack -l <pid>"
+        },
+        {
+          "key": "D",
+          "text": "javap -v"
+        }
+      ],
+      "answer": "B",
+      "analysis": "jstat 是运行时数据监视工具，-gcutil 以百分比形式输出 Eden、Survivor、老年代、元空间的使用率以及 GC 次数与耗时，1000 表示每 1000ms 采样一次，适合观察 GC 趋势。\n\n**逐项辨析**\n- **A**：jps 只用于列出 Java 进程及其主类、参数。\n- **C**：jstack 输出线程快照，用于定位死锁与阻塞。\n- **D**：javap 是反编译工具，用于查看 Class 文件与字节码。",
+      "keyPoints": [
+        "基础故障处理工具",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具",
+        "jstat -gcutil <pid> 1000"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-003",
+      "title": "排查「老年代占用持续上涨、Full GC 频繁」问题时，下列做法合理的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "GC日志与线程快照分析",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "GC日志与线程快照分析"
+      ],
+      "question": "排查「老年代占用持续上涨、Full GC 频繁」问题时，下列做法合理的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "先分析 GC 日志，确认每次 GC 前后的老年代占用与回收效果"
+        },
+        {
+          "key": "B",
+          "text": "导出堆转储，用 MAT 分析支配树与引用链，找出长期持有对象的对象"
+        },
+        {
+          "key": "C",
+          "text": "重点怀疑静态集合、ThreadLocal 未清理、监听器未注销、无上限缓存等泄漏源"
+        },
+        {
+          "key": "D",
+          "text": "不看任何数据，直接把 -Xmx 调大到原来的 4 倍"
+        },
+        {
+          "key": "E",
+          "text": "使用 jmap -histo:live <pid> 触发一次 Full GC 并统计存活对象分布"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "合理的排查链路是：先看 GC 日志判断是「回收不掉」还是「分配太快」；再导出堆转储做引用链分析；结合常见泄漏源（静态集合、ThreadLocal、监听器、无界缓存）定位根因。jmap -histo:live 会触发 Full GC 并统计存活对象，可用于快速验证对象是否被回收。\n\n**逐项辨析**\n- **D**：错误。盲目调大堆可能只是推迟 OOM，且会拉长 Full GC 停顿时间，不解决根因。",
+      "keyPoints": [
+        "GC日志与线程快照分析",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具",
+        "先分析 GC 日志，确认每次 GC 前后的老年代占用与回收效果",
+        "导出堆转储，用 MAT 分析支配树与引用链，找出长期持有对象的对象",
+        "重点怀疑静态集合、ThreadLocal 未清理、监听器未注销、无上限缓存等泄漏源",
+        "使用 jmap -histo:live <pid> 触发一次 Full GC 并统计存活对象分布"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-015",
+      "title": "下列关于基础故障处理工具的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "基础故障处理工具",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基础故障处理工具"
+      ],
+      "question": "下列关于基础故障处理工具的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "jmap 命令用于生成堆转储快照并查看堆信息"
+        },
+        {
+          "key": "B",
+          "text": "jstack 命令可以查看堆中各对象的数量与大小"
+        },
+        {
+          "key": "C",
+          "text": "jinfo 命令只能查看参数，不能修改任何配置"
+        },
+        {
+          "key": "D",
+          "text": "jstat 命令用于监视虚拟机各种运行状态信息"
+        },
+        {
+          "key": "E",
+          "text": "jinfo 命令用于实时查看和调整虚拟机配置参数"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。jmap 作用；jstat 作用；jinfo 作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：jmap 作用\n- **B**：错误表述：这是 jmap 的功能\n- **C**：错误表述：jinfo 可调整部分参数\n- **D**：正确表述：jstat 作用\n- **E**：正确表述：jinfo 作用",
+      "keyPoints": [
+        "基础故障处理工具",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.2",
+        "jmap 命令用于生成堆转储快照并查看堆信息",
+        "jstat 命令用于监视虚拟机各种运行状态信息",
+        "jinfo 命令用于实时查看和调整虚拟机配置参数"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-023",
+      "title": "下列有关可视化故障处理工具的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "可视化故障处理工具",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "可视化故障处理工具"
+      ],
+      "question": "下列有关可视化故障处理工具的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java Mission Control 是命令行工具而非图形化工具"
+        },
+        {
+          "key": "B",
+          "text": "JConsole 只能监控本地 Java 进程，无法连接远程进程"
+        },
+        {
+          "key": "C",
+          "text": "VisualVM 只能分析线程堆栈，不能分析堆快照"
+        },
+        {
+          "key": "D",
+          "text": "JFR 是一种低开销的事件采集机制，适合长时间在线运行"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。JFR 特性。其余选项与《深入理解Java虚拟机（第3版）》第4章 虚拟机性能监控、故障处理工具 · 4.3的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：JMC 是图形化工具\n- **B**：错误表述：JConsole 支持远程连接\n- **C**：错误表述：VisualVM 功能全面\n- **D**：正确表述：JFR 特性",
+      "keyPoints": [
+        "可视化故障处理工具",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.3",
+        "JFR 是一种低开销的事件采集机制，适合长时间在线运行"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-030",
+      "title": "下列关于可视化故障处理工具的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "可视化故障处理工具",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "可视化故障处理工具"
+      ],
+      "question": "下列关于可视化故障处理工具的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java Mission Control 结合 JFR 提供可持续在线的监控能力"
+        },
+        {
+          "key": "B",
+          "text": "JFR 采集事件开销极高，不适合在生产环境开启"
+        },
+        {
+          "key": "C",
+          "text": "JHSDB 只能分析正在运行的进程，无法分析核心转储文件"
+        },
+        {
+          "key": "D",
+          "text": "JConsole 是一款图形化的监视与管理控制台"
+        },
+        {
+          "key": "E",
+          "text": "VisualVM 是一款集多种功能于一体的故障处理工具"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。JMC 与 JFR；JConsole 定位；VisualVM 定位。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：JMC 与 JFR\n- **B**：错误表述：JFR 设计为低开销\n- **C**：错误表述：JHSDB 支持离线分析\n- **D**：正确表述：JConsole 定位\n- **E**：正确表述：VisualVM 定位",
+      "keyPoints": [
+        "可视化故障处理工具",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.3",
+        "Java Mission Control 结合 JFR 提供可持续在线的监控能力",
+        "JConsole 是一款图形化的监视与管理控制台",
+        "VisualVM 是一款集多种功能于一体的故障处理工具"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-045",
+      "title": "下列关于GC日志与线程快照分析的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "GC日志与线程快照分析",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "GC日志与线程快照分析"
+      ],
+      "question": "下列关于GC日志与线程快照分析的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "CPU 飙高时可结合 top -H 与 jstack 定位占用 CPU 的线程栈"
+        },
+        {
+          "key": "B",
+          "text": "线程快照只能分析本地进程，无法分析远程进程"
+        },
+        {
+          "key": "C",
+          "text": "GC 日志中 Real 时间小于 User 时间说明 GC 并行度低"
+        },
+        {
+          "key": "D",
+          "text": "线程状态 WAITING 表示线程在无限期等待另一个线程执行特定操作"
+        },
+        {
+          "key": "E",
+          "text": "线程状态 BLOCKED 表示线程正在等待监视器锁"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。CPU 排查流程；WAITING 含义；BLOCKED 含义。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：CPU 排查流程\n- **B**：错误表述：jstack 支持远程\n- **C**：错误表述：关系判定相反\n- **D**：正确表述：WAITING 含义\n- **E**：正确表述：BLOCKED 含义",
+      "keyPoints": [
+        "GC日志与线程快照分析",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.2.6",
+        "CPU 飙高时可结合 top -H 与 jstack 定位占用 CPU 的线程栈",
+        "线程状态 WAITING 表示线程在无限期等待另一个线程执行特定操作",
+        "线程状态 BLOCKED 表示线程正在等待监视器锁"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-053",
+      "title": "下列有关基础工具命令参数详解的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "基础工具命令参数详解",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基础工具命令参数详解"
+      ],
+      "question": "下列有关基础工具命令参数详解的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "jstat -gcutil 输出的是各区域的绝对字节大小"
+        },
+        {
+          "key": "B",
+          "text": "在生成堆转储快照时通常会造成应用停顿，需要谨慎选择时机"
+        },
+        {
+          "key": "C",
+          "text": "jps -l 会输出完整的命令行参数"
+        },
+        {
+          "key": "D",
+          "text": "jmap -dump 操作对线上服务完全无影响"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。堆快照副作用。其余选项与《深入理解Java虚拟机（第3版）》第4章 虚拟机性能监控、故障处理工具 · 4.2的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：输出的是使用比例\n- **B**：正确表述：堆快照副作用\n- **C**：错误表述：-l 输出主类名或 jar 路径\n- **D**：错误表述：会造成停顿",
+      "keyPoints": [
+        "基础工具命令参数详解",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.2",
+        "在生成堆转储快照时通常会造成应用停顿，需要谨慎选择时机"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch04-060",
+      "title": "下列关于基础工具命令参数详解的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-troubleshooting",
+      "knowledgePoint": "基础工具命令参数详解",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "基础工具命令参数详解"
+      ],
+      "question": "下列关于基础工具命令参数详解的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "jcmd 可以作为多种诊断命令的统一入口"
+        },
+        {
+          "key": "B",
+          "text": "jcmd 只能用于查看进程列表"
+        },
+        {
+          "key": "C",
+          "text": "jinfo 不能查询 -XX 形式的参数"
+        },
+        {
+          "key": "D",
+          "text": "jmap -dump:format=b,file=xxx.hprof 可生成二进制堆转储快照"
+        },
+        {
+          "key": "E",
+          "text": "jinfo -flag MaxHeapSize <pid> 可以查询指定 JVM 参数值"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。jcmd 统一入口；堆快照生成命令；jinfo 查询参数。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：jcmd 统一入口\n- **B**：错误表述：jcmd 是多功能工具\n- **C**：错误表述：jinfo -flag 可以查询\n- **D**：正确表述：堆快照生成命令\n- **E**：正确表述：jinfo 查询参数",
+      "keyPoints": [
+        "基础工具命令参数详解",
+        "教材依据：第4章 虚拟机性能监控、故障处理工具 · 4.2",
+        "jcmd 可以作为多种诊断命令的统一入口",
+        "jmap -dump:format=b,file=xxx.hprof 可生成二进制堆转储快照",
+        "jinfo -flag MaxHeapSize <pid> 可以查询指定 JVM 参数值"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

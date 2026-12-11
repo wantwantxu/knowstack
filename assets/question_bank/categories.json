@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "java-basic",
+      "name": "Java 基础",
+      "module": "tech",
+      "parentId": null,
+      "order": 1,
+      "icon": "code"
+    },
+    {
+      "id": "java-basic-oop",
+      "name": "语法与面向对象",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 1
+    },
+    {
+      "id": "java-basic-string",
+      "name": "String / StringBuilder",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 2
+    },
+    {
+      "id": "java-basic-collection",
+      "name": "集合框架",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 3
+    },
+    {
+      "id": "java-basic-reflection",
+      "name": "泛型 / 反射 / 注解 / SPI",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 4
+    },
+    {
+      "id": "java-basic-io",
+      "name": "IO / NIO / Stream / Lambda",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 5
+    },
+    {
+      "id": "java-basic-new-features",
+      "name": "Java 8 / 17 / 21 / 25 新特性",
+      "module": "tech",
+      "parentId": "java-basic",
+      "order": 6
+    },
+    {
+      "id": "jvm",
+      "name": "JVM",
+      "module": "tech",
+      "parentId": null,
+      "order": 2,
+      "icon": "memory"
+    },
+    {
+      "id": "jvm-memory",
+      "name": "内存模型与运行时数据区",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 1
+    },
+    {
+      "id": "jvm-classloading",
+      "name": "类加载与双亲委派",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 2
+    },
+    {
+      "id": "jvm-gc",
+      "name": "GC 算法与垃圾收集器",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 3
+    },
+    {
+      "id": "jvm-tuning",
+      "name": "调优与 JVM 参数",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 4
+    },
+    {
+      "id": "jvm-troubleshooting",
+      "name": "线上故障排查",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 5
+    },
+    {
+      "id": "java-concurrent",
+      "name": "Java 并发",
+      "module": "tech",
+      "parentId": null,
+      "order": 3,
+      "icon": "threads"
+    },
+    {
+      "id": "concurrent-basics",
+      "name": "线程基础 / synchronized / volatile",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 1
+    },
+    {
+      "id": "concurrent-locks",
+      "name": "CAS / AQS / ReentrantLock",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 2
+    },
+    {
+      "id": "concurrent-pool",
+      "name": "线程池 / ForkJoin / CompletableFuture",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 3
+    },
+    {
+      "id": "concurrent-containers",
+      "name": "并发容器与原子类",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 4
+    },
+    {
+      "id": "concurrent-jmm",
+      "name": "JMM 与 happens-before",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 5
+    },
+    {
+      "id": "concurrent-design",
+      "name": "死锁与高并发设计",
+      "module": "tech",
+      "parentId": "java-concurrent",
+      "order": 6
+    },
+    {
+      "id": "spring",
+      "name": "Spring 技术体系",
+      "module": "tech",
+      "parentId": null,
+      "order": 4,
+      "icon": "layers"
+    },
+    {
+      "id": "spring-framework",
+      "name": "Spring Framework",
+      "module": "tech",
+      "parentId": "spring",
+      "order": 1
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "module": "tech",
+      "parentId": "spring",
+      "order": 2
+    },
+    {
+      "id": "spring-cloud",
+      "name": "Spring Cloud",
+      "module": "tech",
+      "parentId": "spring",
+      "order": 3
+    },
+    {
+      "id": "database",
+      "name": "数据库",
+      "module": "tech",
+      "parentId": null,
+      "order": 5,
+      "icon": "storage"
+    },
+    {
+      "id": "mysql-index",
+      "name": "索引与 B+Tree",
+      "module": "tech",
+      "parentId": "database",
+      "order": 1
+    },
+    {
+      "id": "mysql-transaction",
+      "name": "事务 / MVCC / 锁",
+      "module": "tech",
+      "parentId": "database",
+      "order": 2
+    },
+    {
+      "id": "mysql-optimize",
+      "name": "SQL 优化与 EXPLAIN",
+      "module": "tech",
+      "parentId": "database",
+      "order": 3
+    },
+    {
+      "id": "mysql-arch",
+      "name": "主从复制与分库分表",
+      "module": "tech",
+      "parentId": "database",
+      "order": 4
+    },
+    {
+      "id": "db-pool",
+      "name": "数据库连接池",
+      "module": "tech",
+      "parentId": "database",
+      "order": 5
+    },
+    {
+      "id": "other-db",
+      "name": "其他数据库",
+      "module": "tech",
+      "parentId": "database",
+      "order": 6
+    },
+    {
+      "id": "redis",
+      "name": "Redis 与缓存",
+      "module": "tech",
+      "parentId": null,
+      "order": 6,
+      "icon": "cache"
+    },
+    {
+      "id": "redis-ds",
+      "name": "数据结构",
+      "module": "tech",
+      "parentId": "redis",
+      "order": 1
+    },
+    {
+      "id": "redis-persistence",
+      "name": "持久化 / 主从 / 哨兵 / Cluster",
+      "module": "tech",
+      "parentId": "redis",
+      "order": 2
+    },
+    {
+      "id": "redis-cache-problems",
+      "name": "穿透 / 击穿 / 雪崩 / 热 Key / 大 Key",
+      "module": "tech",
+      "parentId": "redis",
+      "order": 3
+    },
+    {
+      "id": "redis-lock",
+      "name": "分布式锁与 Redisson",
+      "module": "tech",
+      "parentId": "redis",
+      "order": 4
+    },
+    {
+      "id": "redis-consistency",
+      "name": "缓存一致性与多级缓存",
+      "module": "tech",
+      "parentId": "redis",
+      "order": 5
+    },
+    {
+      "id": "mq",
+      "name": "消息中间件",
+      "module": "tech",
+      "parentId": null,
+      "order": 7,
+      "icon": "message"
+    },
+    {
+      "id": "mq-basics",
+      "name": "RabbitMQ / RocketMQ / Kafka / Pulsar",
+      "module": "tech",
+      "parentId": "mq",
+      "order": 1
+    },
+    {
+      "id": "mq-reliability",
+      "name": "可靠性 / 重复 / 顺序 / 幂等",
+      "module": "tech",
+      "parentId": "mq",
+      "order": 2
+    },
+    {
+      "id": "mq-advanced",
+      "name": "积压 / 死信 / 延迟 / 事务消息",
+      "module": "tech",
+      "parentId": "mq",
+      "order": 3
+    },
+    {
+      "id": "distributed",
+      "name": "分布式与系统设计",
+      "module": "tech",
+      "parentId": null,
+      "order": 8,
+      "icon": "hub"
+    },
+    {
+      "id": "dist-theory",
+      "name": "CAP / BASE / 一致性",
+      "module": "tech",
+      "parentId": "distributed",
+      "order": 1
+    },
+    {
+      "id": "dist-id-lock",
+      "name": "分布式锁与全局唯一 ID",
+      "module": "tech",
+      "parentId": "distributed",
+      "order": 2
+    },
+    {
+      "id": "dist-transaction",
+      "name": "分布式事务与幂等",
+      "module": "tech",
+      "parentId": "distributed",
+      "order": 3
+    },
+    {
+      "id": "dist-design",
+      "name": "限流 / 负载均衡 / 高可用",
+      "module": "tech",
+      "parentId": "distributed",
+      "order": 4
+    },
+    {
+      "id": "dist-cases",
+      "name": "典型系统设计案例",
+      "module": "tech",
+      "parentId": "distributed",
+      "order": 5
+    },
+    {
+      "id": "ai",
+      "name": "AI 应用开发",
+      "module": "tech",
+      "parentId": null,
+      "order": 9,
+      "icon": "smart_toy"
+    },
+    {
+      "id": "ai-vector-db",
+      "name": "向量数据库",
+      "module": "tech",
+      "parentId": "ai",
+      "order": 1
+    },
+    {
+      "id": "ai-rag",
+      "name": "RAG",
+      "module": "tech",
+      "parentId": "ai",
+      "order": 2
+    },
+    {
+      "id": "ai-agent",
+      "name": "Agent",
+      "module": "tech",
+      "parentId": "ai",
+      "order": 3
+    },
+    {
+      "id": "ai-llm",
+      "name": "大模型基础",
+      "module": "tech",
+      "parentId": "ai",
+      "order": 4
+    },
+    {
+      "id": "frontend",
+      "name": "前端开发",
+      "module": "tech",
+      "parentId": null,
+      "order": 10,
+      "icon": "web"
+    },
+    {
+      "id": "fe-vue",
+      "name": "Vue",
+      "module": "tech",
+      "parentId": "frontend",
+      "order": 1
+    },
+    {
+      "id": "fe-basic",
+      "name": "前端基础",
+      "module": "tech",
+      "parentId": "frontend",
+      "order": 2
+    },
+    {
+      "id": "algorithm",
+      "name": "数据结构与算法",
+      "module": "tech",
+      "parentId": null,
+      "order": 11,
+      "icon": "functions"
+    },
+    {
+      "id": "algo-structure",
+      "name": "线性表 / 树 / 堆 / 图",
+      "module": "tech",
+      "parentId": "algorithm",
+      "order": 1
+    },
+    {
+      "id": "algo-search-sort",
+      "name": "排序 / 二分 / 双指针 / 滑动窗口",
+      "module": "tech",
+      "parentId": "algorithm",
+      "order": 2
+    },
+    {
+      "id": "algo-dp",
+      "name": "动态规划 / 回溯 / 贪心",
+      "module": "tech",
+      "parentId": "algorithm",
+      "order": 3
+    },
+    {
+      "id": "algo-leetcode",
+      "name": "LeetCode 高频题",
+      "module": "tech",
+      "parentId": "algorithm",
+      "order": 4
+    },
+    {
+      "id": "devops",
+      "name": "Docker 与运维",
+      "module": "tech",
+      "parentId": null,
+      "order": 12,
+      "icon": "cloud"
+    },
+    {
+      "id": "ops-linux",
+      "name": "Linux 与 Shell",
+      "module": "tech",
+      "parentId": "devops",
+      "order": 1
+    },
+    {
+      "id": "ops-docker",
+      "name": "Docker 与 Kubernetes",
+      "module": "tech",
+      "parentId": "devops",
+      "order": 2
+    },
+    {
+      "id": "ops-cicd",
+      "name": "CI/CD 与构建",
+      "module": "tech",
+      "parentId": "devops",
+      "order": 3
+    },
+    {
+      "id": "ops-observability",
+      "name": "监控 / 日志 / 链路追踪",
+      "module": "tech",
+      "parentId": "devops",
+      "order": 4
+    },
+    {
+      "id": "pm-basic",
+      "name": "项目管理基础",
+      "module": "pm",
+      "parentId": null,
+      "order": 1,
+      "icon": "flag"
+    },
+    {
+      "id": "pm-integration-scope",
+      "name": "整合与范围管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 2,
+      "icon": "checklist"
+    },
+    {
+      "id": "pm-schedule",
+      "name": "进度管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 3,
+      "icon": "schedule"
+    },
+    {
+      "id": "pm-cost",
+      "name": "成本管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 4,
+      "icon": "payments"
+    },
+    {
+      "id": "pm-quality",
+      "name": "质量管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 5,
+      "icon": "verified"
+    },
+    {
+      "id": "pm-resource-comm",
+      "name": "资源与沟通管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 6,
+      "icon": "groups"
+    },
+    {
+      "id": "pm-risk-procurement",
+      "name": "风险与采购管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 7,
+      "icon": "warning"
+    },
+    {
+      "id": "pm-stakeholder",
+      "name": "干系人管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 8,
+      "icon": "handshake"
+    },
+    {
+      "id": "pm-agile",
+      "name": "敏捷项目管理",
+      "module": "pm",
+      "parentId": null,
+      "order": 9,
+      "icon": "bolt"
+    },
+    {
+      "id": "pm-scenario",
+      "name": "实际项目管理场景",
+      "module": "pm",
+      "parentId": null,
+      "order": 10,
+      "icon": "workspaces"
+    },
+    {
+      "id": "pm-scenario-cost",
+      "name": "成本控制场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 1
+    },
+    {
+      "id": "pm-scenario-schedule",
+      "name": "进度控制场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 2
+    },
+    {
+      "id": "pm-scenario-quality",
+      "name": "质量控制场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 3
+    },
+    {
+      "id": "pm-scenario-scope",
+      "name": "范围与需求场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 4
+    },
+    {
+      "id": "pm-scenario-team",
+      "name": "团队与沟通场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 5
+    },
+    {
+      "id": "pm-scenario-risk",
+      "name": "风险与应急场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 6
+    },
+    {
+      "id": "pm-scenario-closing",
+      "name": "验收与收尾场景",
+      "module": "pm",
+      "parentId": "pm-scenario",
+      "order": 7
+    },
+    {
+      "id": "pmp",
+      "name": "PMP 专项",
+      "module": "pmp",
+      "parentId": null,
+      "order": 1,
+      "icon": "badge"
+    },
+    {
+      "id": "pmp-pmbok6",
+      "name": "PMBOK 第六版知识体系",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 1
+    },
+    {
+      "id": "pmp-pmbok7",
+      "name": "PMBOK 第七版原则与绩效域",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 2
+    },
+    {
+      "id": "pmp-pmbok8",
+      "name": "PMBOK 第八版更新内容",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 3
+    },
+    {
+      "id": "pmp-agile",
+      "name": "敏捷与混合项目管理",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 4
+    },
+    {
+      "id": "pmp-scenario",
+      "name": "情景判断题",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 5
+    },
+    {
+      "id": "pmp-calc",
+      "name": "计算题",
+      "module": "pmp",
+      "parentId": "pmp",
+      "order": 6
+    },
+    {
+      "id": "ruankao",
+      "name": "软考高项",
+      "module": "ruankao",
+      "parentId": null,
+      "order": 1,
+      "icon": "school"
+    },
+    {
+      "id": "ruankao-comprehensive",
+      "name": "综合知识",
+      "module": "ruankao",
+      "parentId": "ruankao",
+      "order": 1
+    },
+    {
+      "id": "ruankao-case",
+      "name": "案例分析",
+      "module": "ruankao",
+      "parentId": "ruankao",
+      "order": 2
+    },
+    {
+      "id": "ruankao-essay",
+      "name": "论文训练",
+      "module": "ruankao",
+      "parentId": "ruankao",
+      "order": 3
+    },
+    {
+      "id": "jvm-overview",
+      "name": "JVM 体系与规范",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 6
+    },
+    {
+      "id": "jvm-classfile",
+      "name": "Class 文件结构与字节码",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 7
+    },
+    {
+      "id": "jvm-execution",
+      "name": "类加载案例与执行引擎",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 8
+    },
+    {
+      "id": "jvm-compile",
+      "name": "前端与后端编译优化",
+      "module": "tech",
+      "parentId": "jvm",
+      "order": 9
+    }
+  ]
+}

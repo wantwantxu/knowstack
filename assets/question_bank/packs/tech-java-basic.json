@@ -1,0 +1,2238 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-java-basic",
+  "name": "Java 基础",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "Snailclimb/JavaGuide",
+    "url": "https://github.com/Snailclimb/JavaGuide",
+    "license": "Apache-2.0"
+  },
+  "questions": [
+    {
+      "id": "tech-java-basic-001",
+      "title": "Java 是值传递还是引用传递",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "参数传递",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "值传递",
+        "引用",
+        "面试高频"
+      ],
+      "question": "Java 方法调用时实参是怎么传给形参的？为什么有人说 Java 是「值传递」，也有人说对象是「引用传递」？",
+      "answer": "Java **只有值传递**，所谓「引用传递」的说法是误解。\n\n- **基本类型**：传递的是变量值的副本，方法内修改形参不会影响实参。\n- **引用类型**：传递的是「对象引用」的副本。形参和实参是两份引用，但它们指向堆里同一个对象，所以通过形参修改对象内容（如 `list.add()`）会影响实参看到的对象；而在方法内把形参重新指向新对象（如 `list = new ArrayList<>()`）不会影响实参。\n\n```java\nvoid change(StringBuilder sb) {\n    sb.append(\"world\");   // 影响外部：同一个对象\n    sb = new StringBuilder(\"new\"); // 不影响外部：只是改了副本的指向\n}\n```",
+      "analysis": "判断是否影响外部，关键看「改的是对象内容还是引用指向」。JVM 栈帧里的局部变量表保存的是基本类型值或引用值（reference），调用方法时按值拷贝这些槽位，因此形参永远是一份独立副本。C++ 的引用传递（`int&`）才是真正的引用传递，Java 没有对应语法。",
+      "keyPoints": [
+        "只有值传递",
+        "引用类型传的是引用的副本",
+        "改对象内容会影响外部",
+        "改引用指向不影响外部"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/why-there-only-value-passing-in-java.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：Java **只有值传递**，所谓「引用传递」的说法是误解。\n\n**展开要点**：\n1. 只有值传递\n2. 引用类型传的是引用的副本\n3. 改对象内容会影响外部\n4. 改引用指向不影响外部\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-002",
+      "title": "重载和重写的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "方法重载与重写",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "多态",
+        "重载",
+        "重写"
+      ],
+      "question": "方法重载（Overload）和重写（Override）有什么区别？各自发生在什么阶段？",
+      "answer": "- **重载**：同一个类中，方法名相同、**参数列表不同**（参数个数、类型或顺序不同），与返回值类型、访问修饰符无关；属于**编译期**多态（静态分派），编译器根据实参静态类型决定调用哪个方法。\n- **重写**：子类对父类方法重新实现，方法签名（方法名 + 参数列表）必须相同；返回值类型可以是父类返回类型的子类型（协变返回），访问权限不能比父类更严格，抛出的受检异常不能比父类更宽；属于**运行期**多态（动态分派），由 JVM 根据对象实际类型决定执行哪个版本。\n\n注意：`@Override` 注解不是必须的，但强烈建议加上，编译器会帮你检查签名是否真的构成重写。",
+      "analysis": "重载是「同一个类里同名不同参」，重写是「父子类之间同名同参」。构造方法可以被重载但不能被重写；静态方法属于类，被「重写」时实际是隐藏（hide），不构成多态；private 方法和 final 方法不能被重写。",
+      "keyPoints": [
+        "重载=编译期静态分派",
+        "重写=运行期动态分派",
+        "参数列表不同 vs 签名相同",
+        "权限不能更严格"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-003",
+      "title": "接口和抽象类的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "接口与抽象类",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "面向对象",
+        "接口",
+        "抽象类"
+      ],
+      "question": "接口和抽象类有哪些共同点和区别？实际设计时该怎么选？",
+      "answer": "**共同点**：都不能被直接实例化，都可以包含抽象方法，子类/实现类必须实现这些抽象方法（除非自身也是抽象类）。\n\n**区别**：\n- 抽象类是「是不是」的关系，接口是「能不能」的关系；一个类只能继承一个抽象类，但可以实现多个接口。\n- 抽象类可以有成员变量、构造方法、非抽象方法；接口的字段默认是 `public static final` 常量，JDK 8 之前方法全部是抽象的。\n- JDK 8 起接口可以有 `default` 方法和 `static` 方法；JDK 9 起可以有 `private` 方法（用于给 default 方法复用逻辑）。\n- 接口方法默认 `public abstract`（default/static 除外），抽象类方法可以任意访问修饰符。\n\n**选择**：需要复用状态和实现代码、且子类之间有明确「is-a」关系时用抽象类；需要定义能力契约、支持多实现时用接口。",
+      "analysis": "面试常追问「为什么 Java 单继承多实现」，因为多继承会引入菱形冲突（字段与方法的歧义），而接口在 JDK 8 之前没有状态，冲突风险小。JDK 8 引入 default 方法后，接口多继承冲突需要显式用 `接口名.super.方法()` 解决。",
+      "keyPoints": [
+        "单继承 vs 多实现",
+        "抽象类有状态和构造方法",
+        "JDK8 default/static",
+        "is-a 选抽象类、has-a 能力选接口"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：共同点**：都不能被直接实例化，都可以包含抽象方法，子类/实现类必须实现这些抽象方法（除非自身也是抽象类）。\n\n**展开要点**：\n1. 单继承 vs 多实现\n2. 抽象类有状态和构造方法\n3. JDK8 default/static\n4. is-a 选抽象类、has-a 能力选接口\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-004",
+      "title": "== 与 equals() 的区别以及为什么重写 equals 要重写 hashCode",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "equals 与 hashCode",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "equals",
+        "hashCode",
+        "集合"
+      ],
+      "question": "`==` 和 `equals()` 有什么区别？为什么重写 `equals()` 时必须重写 `hashCode()`？",
+      "answer": "- `==`：基本类型比较**值**是否相等；引用类型比较**引用地址**是否相同（是否同一个对象）。\n- `equals()`：`Object` 默认实现就是 `==`；`String`、包装类等重写了它，按内容比较。\n\n**必须同时重写 hashCode 的原因**：Java 规定 `equals` 相等的对象 `hashCode` 必须相等（反之不要求）。`HashMap`/`HashSet` 先用 `hashCode` 定位桶，再用 `equals` 判断是否同一个 key。如果只重写 `equals` 不重写 `hashCode`，两个内容相同的对象会落到不同的桶，导致 `HashSet.add` 出现重复元素、`HashMap.get` 取不到值。",
+      "analysis": "重写 equals 的常规做法是：先用 `==` 快速判断同一引用，再 `instanceof` 判断类型，然后逐字段比较；重写 hashCode 时用 `Objects.hash(...)` 或 `31 * result + field.hashCode()` 的经典写法。31 是奇素数，乘法可用移位优化（`31*i == (i<<5)-i`），能较好地分散哈希值。",
+      "keyPoints": [
+        "== 比较值或地址",
+        "equals 默认即 ==",
+        "equals 相等则 hashCode 必相等",
+        "HashMap 先 hash 后 equals"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- `==`：基本类型比较**值**是否相等；引用类型比较**引用地址**是否相同（是否同一个对象）。\n\n**展开要点**：\n1. == 比较值或地址\n2. equals 默认即 ==\n3. equals 相等则 hashCode 必相等\n4. HashMap 先 hash 后 equals\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-005",
+      "title": "深拷贝、浅拷贝与引用拷贝",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "对象拷贝",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "拷贝",
+        "克隆"
+      ],
+      "question": "关于对象的深拷贝、浅拷贝和引用拷贝，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "引用拷贝会创建新的对象，浅拷贝只复制引用"
+        },
+        {
+          "key": "B",
+          "text": "浅拷贝会复制对象本身，但对象内部的引用类型字段仍指向原对象指向的对象"
+        },
+        {
+          "key": "C",
+          "text": "深拷贝只能靠实现 Cloneable 并重写 clone() 完成，无法通过序列化实现"
+        },
+        {
+          "key": "D",
+          "text": "只要实现了 Cloneable 接口并重写 clone()，就一定能得到深拷贝"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- A 错：引用拷贝只是把引用赋给另一个变量（如 `b = a`），不创建新对象。\n- B 对：浅拷贝（默认 `Object.clone()`）创建新对象并复制各字段值，引用类型字段复制的是引用，因此新旧对象共享内部对象。\n- C 错：把对象序列化再反序列化是实现深拷贝的经典方式之一（借助 `ByteArrayOutputStream` + `ObjectInputStream`），并非只有 clone 一种。\n- D 错：`Cloneable` 只是允许调用 `clone()` 的标记接口，默认实现是浅拷贝，深拷贝需要在 `clone()` 中手动复制每个引用字段。",
+      "keyPoints": [
+        "引用拷贝不新建对象",
+        "浅拷贝共享内部引用对象",
+        "深拷贝递归复制",
+        "Cloneable 只是标记接口"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-006",
+      "title": "面向对象三大特征",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "面向对象基础",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "封装",
+        "继承",
+        "多态"
+      ],
+      "question": "面向对象的三大特征是什么？分别解决了什么问题？",
+      "answer": "- **封装**：把数据和操作数据的方法封装在类内部，通过访问修饰符隐藏实现细节，只暴露必要接口。好处是降低耦合、便于维护和校验数据合法性。\n- **继承**：子类复用父类的属性和方法（`extends`），Java 单继承。好处是代码复用与建立类型层次；代价是耦合度高、层次过深难以维护，因此有「组合优于继承」的说法。\n- **多态**：同一个接口或父类引用，在运行期表现出不同的行为。实现方式是「继承/实现 + 方法重写 + 父类引用指向子类对象」，必要条件是重写、继承和父类引用指向子类对象。多态让调用方面向抽象编程，新增子类无需修改调用方代码。",
+      "analysis": "面试时不要只背三个词，重点说清「多态的三个必要条件」和「编译期看左边、运行期看右边」。字段不存在多态（字段访问由编译期静态类型决定），静态方法也不存在多态。",
+      "keyPoints": [
+        "封装隐藏实现",
+        "继承复用但耦合高",
+        "多态三条件",
+        "编译期看左边运行期看右边"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-007",
+      "title": "静态方法为什么不能调用非静态成员",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "static 关键字",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "static",
+        "类加载"
+      ],
+      "question": "在静态方法中直接访问类的非静态成员变量会编译失败，根本原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "静态方法在类加载阶段执行，那时非静态成员变量还未分配内存"
+        },
+        {
+          "key": "B",
+          "text": "非静态成员属于对象实例，静态方法调用时不依赖任何实例，JVM 无法确定访问哪个对象的成员"
+        },
+        {
+          "key": "C",
+          "text": "Java 语法规定静态方法中不能出现 this 以外的任何实例引用"
+        },
+        {
+          "key": "D",
+          "text": "非静态成员变量默认是线程不安全的，静态方法禁止访问"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- A 错：静态方法本身在类加载后即可被调用，但「类加载阶段执行」不是禁止访问非静态成员的直接原因。\n- B 对：`static` 方法属于类，调用时不需要实例，而非静态成员必须通过具体对象访问，缺少目标对象，因此编译器直接报错。\n- C 错：静态方法里确实不能使用 `this`/`super`，但这只是同一问题的表现，不是根本原因；静态方法可以通过参数传入的对象访问其非静态成员。\n- D 错：线程安全与是否允许访问无关。",
+      "keyPoints": [
+        "静态方法属于类",
+        "非静态成员属于实例",
+        "静态方法无 this",
+        "可通过参数对象访问实例成员"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-008",
+      "title": "构造方法能否被重写",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "构造方法",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "构造方法",
+        "重写"
+      ],
+      "question": "判断：构造方法可以被 `override`（重写）。",
+      "answer": "false",
+      "analysis": "错误。构造方法不能被继承（构造方法不属于成员，子类无法继承父类构造方法），因此也谈不上重写；但构造方法**可以被重载**（同一个类中定义多个参数列表不同的构造方法）。子类构造方法会隐式或显式（`super(...)`）调用父类构造方法。",
+      "keyPoints": [
+        "构造方法不能继承",
+        "不能重写但能重载",
+        "子类构造先调父类构造",
+        "super 必须是第一条语句"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-009",
+      "title": "Object 类的常见方法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "Object 类",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Object",
+        "基础"
+      ],
+      "question": "下列方法中，**属于 `java.lang.Object` 类**的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "hashCode()"
+        },
+        {
+          "key": "B",
+          "text": "equals(Object obj)"
+        },
+        {
+          "key": "C",
+          "text": "compareTo(Object obj)"
+        },
+        {
+          "key": "D",
+          "text": "wait()"
+        },
+        {
+          "key": "E",
+          "text": "getClass()"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "analysis": "- A 对：`hashCode()` 是 Object 的 native 方法。\n- B 对：`equals(Object)` 定义在 Object 中，默认比较引用。\n- C 错：`compareTo` 定义在 `java.lang.Comparable` 接口中，Object 没有该方法。\n- D 对：`wait()`/`notify()`/`notifyAll()` 都是 Object 的 final 方法，配合 synchronized 实现线程协作。\n- E 对：`getClass()` 返回运行时类对象（Class 实例），是 final 方法。",
+      "keyPoints": [
+        "Object 有 equals/hashCode/toString",
+        "wait/notify 属于 Object",
+        "getClass 返回运行时类型",
+        "compareTo 属于 Comparable"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-010",
+      "title": "成员变量与局部变量的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "变量",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "变量",
+        "内存区域"
+      ],
+      "question": "成员变量和局部变量有什么区别？",
+      "answer": "- **定义位置**：成员变量在类中、方法外；局部变量在方法、构造方法或代码块内部（含参数）。\n- **默认值**：成员变量有默认值（数值 0、boolean false、引用 null）；局部变量**必须显式初始化**后才能使用。\n- **修饰符**：成员变量可用 `public/protected/private/static/final/transient/volatile` 修饰；局部变量只能用 `final`，且不能用访问修饰符和 `static`。\n- **生命周期**：成员变量随对象创建而存在、随对象被回收而消失（静态变量随类加载存在）；局部变量随方法调用入栈创建、方法结束出栈销毁。\n- **存储位置**：成员变量在堆中对象实例里（静态变量在方法区/元空间）；局部变量在虚拟机栈的栈帧局部变量表中。\n- **内存回收**：成员变量随对象被 GC 回收，局部变量随栈帧出栈自动释放。",
+      "analysis": "常见追问是「为什么局部变量必须初始化」：因为局部变量表里的槽位在方法调用时才分配，JVM 不会像堆对象那样清零，不初始化就是不确定值，编译器为保证安全直接禁止使用。",
+      "keyPoints": [
+        "成员变量有默认值",
+        "局部变量必须初始化",
+        "成员变量在堆/局部变量在栈",
+        "局部变量只能用 final"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-011",
+      "title": "基本类型与包装类型的区别及缓存机制",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "包装类型",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "包装类",
+        "自动装箱",
+        "缓存"
+      ],
+      "question": "基本类型和包装类型有什么区别？包装类型的缓存机制了解吗？",
+      "answer": "**区别**：\n- 基本类型有默认值，包装类型默认 `null`；\n- 基本类型不是对象，不能调用方法、不能用于泛型；包装类型是对象，可以为 null，适合表达「无值」；\n- 存储位置：基本类型局部变量在栈，包装类型对象在堆；\n- 性能：基本类型更省内存、无装箱开销。\n\n**缓存机制**：`Byte/Short/Integer/Long` 缓存 **-128~127**，`Character` 缓存 0~127，`Boolean` 缓存 TRUE/FALSE。`Integer` 可通过 `-XX:AutoBoxCacheMax=<size>` 调整上限。\n\n```java\nInteger a = 127, b = 127;\nSystem.out.println(a == b); // true，命中缓存\nInteger c = 128, d = 128;\nSystem.out.println(c == d); // false，超出缓存，新建对象\n```\n\n**自动装箱/拆箱**本质是编译器插入 `Integer.valueOf()` / `intValue()`；注意拆箱 null 会抛 `NullPointerException`。",
+      "analysis": "业务里建议用 `equals` 比较包装类型而不是 `==`。另外要注意三目运算符的自动拆箱坑：`Integer i = flag ? 1 : null;` 在条件为 false 时会 NPE，因为三目运算会把两个分支统一为基本类型 int。",
+      "keyPoints": [
+        "包装类型默认 null",
+        "Integer 缓存 -128~127",
+        "装箱=valueOf 拆箱=intValue",
+        "拆箱 null 抛 NPE"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-012",
+      "title": "Integer 缓存范围导致的 == 比较结果",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "包装类型缓存",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Integer",
+        "缓存",
+        "陷阱"
+      ],
+      "question": "执行下面代码，输出是？\n\n```java\nInteger i1 = 100, i2 = 100;\nInteger i3 = 200, i4 = 200;\nSystem.out.println((i1 == i2) + \" \" + (i3 == i4));\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "true true"
+        },
+        {
+          "key": "B",
+          "text": "true false"
+        },
+        {
+          "key": "C",
+          "text": "false false"
+        },
+        {
+          "key": "D",
+          "text": "编译报错"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`Integer.valueOf` 对 -128~127 之间的值返回缓存对象，`i1`/`i2` 指向同一对象，所以 `==` 为 true；200 超出默认缓存范围，`i3`/`i4` 是两个不同对象，`==` 为 false。\n- A 错：忽略了缓存上限。\n- C 错：100 在缓存范围内。\n- D 错：代码合法，`Integer` 赋值是自动装箱。",
+      "keyPoints": [
+        "自动装箱调 valueOf",
+        "默认缓存 -128~127",
+        "超出范围新建对象",
+        "包装类比较用 equals"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-013",
+      "title": "异常体系：Exception 与 Error、Checked 与 Unchecked",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "异常体系",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "异常",
+        "Throwable"
+      ],
+      "question": "Java 异常体系是怎么划分的？Checked Exception 和 Unchecked Exception 有什么区别？",
+      "answer": "顶层是 `Throwable`，下分：\n- **Error**：程序无法处理的严重错误，通常是 JVM 或系统级问题（`OutOfMemoryError`、`StackOverflowError`、`NoClassDefFoundError`），一般不捕获。\n- **Exception**：程序可以处理的异常，又分：\n  - **受检异常（Checked）**：`IOException`、`SQLException`、`ClassNotFoundException` 等，编译器强制要求捕获或用 `throws` 声明。\n  - **非受检异常（Unchecked）**：`RuntimeException` 及其子类（`NullPointerException`、`IndexOutOfBoundsException`、`IllegalArgumentException`、`ArithmeticException`），编译器不强制处理，通常是编程错误。",
+      "analysis": "《Effective Java》建议对可恢复的条件使用受检异常、对编程错误使用运行时异常。实际项目更常见的是「业务异常统一用自定义 RuntimeException + 全局异常处理器」，避免受检异常层层 `throws` 污染方法签名。",
+      "keyPoints": [
+        "Throwable 分 Error 和 Exception",
+        "RuntimeException 是非受检",
+        "受检异常必须 catch 或 throws",
+        "Error 一般不捕获"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-03.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-014",
+      "title": "finally 中的代码一定会执行吗",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-oop",
+      "knowledgePoint": "异常处理",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "finally",
+        "try-with-resources"
+      ],
+      "question": "`finally` 里的代码一定会执行吗？什么情况下不会？`try-with-resources` 解决了什么问题？",
+      "answer": "**不一定**。以下情况 `finally` 不会执行：\n- 在 `try`/`catch` 中调用了 `System.exit()` 或 JVM 崩溃；\n- 线程被强制中断/杀死（如 `Thread.stop`、进程被 kill -9）；\n- `try` 块陷入死循环永不退出。\n\n另外 `finally` 中 `return` 会**覆盖** try/catch 中的 return 或吞掉异常，是应当避免的反模式。\n\n**try-with-resources**（JDK 7+）：实现 `AutoCloseable` 的资源可写在 `try(...)` 中，退出时自动按声明的**逆序**调用 `close()`，且 `close()` 抛出的异常会被 `addSuppressed` 挂到主异常上，不会掩盖主异常。\n\n```java\ntry (InputStream in = new FileInputStream(\"a.txt\");\n     OutputStream out = new FileOutputStream(\"b.txt\")) {\n    // 使用资源\n} // 自动关闭 out，再关闭 in\n```",
+      "analysis": "try-with-resources 优于手写 finally 的两点：一是不会漏关资源（异常路径也保证关闭），二是异常信息完整（传统写法中 close 抛异常会覆盖 try 内的异常）。JDK 9 起可以在 try 中引用已声明的 final 变量。",
+      "keyPoints": [
+        "System.exit 时不执行 finally",
+        "finally 中 return 会吞异常",
+        "try-with-resources 自动逆序关闭",
+        "addSuppressed 保留被抑制异常"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-03.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-015",
+      "title": "String 为什么是不可变的",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "String 不可变性",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "String",
+        "不可变",
+        "常量池"
+      ],
+      "question": "`String` 为什么设计成不可变？不可变带来了哪些好处？",
+      "answer": "`String` 不可变由三点保证：\n1. `String` 类被 `final` 修饰，不能被继承；\n2. 内部 `value` 数组是 `private final`，且没有任何修改它的方法；\n3. 所有看似修改的方法（`substring`、`replace`、`concat`）都是**返回新对象**。\n\n**好处**：\n- **常量池复用**：相同字面量可以共享一份内存；\n- **哈希缓存**：`hash` 字段只算一次并缓存，作为 HashMap 的 key 效率高；\n- **线程安全**：不可变对象天然线程安全，可以安全地跨线程共享；\n- **安全性**：类加载、文件路径、网络地址等场景下，值被篡改会造成安全漏洞；\n- **类加载与 intern 的确定性**：字符串作为锁对象或常量时行为可预期。",
+      "analysis": "补充：JDK 9 起 `String` 内部从 `char[]`（UTF-16，2 字节/字符）改为 `byte[]` + `coder` 标记（Latin-1 紧凑字符串），内存占用明显下降，但对外仍是不可变语义。",
+      "keyPoints": [
+        "final 类 + private final value",
+        "方法返回新对象",
+        "常量池复用与 hash 缓存",
+        "天然线程安全"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：`String` 不可变由三点保证：\n\n\n**展开要点**：\n1. final 类 + private final value\n2. 方法返回新对象\n3. 常量池复用与 hash 缓存\n4. 天然线程安全\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-016",
+      "title": "String、StringBuffer、StringBuilder 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串类对比",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "String",
+        "StringBuilder",
+        "线程安全"
+      ],
+      "question": "`String`、`StringBuffer`、`StringBuilder` 三者有什么区别？各自适用什么场景？",
+      "answer": "- **String**：不可变，每次拼接都会产生新对象，适合少量拼接和常量场景。\n- **StringBuffer**：可变（内部 `char[]`/`byte[]` 可扩容），方法用 `synchronized` 修饰，**线程安全**，但有同步开销。\n- **StringBuilder**：可变，**线程不安全**，单线程下性能最好，JDK 5 引入。\n\n三者都继承自 `AbstractStringBuilder`（String 直接实现 CharSequence）。\n\n**场景**：单线程大量拼接用 `StringBuilder`；多线程共享同一个拼接器用 `StringBuffer`（实际更推荐用局部 StringBuilder 或不可变结果）；少量拼接或常量直接用 String。",
+      "analysis": "性能差异的原因：String 拼接会产生中间对象和 GC 压力；StringBuilder 只需一次数组扩容；StringBuffer 的 synchronized 在高并发下还会造成锁竞争。JDK 8 之后编译器会把 `a + b + c` 优化成 StringBuilder 链式调用，但**循环内拼接**仍会在每轮新建 StringBuilder，应手动提到循环外。",
+      "keyPoints": [
+        "String 不可变",
+        "StringBuffer 同步线程安全",
+        "StringBuilder 单线程最快",
+        "循环拼接要手动用 StringBuilder"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **String**：不可变，每次拼接都会产生新对象，适合少量拼接和常量场景。\n\n**展开要点**：\n1. String 不可变\n2. StringBuffer 同步线程安全\n3. StringBuilder 单线程最快\n4. 循环拼接要手动用 StringBuilder\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-017",
+      "title": "new String(\"abc\") 创建了几个对象",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串常量池",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "String",
+        "常量池",
+        "面试题"
+      ],
+      "question": "执行 `String s = new String(\"abc\");` 这行代码，会创建几个字符串对象？",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 个，只在堆上创建 s 指向的对象"
+        },
+        {
+          "key": "B",
+          "text": "1 个或 2 个：常量池中若已存在 \"abc\" 则只新建堆对象，否则常量池与堆各一个"
+        },
+        {
+          "key": "C",
+          "text": "2 个，无论常量池中是否已有 \"abc\" 都会再往常量池放一份"
+        },
+        {
+          "key": "D",
+          "text": "3 个：常量池一份、堆一份、s 引用一份"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：字面量 `\"abc\"` 会先在字符串常量池中查找，不存在则在池中创建；`new String(...)` 一定会在堆上创建一个新对象并复制内容。因此池中已有时共 1 个新对象（堆），否则共 2 个。\n- A 错：忽略了字面量首次出现时在常量池的创建。\n- C 错：常量池有去重机制，相同字面量只保留一份。\n- D 错：引用变量不是对象。",
+      "keyPoints": [
+        "字面量先进常量池",
+        "new 一定在堆上新建",
+        "常量池去重",
+        "结果取决于池中是否已有"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-018",
+      "title": "字符串常量池的作用与 intern 方法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串常量池",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "String",
+        "intern",
+        "常量池"
+      ],
+      "question": "字符串常量池有什么作用？`String.intern()` 做了什么？JDK 6 与 JDK 7+ 有什么区别？",
+      "answer": "**作用**：避免重复创建相同内容的字符串，节省内存，并让字符串比较可以用 `==`（针对字面量）。\n\n**intern()**：如果常量池中已存在与该字符串内容相同的对象，则返回池中对象的引用；否则把该字符串「放入」池中并返回池中引用。\n\n**版本差异**：\n- JDK 6 及之前：常量池在永久代，intern 时会**复制**一份到永久代，返回永久代中的新对象；\n- JDK 7 及之后：常量池移到了**堆**中，intern 时若池中没有，则**记录堆中该对象的引用**（不再复制），返回的就是原堆对象。\n\n```java\nString s1 = new String(\"a\") + new String(\"b\"); // 堆上 \"ab\"\nString s2 = s1.intern();\nString s3 = \"ab\";\nSystem.out.println(s1 == s3); // JDK 7+ 为 true（JDK 6 为 false）\n```",
+      "analysis": "intern 的典型用途是大量重复字符串的内存优化（如日志、配置中的重复键）。注意不要滥用：intern 后的字符串会长期驻留在池中难以回收，且 intern 本身有查找开销。",
+      "keyPoints": [
+        "常量池去重省内存",
+        "intern 返回池中引用",
+        "JDK6 复制到永久代",
+        "JDK7+ 记录堆对象引用"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 7+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-019",
+      "title": "字符串 + 运算的编译期优化",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串拼接",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "String",
+        "编译期优化"
+      ],
+      "question": "判断：下面两行代码中，`s1 == s2` 的结果是 `true`。\n\n```java\nString s1 = \"a\" + \"b\";\nString s2 = \"ab\";\n```",
+      "answer": "true",
+      "analysis": "正确。`\"a\" + \"b\"` 中的两个操作数都是**编译期常量**，javac 会在编译期完成拼接并把结果放入 class 文件常量池，因此 `s1` 与 `s2` 指向常量池中的同一个对象，`==` 为 true。但如果是 `String a = \"a\"; String s1 = a + \"b\";`（变量参与），运行期才会通过 StringBuilder 拼接并产生新对象，`==` 为 false。",
+      "keyPoints": [
+        "常量拼接编译期完成",
+        "结果进常量池",
+        "变量参与则运行期拼接",
+        "比较内容始终用 equals"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-020",
+      "title": "StringBuilder 的初始容量与扩容",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "StringBuilder",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 2,
+      "tags": [
+        "StringBuilder",
+        "扩容"
+      ],
+      "question": "使用无参构造 `new StringBuilder()` 创建对象后，再调用 `append(\"hello\")`，其内部字符数组会发生什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "无参构造时内部数组为空（长度 0），append 时才扩容到 16"
+        },
+        {
+          "key": "B",
+          "text": "无参构造时内部数组长度为 16，append 5 个字符后仍为 16，不发生扩容"
+        },
+        {
+          "key": "C",
+          "text": "append 之后数组长度会立即变为 34（16 * 2 + 2）"
+        },
+        {
+          "key": "D",
+          "text": "StringBuilder 与 StringBuffer 的默认容量不同，StringBuffer 默认为 32"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- A 错：`new StringBuilder()` 实际调用 `super(16)`，一开始就分配了长度 16 的数组（JDK 8 起 `StringBuilder` 内部是 `byte[]`）。\n- B 对：`append(\"hello\")` 只占用 5 个字符位，未超过容量 16，不触发扩容。\n- C 错：扩容只发生在容量不足时，且新容量为「旧容量 * 2 + 2」，即 16 → 34。\n- D 错：`StringBuilder` 与 `StringBuffer` 的默认容量都是 16，扩容策略也相同（都继承 `AbstractStringBuilder`）。",
+      "keyPoints": [
+        "默认容量 16",
+        "超出才扩容",
+        "扩容为 旧容量*2+2",
+        "预估长度可减少扩容次数"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-021",
+      "title": "String 不可变带来的好处",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "String 不可变性",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "String",
+        "线程安全"
+      ],
+      "question": "下列哪些是 `String` 设计为不可变对象带来的**直接好处**？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可以作为 HashMap 的 key，且 hash 值可以缓存"
+        },
+        {
+          "key": "B",
+          "text": "多线程共享同一个 String 对象不需要加锁"
+        },
+        {
+          "key": "C",
+          "text": "相同字面量可以复用常量池中的同一份内存"
+        },
+        {
+          "key": "D",
+          "text": "字符串拼接时不会产生任何新对象，性能优于 StringBuilder"
+        },
+        {
+          "key": "E",
+          "text": "作为类加载路径、网络地址等参数时不会被中途篡改，安全性更高"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "- A 对：不可变保证 hash 缓存（`hash` 字段惰性计算后不再变化）安全有效。\n- B 对：不可变对象天然线程安全，读写无可见性和原子性问题。\n- C 对：不可变是常量池复用的前提，否则复用同一对象会被互相影响。\n- D 错：恰恰相反，String 拼接每次都产生新对象，性能不如 StringBuilder。\n- E 对：防止调用方在传递过程中修改内容，是不可变性的典型安全价值。",
+      "keyPoints": [
+        "hash 缓存安全",
+        "天然线程安全",
+        "常量池复用前提",
+        "参数防篡改"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-022",
+      "title": "字符串拼接用 + 还是 StringBuilder",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-string",
+      "knowledgePoint": "字符串拼接",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "String",
+        "性能",
+        "编译优化"
+      ],
+      "question": "字符串拼接到底用 `+` 还是 `StringBuilder`？编译器做了什么优化？",
+      "answer": "- **常量之间的拼接**（如 `\"a\" + \"b\"`、被 `final` 修饰的常量变量）：javac 在**编译期**直接折叠成一个常量，性能最好。\n- **单条语句中的变量拼接**（如 `String s = a + b + c;`）：编译器会改写为 `new StringBuilder().append(a).append(b).append(c).toString()`，与手写 StringBuilder 基本等价。\n- **循环中的拼接**：每次循环都会新建 StringBuilder 并产生中间字符串，**必须手动把 StringBuilder 提到循环外**。\n\n```java\n// 反例：每轮新建 StringBuilder\nString s = \"\";\nfor (String item : list) { s += item; }\n\n// 正例\nStringBuilder sb = new StringBuilder();\nfor (String item : list) { sb.append(item); }\nString s = sb.toString();\n```",
+      "analysis": "另外注意 `StringBuilder` 的 `append` 链式调用返回自身，可以连续写；`String.join()`、`String.format()`、Stream 的 `Collectors.joining()` 在不同场景下也可以替代手写循环，性能和可读性都更好。",
+      "keyPoints": [
+        "常量拼接编译期折叠",
+        "单语句变量拼接自动转 StringBuilder",
+        "循环内必须手动提出来",
+        "可用 String.join/joining"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-023",
+      "title": "List、Set、Queue、Map 四者的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "集合框架概览",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "集合",
+        "Collection",
+        "Map"
+      ],
+      "question": "Java 集合框架中 List、Set、Queue、Map 有什么区别？",
+      "answer": "- **List**：元素**有序、可重复**，可通过下标随机访问；实现有 `ArrayList`（数组）、`LinkedList`（双向链表）。\n- **Set**：元素**不可重复**，通常无序；实现有 `HashSet`（哈希表）、`LinkedHashSet`（哈希表 + 链表维护插入序）、`TreeSet`（红黑树，排序）。\n- **Queue**：队列，遵循先进先出或优先级出队；`Deque` 是双端队列；阻塞队列 `BlockingQueue` 用于生产者-消费者模型。\n- **Map**：键值对，key 不可重复、value 可重复；`HashMap`、`LinkedHashMap`、`TreeMap`、`Hashtable`、`ConcurrentHashMap`。\n\nList/Set/Queue 都继承自 `Collection`，Map 不继承 `Collection`。",
+      "analysis": "选型口诀：需要随机访问用 ArrayList，频繁头尾增删用 LinkedList/ArrayDeque，需要去重用 HashSet，需要有序去重用 TreeSet，需要保持插入顺序用 LinkedHashSet，键值映射用 HashMap，排序键用 TreeMap，并发场景用 ConcurrentHashMap。",
+      "keyPoints": [
+        "List 有序可重复",
+        "Set 不可重复",
+        "Queue 先进先出",
+        "Map 键值对且 key 唯一"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-024",
+      "title": "ArrayList 的扩容机制",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ArrayList",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "ArrayList",
+        "扩容"
+      ],
+      "question": "`ArrayList` 的扩容机制是怎样的？为什么建议指定初始容量？",
+      "answer": "- 无参构造 `new ArrayList()` 时，JDK 8+ 内部数组是**空数组**，第一次 `add` 才分配默认容量 **10**（JDK 7 之前构造时就分配 10）。\n- 扩容时计算 `newCapacity = oldCapacity + (oldCapacity >> 1)`，即**扩容为原来的 1.5 倍**；`ArrayList` 使用 `Arrays.copyOf` 把元素复制到新数组，是一次 O(n) 操作。\n- 扩容后旧数组变成垃圾，可能触发 GC。\n\n**建议**：如果能预估元素数量，用 `new ArrayList<>(capacity)` 一次分配到位，避免多次扩容和数组拷贝。",
+      "analysis": "与 `Vector` 的区别：`Vector` 扩容为原来的 2 倍且方法全部 synchronized（线程安全但性能差），已被淘汰。`ArrayList` 不是线程安全的，并发场景用 `CopyOnWriteArrayList` 或 `Collections.synchronizedList`。",
+      "keyPoints": [
+        "默认容量 10",
+        "扩容 1.5 倍",
+        "Arrays.copyOf 拷贝",
+        "预估容量减少扩容"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-025",
+      "title": "ArrayList 与 LinkedList 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "List 实现对比",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "ArrayList",
+        "LinkedList",
+        "性能"
+      ],
+      "question": "`ArrayList` 和 `LinkedList` 有什么区别？各自的适用场景？",
+      "answer": "- **底层结构**：`ArrayList` 是动态数组（`Object[]`）；`LinkedList` 是双向链表（`Node` 节点）。\n- **随机访问**：`ArrayList` 实现了 `RandomAccess`，`get(i)` 是 O(1)；`LinkedList` 需要从头遍历，是 O(n)。\n- **增删**：在**中间位置**插入/删除，`ArrayList` 需要搬移元素 O(n)，`LinkedList` 只需改指针 O(1)（但要先定位到位置，仍是 O(n)）；在**尾部**追加，两者都接近 O(1)。\n- **内存**：`ArrayList` 有容量预留和扩容浪费；`LinkedList` 每个节点要多存前后指针，内存开销更大。\n- **接口**：`LinkedList` 还实现了 `Deque`，可以当栈/队列使用；`ArrayList` 不行（`ArrayDeque` 是数组版双端队列）。\n\n**结论**：绝大多数场景用 `ArrayList`；需要频繁在头部插入删除或需要 Deque 能力时考虑 `LinkedList`/`ArrayDeque`。",
+      "analysis": "「LinkedList 增删一定比 ArrayList 快」是常见误区：如果通过下标操作，LinkedList 定位节点本身就要 O(n)；只有通过迭代器在已知位置增删才是 O(1)。",
+      "keyPoints": [
+        "数组 vs 双向链表",
+        "随机访问 O(1) vs O(n)",
+        "LinkedList 定位仍 O(n)",
+        "LinkedList 实现 Deque"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **底层结构**：`ArrayList` 是动态数组（`Object[]`）；`LinkedList` 是双向链表（`Node` 节点）。\n\n**展开要点**：\n1. 数组 vs 双向链表\n2. 随机访问 O(1) vs O(n)\n3. LinkedList 定位仍 O(n)\n4. LinkedList 实现 Deque\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-026",
+      "title": "ArrayList 中间位置插入的时间复杂度",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "时间复杂度",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "ArrayList",
+        "复杂度"
+      ],
+      "question": "对一个已有 n 个元素的 `ArrayList` 执行 `list.add(0, x)`（在头部插入），时间复杂度是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "摊还 O(1)"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：头部插入需要把原有 n 个元素整体后移一位，`System.arraycopy` 是 O(n)；若触发扩容还要再拷贝一次。\n- A 错：只有 `add(x)`（尾部追加）才是摊还 O(1)。\n- B 错：数组插入与对数无关。\n- D 错：摊还 O(1) 描述的是尾部追加（扩容成本被均摊），不适用于指定位置插入。",
+      "keyPoints": [
+        "头部插入需整体后移",
+        "arraycopy 是 O(n)",
+        "尾部追加摊还 O(1)",
+        "随机访问 O(1)"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-027",
+      "title": "HashMap 的底层实现（JDK 7 与 JDK 8）",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "HashMap",
+        "红黑树",
+        "哈希"
+      ],
+      "question": "`HashMap` 的底层结构是什么？JDK 1.7 和 JDK 1.8 有什么变化？",
+      "answer": "- **JDK 1.7**：**数组 + 链表**。key 的 `hashCode()` 经扰动函数处理后，用 `(n - 1) & hash` 定位数组下标，哈希冲突用**拉链法**（头插）。\n- **JDK 1.8**：**数组 + 链表 + 红黑树**。当链表长度**大于 8** 且数组长度**大于等于 64** 时，链表转为红黑树；当树中节点数**小于 6** 时退化回链表（防止频繁转换）。插入方式改为**尾插**。\n\nJDK 1.8 的扰动函数：`hash = (h = key.hashCode()) ^ (h >>> 16)`，把高 16 位混入低位，减少冲突。\n\n其他要点：默认容量 16、负载因子 0.75、扩容为原来的 2 倍、线程不安全。",
+      "analysis": "为什么是 8 和 64：泊松分布下链表长度达到 8 的概率极低（小于千万分之一），8 是性能与空间的平衡点；数组长度小于 64 时优先扩容（成本低、收益大），避免过早引入维护成本高的红黑树。",
+      "keyPoints": [
+        "JDK7 数组+链表头插",
+        "JDK8 数组+链表+红黑树尾插",
+        "树化阈值 8 且数组>=64",
+        "负载因子 0.75 扩容 2 倍"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **JDK 1.7**：**数组 + 链表**。\n\n**展开要点**：\n1. JDK7 数组+链表头插\n2. JDK8 数组+链表+红黑树尾插\n3. 树化阈值 8 且数组>=64\n4. 负载因子 0.75 扩容 2 倍\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-028",
+      "title": "HashMap 的长度为什么是 2 的幂次方",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "HashMap",
+        "位运算"
+      ],
+      "question": "`HashMap` 的数组长度为什么必须是 2 的幂次方？",
+      "answer": "因为定位下标用的是位运算 `(n - 1) & hash`，当 n 是 2 的幂时 `n - 1` 的二进制是**全 1**（如 16-1=0b1111），此时按位与等价于取模 `hash % n`，但位运算比取模快得多。\n\n另一个好处是**扩容时元素迁移高效**：扩容为 2 倍后，元素要么留在原位置 `j`，要么移动到 `j + oldCap`，只需判断 `(e.hash & oldCap) == 0`，不需要重新计算 hash。\n\n`HashMap` 通过 `tableSizeFor()` 方法把传入的初始容量向上取整到最近的 2 的幂。",
+      "analysis": "如果长度不是 2 的幂，`n-1` 的二进制会有 0 位，按位与会让某些下标永远取不到，元素分布不均，哈希冲突概率上升。",
+      "keyPoints": [
+        "(n-1)&hash 等价取模",
+        "位运算更快",
+        "扩容迁移只需判一位",
+        "tableSizeFor 向上取 2 的幂"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-029",
+      "title": "HashMap 链表转红黑树的阈值",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "HashMap",
+        "红黑树"
+      ],
+      "question": "JDK 8 的 `HashMap` 中，链表转换为红黑树需要同时满足什么条件？",
+      "options": [
+        {
+          "key": "A",
+          "text": "链表长度达到 8 即可"
+        },
+        {
+          "key": "B",
+          "text": "链表长度大于 8 且数组长度大于等于 64"
+        },
+        {
+          "key": "C",
+          "text": "链表长度大于 8 且数组长度大于等于 32"
+        },
+        {
+          "key": "D",
+          "text": "链表长度达到 6 且数组长度达到 16"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`treeifyBin()` 中先判断 `tab.length < MIN_TREEIFY_CAPACITY(64)` 则优先 `resize()` 扩容，只有链表节点数**大于** TREEIFY_THRESHOLD(8)（即达到 9 个）且数组长度 >= 64 时才真正树化。\n- A 错：缺少数组长度条件，且阈值是「大于 8」而非「达到 8」。\n- C 错：数组长度阈值是 64，不是 32。\n- D 错：6 是树退化为链表的阈值（UNTREEIFY_THRESHOLD），不是树化阈值。",
+      "keyPoints": [
+        "TREEIFY_THRESHOLD=8",
+        "MIN_TREEIFY_CAPACITY=64",
+        "不满足先扩容",
+        "退化阈值 6"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-030",
+      "title": "HashMap 为什么线程不安全",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 并发问题",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "HashMap",
+        "线程安全",
+        "死循环"
+      ],
+      "question": "`HashMap` 为什么线程不安全？JDK 1.7 的死循环问题是怎么回事？",
+      "answer": "**线程不安全的原因**：\n1. `put` 不是原子操作：多线程同时 put 可能导致**元素覆盖丢失**（后写的覆盖先写的）；\n2. 扩容时 `resize()` 会重建数组并迁移节点，多线程同时扩容可能造成**数据丢失**或链表结构错乱；\n3. 一个线程扩容后，另一个线程可能读到旧表，出现**数据不可见**。\n\n**JDK 1.7 死循环**：扩容迁移采用**头插法**，并发扩容时两个线程可能把同一条链表的 `next` 指针互相覆盖，形成**环形链表**；之后 `get()` 遍历链表时就会陷入死循环，CPU 飙到 100%。\n\n**JDK 1.8** 改用尾插，环形链表问题基本消除，但**数据覆盖丢失**依然存在，所以并发场景必须用 `ConcurrentHashMap`。",
+      "analysis": "补充：`size` 字段在 JDK 7 是普通 int、JDK 8 改为 `volatile` + `LongAdder` 风格计数，但仍不保证 put 的原子性。面试要点是「HashMap 死循环是 JDK 7 头插导致，JDK 8 只是解决了死循环，没有变成线程安全」。",
+      "keyPoints": [
+        "put 非原子会丢数据",
+        "并发扩容结构错乱",
+        "JDK7 头插形成环",
+        "JDK8 尾插只是消除死循环"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：线程不安全的原因**：\n\n\n**展开要点**：\n1. put 非原子会丢数据\n2. 并发扩容结构错乱\n3. JDK7 头插形成环\n4. JDK8 尾插只是消除死循环\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-031",
+      "title": "ConcurrentHashMap 的实现与 JDK 7/8 差异",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ConcurrentHashMap",
+      "questionType": "recall",
+      "difficulty": 5,
+      "frequency": 5,
+      "tags": [
+        "ConcurrentHashMap",
+        "并发容器",
+        "CAS"
+      ],
+      "question": "`ConcurrentHashMap` 是怎么保证线程安全的？JDK 1.7 和 JDK 1.8 的实现有什么不同？",
+      "answer": "**JDK 1.7：分段锁（Segment）**\n- 内部是一个 `Segment[]`，每个 Segment 继承 `ReentrantLock`，管理若干个桶（HashEntry）；\n- 并发度等于 Segment 数量（默认 16），不同 Segment 的写操作互不阻塞；\n- 读操作不加锁（HashEntry 的 value 和 next 都是 volatile）。\n\n**JDK 1.8：CAS + synchronized**\n- 取消 Segment，改为**数组 + 链表 + 红黑树**，桶首节点作为锁对象；\n- 插入时先 CAS 抢占空桶，桶非空则用 `synchronized` 锁住**桶首节点**，锁粒度更细；\n- 计数用 `baseCount` + `CounterCell[]`（类似 `LongAdder`），减少竞争；\n- 扩容支持多线程协同迁移（`ForwardingNode`）。\n\n两者都**不允许 key 或 value 为 null**。",
+      "analysis": "为什么不允许 null：因为 `get` 返回 null 时无法区分「key 不存在」还是「value 就是 null」，在并发场景下这种歧义会造成判断错误（`containsKey` 又需要加锁，破坏无锁读的设计）。",
+      "keyPoints": [
+        "JDK7 Segment 分段锁",
+        "JDK8 CAS+synchronized 锁桶首",
+        "CounterCell 分散计数",
+        "key/value 不能为 null"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-02.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：JDK 1.7：分段锁（Segment）**\n\n\n**展开要点**：\n1. JDK7 Segment 分段锁\n2. JDK8 CAS+synchronized 锁桶首\n3. CounterCell 分散计数\n4. key/value 不能为 null\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-032",
+      "title": "HashMap 与 Hashtable 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "Map 实现对比",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "HashMap",
+        "Hashtable"
+      ],
+      "question": "`HashMap` 与 `Hashtable` 的区别包括下列哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "HashMap 线程不安全，Hashtable 方法由 synchronized 修饰，线程安全"
+        },
+        {
+          "key": "B",
+          "text": "HashMap 允许 key 和 value 为 null，Hashtable 不允许"
+        },
+        {
+          "key": "C",
+          "text": "HashMap 扩容为 2 倍，Hashtable 扩容为 2 倍 + 1"
+        },
+        {
+          "key": "D",
+          "text": "HashMap 继承 AbstractMap，Hashtable 继承 Dictionary"
+        },
+        {
+          "key": "E",
+          "text": "HashMap 默认容量 16，Hashtable 默认容量 11"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "analysis": "五个选项都对。\n- A：Hashtable 的公开方法基本都加了 synchronized。\n- B：HashMap 允许 null key（固定落在 0 号桶）和 null value；Hashtable 插入 null 会抛 NPE。\n- C：Hashtable 的扩容是 `oldCapacity * 2 + 1`，HashMap 是 2 倍（保持 2 的幂）。\n- D：继承关系确实不同（Hashtable 是 JDK 1.0 的遗留类）。\n- E：默认初始容量分别是 16 和 11。",
+      "keyPoints": [
+        "线程安全差异",
+        "null 支持差异",
+        "扩容策略差异",
+        "继承关系与默认容量"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-033",
+      "title": "集合中的 fail-fast 与 fail-safe",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "迭代器机制",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "fail-fast",
+        "fail-safe",
+        "迭代器"
+      ],
+      "question": "什么是 fail-fast 和 fail-safe？各有哪些典型集合？",
+      "answer": "- **fail-fast（快速失败）**：迭代器遍历时，如果集合被其他线程或当前线程的结构性修改（add/remove）影响，会在下一次 `next()` 时抛 `ConcurrentModificationException`。实现方式是 `modCount` 计数器，`Iterator` 记录 `expectedModCount`，不一致就抛异常。典型集合：`ArrayList`、`HashMap` 等 `java.util` 下的普通集合。\n- **fail-safe（安全失败）**：遍历时在**原集合的快照/副本**上迭代，修改原集合不影响遍历，也不会抛 CME。典型集合：`CopyOnWriteArrayList`（写时复制，读到的是快照）、`ConcurrentHashMap`（弱一致性迭代器）、`ConcurrentSkipListMap`。\n\n注意：fail-safe 不代表迭代过程中能看到最新数据，也不保证迭代期间的强一致性。",
+      "analysis": "删除元素时不要用 `list.remove(x)`，应使用 `Iterator.remove()` 或 `Collection.removeIf()`；`for-each` 中直接 remove 会触发 CME。",
+      "keyPoints": [
+        "modCount 与 expectedModCount",
+        "fail-fast 抛 CME",
+        "fail-safe 基于快照",
+        "删除用 iterator.remove/removeIf"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-034",
+      "title": "HashSet 如何检查重复以及三种 Set 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "Set",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "HashSet",
+        "TreeSet",
+        "LinkedHashSet"
+      ],
+      "question": "`HashSet` 是怎么判断元素重复的？`HashSet`、`LinkedHashSet`、`TreeSet` 有什么区别？",
+      "answer": "**HashSet 查重**：`HashSet` 内部就是 `HashMap`，元素作为 key、value 是固定的 `PRESENT` 对象。`add(e)` 时先算 `hashCode()` 定位桶，再用 `equals()` 比较，**两者都相同**才认为是重复元素（返回 false 不添加）。因此放入 HashSet 的对象必须正确重写 `equals` 和 `hashCode`。\n\n**三者区别**：\n- `HashSet`：底层 `HashMap`，**无序**，允许 null，O(1) 增删查。\n- `LinkedHashSet`：底层 `LinkedHashMap`，用双向链表维护**插入顺序**，迭代时有序。\n- `TreeSet`：底层 `TreeMap`（红黑树），元素**按大小排序**，要求元素实现 `Comparable` 或构造时传入 `Comparator`，不允许 null，查找 O(log n)。",
+      "analysis": "「无序」指不保证遍历顺序与插入顺序一致，但 HashSet 的顺序在同一个 JVM、同一份数据下是稳定的（取决于 hash 与容量），不要依赖它。",
+      "keyPoints": [
+        "HashSet 底层是 HashMap",
+        "hashCode+equals 判定重复",
+        "LinkedHashSet 保持插入序",
+        "TreeSet 红黑树排序"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-035",
+      "title": "ConcurrentHashMap 为什么 key 和 value 不能为 null",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ConcurrentHashMap",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "ConcurrentHashMap",
+        "null"
+      ],
+      "question": "`ConcurrentHashMap` 不允许 key 和 value 为 null，最主要的原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "null 会导致哈希计算出错，抛出 NullPointerException"
+        },
+        {
+          "key": "B",
+          "text": "在并发场景下 get 返回 null 时无法区分「key 不存在」和「value 为 null」，语义有歧义"
+        },
+        {
+          "key": "C",
+          "text": "null 值无法被 volatile 修饰，无法保证可见性"
+        },
+        {
+          "key": "D",
+          "text": "为了节省存储 null 所需的额外标记位"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`HashMap` 可以用 `containsKey` 区分两者，但 `ConcurrentHashMap` 的读是无锁的，在并发修改时 `get` 返回 null 后再 `containsKey` 也不可靠，因此直接禁止 null 消除歧义。\n- A 错：NPE 是禁止 null 的**结果**（put 时显式检查），不是设计原因。\n- C 错：volatile 可以修饰引用类型的 null，语义上没问题。\n- D 错：与存储成本无关。",
+      "keyPoints": [
+        "get 返回 null 有歧义",
+        "无锁读无法二次确认",
+        "put 时显式抛 NPE",
+        "HashMap 允许 null 是因为可 containsKey"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-036",
+      "title": "ArrayList 是否允许添加 null",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "ArrayList",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 2,
+      "tags": [
+        "ArrayList",
+        "null"
+      ],
+      "question": "判断：`ArrayList` 允许添加 `null` 元素，但 `ArrayDeque` 不允许。",
+      "answer": "true",
+      "analysis": "正确。`ArrayList` 内部是 `Object[]`，`add(null)` 完全合法，只是后续 `list.contains(null)`、`indexOf(null)` 需要注意判空；而 `ArrayDeque` 明确禁止 null（`add(null)` 抛 NPE），因为它常用作队列/栈，null 无法与「队列为空」的哨兵值区分。",
+      "keyPoints": [
+        "ArrayList 允许 null",
+        "ArrayDeque 禁止 null",
+        "null 无法作为队列哨兵",
+        "判空要小心 NPE"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-037",
+      "title": "反射的原理、优缺点与应用场景",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "反射",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "反射",
+        "动态性"
+      ],
+      "question": "什么是反射？它的优缺点和典型应用场景有哪些？",
+      "answer": "**反射**是程序在**运行期**动态获取类的信息（类名、方法、字段、构造器、注解）并调用其成员的能力，核心 API 是 `Class`、`Field`、`Method`、`Constructor`。\n\n```java\nClass<?> clazz = Class.forName(\"com.example.User\");\nObject obj = clazz.getDeclaredConstructor().newInstance();\nMethod m = clazz.getMethod(\"setName\", String.class);\nm.invoke(obj, \"Tom\");\n```\n\n**优点**：灵活性高，实现「配置驱动」的动态加载与调用，是各种框架的基石。\n**缺点**：绕过编译期类型检查、容易出现运行期错误；性能低于直接调用（JDK 17+ 反射调用开销已改善，但仍高于直接调用）；破坏封装（`setAccessible(true)` 可访问 private 成员），存在安全风险。\n\n**场景**：Spring 的 IoC 容器与依赖注入、AOP 动态代理、MyBatis 结果集映射、Jackson/Gson 序列化、JUnit 测试框架、注解处理器、RPC 框架的动态调用。",
+      "analysis": "面试加分点：反射性能问题的原因——方法调用需要检查可见性、解析 Method 对象，缺少 JIT 内联优化；可以通过缓存 `Method` 对象、避免频繁 `getDeclaredMethod` 来缓解。",
+      "keyPoints": [
+        "运行期动态获取类信息",
+        "Class/Method/Field 核心 API",
+        "灵活但性能差破坏封装",
+        "Spring/MyBatis/序列化都依赖反射"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-03.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-038",
+      "title": "泛型与类型擦除",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "泛型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "泛型",
+        "类型擦除"
+      ],
+      "question": "Java 泛型是什么？什么是类型擦除？它带来了哪些限制？",
+      "answer": "**泛型**是 JDK 5 引入的参数化类型机制，让类型作为参数（`List<String>`），把运行期才暴露的 `ClassCastException` 提前到编译期检查，并减少强制类型转换。\n\n**类型擦除**：Java 泛型只在编译期有效，编译后 `<String>` 会被擦除为**上界类型**（默认是 `Object`），运行期字节码里没有泛型信息；编译器在需要时插入隐式类型转换和 `checkcast`。\n\n**限制**：\n- 不能用基本类型（`List<int>` 非法，要用 `List<Integer>`）；\n- 不能 `new T()`、`new T[]`；\n- 不能对泛型类型做 `instanceof T` 或 `T.class`；\n- 不能创建泛型数组（`new List<String>[10]` 非法）；\n- 静态字段不能是泛型类型参数；\n- `catch` 块不能捕获泛型异常类型。\n\n**保留泛型信息的方式**：类/方法签名中的泛型会写进 class 文件的 `Signature` 属性，反射可以读到（`getGenericSuperclass` 等）。",
+      "analysis": "擦除主要是为了兼容 JDK 1.4 及之前的字节码。Kotlin 等语言的泛型同样存在擦除问题；`List<String>` 和 `List<Integer>` 在运行期是同一个类 `List.class`，所以 `if (o instanceof List<String>)` 编译不过。",
+      "keyPoints": [
+        "编译期检查类型",
+        "运行期擦除为上界",
+        "不能 new T / T[] / instanceof T",
+        "Signature 属性保留泛型签名"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/generics-and-wildcards.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-039",
+      "title": "JDK 动态代理与 CGLIB 动态代理的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "动态代理",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "动态代理",
+        "CGLIB",
+        "AOP"
+      ],
+      "question": "JDK 动态代理和 CGLIB 动态代理有什么区别？Spring AOP 是怎么选的？",
+      "answer": "- **JDK 动态代理**：基于接口，`java.lang.reflect.Proxy` 生成实现**同样接口**的代理类，通过 `InvocationHandler` 拦截方法调用。要求目标类**必须实现至少一个接口**。\n- **CGLIB**：基于继承，通过 ASM 字节码生成**目标类的子类**，重写非 final 方法实现拦截。要求目标类**不能是 final**，方法**不能是 final/private/static**。\n- **性能**：早期 CGLIB 创建代理慢、调用快，JDK 代理相反；JDK 8 之后两者调用性能接近，但 JDK 代理的创建开销更小。\n\n**Spring AOP 选择策略**：目标类实现了接口时默认用 JDK 动态代理；没有实现接口时用 CGLIB。Spring Boot 2.x 起 `spring.aop.proxy-target-class` 默认为 `true`，即**统一使用 CGLIB**，以避免「注入接口类型」带来的坑。",
+      "analysis": "JDK 17+ 中 JDK 动态代理的实现已从 `sun.misc.ProxyGenerator` 迁移到 `java.lang.reflect.ProxyGenerator`，并支持在运行时生成隐藏类。",
+      "keyPoints": [
+        "JDK 代理基于接口",
+        "CGLIB 基于继承生成子类",
+        "final 类/方法无法被 CGLIB 代理",
+        "Spring Boot 默认 CGLIB"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/proxy.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **JDK 动态代理**：基于接口，`java.lang.reflect.Proxy` 生成实现**同样接口**的代理类，通过 `InvocationHandler` 拦截方法调用。\n\n**展开要点**：\n1. JDK 代理基于接口\n2. CGLIB 基于继承生成子类\n3. final 类/方法无法被 CGLIB 代理\n4. Spring Boot 默认 CGLIB\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-040",
+      "title": "注解是什么以及有哪些解析方式",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "注解",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "注解",
+        "元注解"
+      ],
+      "question": "什么是注解？它的生命周期有哪些？解析注解有哪几种方式？",
+      "answer": "**注解**是 JDK 5 引入的元数据机制，本质是接口，可以标注在类、方法、字段、参数等位置，不直接影响程序逻辑，但可以被编译器或运行期读取处理。\n\n**元注解**（修饰注解的注解）：`@Retention`（保留策略）、`@Target`（作用位置）、`@Documented`、`@Inherited`、`@Repeatable`（JDK 8）。\n\n**保留策略**：\n- `SOURCE`：只在源码中，编译后丢弃（如 `@Override`、`@SuppressWarnings`）；\n- `CLASS`：保留到 class 文件，运行期不可见（默认）；\n- `RUNTIME`：保留到运行期，可通过反射读取（如 `@Transactional`、`@Autowired`）。\n\n**解析方式**：\n1. **编译期**：注解处理器（`javax.annotation.processing`），如 Lombok、Dagger；\n2. **运行期反射**：`Class.getAnnotation()`、`Method.getAnnotations()`，Spring、MyBatis 都用这种方式；\n3. **字节码增强**：ASM/ByteBuddy 在类加载或运行期处理。",
+      "analysis": "注意：`@Inherited` 只对**类**上的注解生效，方法/字段上的注解不会被继承；子类通过 `getAnnotation` 能拿到父类标注的可继承注解。",
+      "keyPoints": [
+        "注解是元数据接口",
+        "SOURCE/CLASS/RUNTIME",
+        "元注解 Retention/Target/Inherited",
+        "编译期处理器与运行期反射"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-03.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-041",
+      "title": "SPI 机制及其优缺点",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "SPI",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "SPI",
+        "解耦",
+        "Dubbo"
+      ],
+      "question": "什么是 SPI？它和 API 有什么区别？有哪些优缺点？",
+      "answer": "**SPI（Service Provider Interface）** 是一种「服务发现/扩展点」机制：接口定义在调用方，**实现由第三方提供并通过配置文件声明**，调用方在运行期动态加载实现类。\n\nJDK SPI 用法：\n1. 定义接口 `com.example.MyService`；\n2. 实现类打包成 jar，在 `META-INF/services/com.example.MyService` 文件中写实现类全限定名；\n3. 使用 `ServiceLoader.load(MyService.class)` 加载全部实现。\n\n**SPI vs API**：API 是「实现方定义接口、调用方调用」，接口在实现方；SPI 是「调用方定义接口、实现方实现」，接口在调用方。\n\n**优点**：解耦，支持插件化扩展（如 JDBC Driver、日志门面、Dubbo 扩展点）。\n**缺点**：JDK SPI 会**一次性加载所有实现**并全部实例化，浪费资源且无法按需加载；实现类必须有无参构造；配置错误只在运行期暴露，排查困难。Dubbo 的 SPI 在此基础上做了增强（按 key 加载、依赖注入、`@SPI` 注解）。",
+      "analysis": "典型应用：JDBC 的 `DriverManager` 通过 SPI 加载各数据库驱动；Spring 的 `spring.factories`/`AutoConfiguration.imports` 也是 SPI 思想的变体。",
+      "keyPoints": [
+        "接口在调用方",
+        "META-INF/services 声明实现",
+        "ServiceLoader 加载",
+        "JDK SPI 全量加载是缺点"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/spi.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-042",
+      "title": "泛型通配符 ? extends 与 ? super 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "泛型通配符",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "泛型",
+        "通配符",
+        "PECS"
+      ],
+      "question": "关于泛型通配符，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "? extends T 表示上界通配符，可以向其中写入任意 T 的子类型对象"
+        },
+        {
+          "key": "B",
+          "text": "? super T 表示下界通配符，从中取出的元素只能安全地当作 Object 使用"
+        },
+        {
+          "key": "C",
+          "text": "List<?> 与 List<Object> 完全等价，可以互相赋值"
+        },
+        {
+          "key": "D",
+          "text": "? extends T 声明的集合可以添加 null 之外的元素"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：`List<? super T>` 只能写入 T 及其子类型，读取时编译器只能确定元素是 Object，需要显式强转。\n- A 错：`? extends T` 是**只读**视图，编译器无法确定实际类型，写入任何非 null 元素都不安全。\n- C 错：`List<?>` 可以接收 `List<String>`，但 `List<Object>` 不能接收 `List<String>`；两者不等价。\n- D 错：除了 null，`? extends T` 不允许添加任何元素。",
+      "keyPoints": [
+        "extends 上界只读",
+        "super 下界只写",
+        "List<?> 不等于 List<Object>",
+        "PECS 原则"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-043",
+      "title": "序列化与反序列化以及为什么不推荐 JDK 自带序列化",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "序列化",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "序列化",
+        "安全"
+      ],
+      "question": "什么是序列化和反序列化？`transient` 有什么作用？为什么不推荐使用 JDK 自带的序列化？",
+      "answer": "- **序列化**：把对象转换成可传输/可存储的字节序列；**反序列化**：把字节序列还原成对象。实现 `java.io.Serializable`（标记接口）即可。\n- **`transient`**：修饰的字段在序列化时被忽略（反序列化后为默认值），常用于密码、临时缓存等不应持久化的字段。注意 `static` 字段本身就不参与序列化。\n- **不推荐 JDK 序列化**的原因：\n  1. **安全风险**：反序列化会执行 `readObject`，攻击者可构造恶意字节流触发任意代码执行（著名漏洞家族）；\n  2. **性能差**：体积大、速度慢；\n  3. **兼容性差**：类结构变化（增删字段）可能导致 `InvalidClassException`（需要显式声明 `serialVersionUID`）；\n  4. **跨语言困难**：其他语言难以解析。\n\n**替代方案**：JSON（Jackson/Gson）、Protobuf、Thrift、Kryo、Hessian 等。",
+      "analysis": "Java 官方也建议在新的项目中避免使用 JDK 序列化；JDK 9 引入的**过滤器（ObjectInputFilter）**可以限制反序列化的类，属于缓解手段而非根治。",
+      "keyPoints": [
+        "Serializable 是标记接口",
+        "transient 字段不序列化",
+        "反序列化有 RCE 风险",
+        "体积大且跨语言难"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/serialization.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-044",
+      "title": "反射在框架中的典型应用场景",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "反射应用",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "反射",
+        "框架"
+      ],
+      "question": "下列哪些场景**依赖反射**实现？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spring IoC 容器根据配置创建 Bean 并注入依赖"
+        },
+        {
+          "key": "B",
+          "text": "Jackson 把对象序列化成 JSON"
+        },
+        {
+          "key": "C",
+          "text": "MyBatis 把 ResultSet 结果集映射成实体对象"
+        },
+        {
+          "key": "D",
+          "text": "Java 泛型的编译期类型检查"
+        },
+        {
+          "key": "E",
+          "text": "JUnit 扫描并执行带 @Test 注解的方法"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "- A 对：Spring 通过反射实例化 Bean、调用构造器并完成字段/方法注入。\n- B 对：Jackson 通过反射读取 getter/字段并写入 JSON。\n- C 对：MyBatis 用反射实例化结果对象并设置字段值。\n- D 错：泛型类型检查在**编译期**由编译器完成，不依赖反射。\n- E 对：JUnit 通过反射扫描方法上的注解并调用。",
+      "keyPoints": [
+        "IoC 依赖注入",
+        "序列化框架",
+        "ORM 结果映射",
+        "测试框架注解扫描"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-045",
+      "title": "类型擦除导致 List<String> 与 List<Integer> 关系",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-reflection",
+      "knowledgePoint": "类型擦除",
+      "questionType": "judge",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "泛型",
+        "类型擦除"
+      ],
+      "question": "判断：由于类型擦除，`List<String>` 和 `List<Integer>` 在运行期是同一个类，`new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass()` 为 `true`。",
+      "answer": "true",
+      "analysis": "正确。泛型参数在编译后被擦除，两者在运行期都是 `java.util.ArrayList` 类，`getClass()` 返回的 `Class` 对象相同。正因如此，`if (o instanceof List<String>)` 会编译报错（只能写 `instanceof List<?>`），而把 `List<String>` 强转成 `List<Integer>` 编译期只会给 unchecked 警告、运行期不会失败，但取值时会 `ClassCastException`。",
+      "keyPoints": [
+        "运行期同为 ArrayList",
+        "instanceof List<String> 编译报错",
+        "强转只有 unchecked 警告",
+        "取值时才 ClassCastException"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-046",
+      "title": "BIO、NIO、AIO 的区别",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "IO 模型",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "IO",
+        "NIO",
+        "Netty"
+      ],
+      "question": "BIO、NIO、AIO 三种 IO 模型有什么区别？各自适用什么场景？",
+      "answer": "- **BIO（Blocking IO，JDK 1.0）**：同步阻塞。`accept()`、`read()` 都会阻塞线程，一个连接需要一个线程；并发高时线程数爆炸、上下文切换开销大。适用于连接数少、传输量大的场景。\n- **NIO（Non-blocking IO / New IO，JDK 1.4）**：同步非阻塞。核心是 **Buffer + Channel + Selector**，一个线程通过 Selector 轮询多个 Channel 的就绪事件（多路复用），只在真正可读写时才处理。适用于连接数多、每个连接数据量小的场景（如 IM、网关），是 Netty 的基础。\n- **AIO（Asynchronous IO，JDK 7 / NIO.2）**：异步非阻塞，基于操作系统的事件回调（Windows 的 IOCP 真正支持，Linux 下底层仍用 epoll 模拟），调用后立即返回，操作完成后由回调通知。JDK 官方 AIO 生态弱（Netty 曾尝试后放弃），实际应用很少。",
+      "analysis": "注意区分「同步/异步」与「阻塞/非阻塞」：同步是应用主动读写并等待结果，异步是内核完成后回调通知；阻塞/非阻塞描述调用线程是否被挂起。Linux 上成熟的方案是 NIO + epoll。",
+      "keyPoints": [
+        "BIO 同步阻塞一连接一线程",
+        "NIO 同步非阻塞+Selector 多路复用",
+        "AIO 异步回调但生态弱",
+        "Netty 基于 NIO"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/io/io-model.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **BIO（Blocking IO，JDK 1.0）**：同步阻塞。\n\n**展开要点**：\n1. BIO 同步阻塞一连接一线程\n2. NIO 同步非阻塞+Selector 多路复用\n3. AIO 异步回调但生态弱\n4. Netty 基于 NIO\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-047",
+      "title": "IO 流为什么要分字节流和字符流",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "IO 流",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "IO",
+        "编码"
+      ],
+      "question": "Java IO 为什么要分为字节流和字符流？",
+      "answer": "- **字节流**（`InputStream`/`OutputStream`）按**字节**处理，适用于所有二进制数据（图片、音频、压缩包）。\n- **字符流**（`Reader`/`Writer`）按**字符**处理，内部通过 `InputStreamReader`/`OutputStreamWriter` 做字节与字符的编码转换，适用于文本数据。\n\n**为什么要分开**：字符的编码（UTF-8、GBK 等）中一个字符可能占 1~4 个字节，直接用字节流读文本需要自己处理编码边界和半字符问题，容易出错；字符流封装了编码解码逻辑，使用更方便。\n\n```java\ntry (Reader r = new InputStreamReader(new FileInputStream(\"a.txt\"), StandardCharsets.UTF_8)) {\n    // 按字符读取\n}\n```",
+      "analysis": "字符流本质上是对字节流的包装（装饰器模式），所有字符流最终都基于字节流。缓冲流 `BufferedReader`/`BufferedWriter` 能显著减少系统调用次数，是文本读写的推荐做法。",
+      "keyPoints": [
+        "字节流处理二进制",
+        "字符流处理文本并处理编码",
+        "字符流包装字节流",
+        "配合 Buffered 提升性能"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/basis/java-basic-questions-03.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-048",
+      "title": "NIO 的三大核心组件",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "NIO",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "NIO",
+        "Buffer",
+        "Selector"
+      ],
+      "question": "NIO 的三大核心组件是什么？它们是怎么配合工作的？",
+      "answer": "- **Buffer（缓冲区）**：数据读写的载体，核心属性 `capacity`（容量）、`position`（当前位置）、`limit`（可读写上限）、`mark`（标记）。典型流程：`flip()` 把 limit 设为 position、position 归零，进入读模式；`clear()`/`compact()` 回到写模式。\n- **Channel（通道）**：双向的数据通道（`FileChannel`、`SocketChannel`、`ServerSocketChannel`、`DatagramChannel`），数据总是从 Channel 读入 Buffer 或从 Buffer 写出到 Channel。\n- **Selector（选择器）**：多路复用器，一个线程可以注册多个 Channel，并 `select()` 出就绪的 Channel（`OP_ACCEPT`/`OP_CONNECT`/`OP_READ`/`OP_WRITE`），从而实现「一个线程管理多个连接」。\n\n配合流程：把 Channel 注册到 Selector 并指定感兴趣的事件 → 循环调用 `select()` 获取就绪集合 → 遍历 `SelectionKey` 取出 Channel 做读写（数据经 Buffer 流转）。",
+      "analysis": "NIO 编程的难点在于 `Selector` 的事件循环和 `Buffer` 状态管理，容易出现空轮询（Linux epoll 空轮询 bug）导致 CPU 飙高，Netty 内部通过重建 Selector 等手段规避。",
+      "keyPoints": [
+        "Buffer 四个指针",
+        "Channel 双向通道",
+        "Selector 多路复用",
+        "flip/clear 切换读写模式"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/io/nio-basis.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-049",
+      "title": "Lambda 表达式与函数式接口",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "Lambda",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Lambda",
+        "函数式接口",
+        "Java 8"
+      ],
+      "question": "关于 Lambda 表达式，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lambda 可以赋值给任意接口类型的变量"
+        },
+        {
+          "key": "B",
+          "text": "函数式接口是指只有一个抽象方法的接口，可以用 @FunctionalInterface 注解标注"
+        },
+        {
+          "key": "C",
+          "text": "Lambda 表达式中可以直接使用 this 指向外部类的当前对象"
+        },
+        {
+          "key": "D",
+          "text": "Lambda 中捕获的局部变量可以随意修改"
+        }
+      ],
+      "answer": "B",
+      "analysis": "- B 对：函数式接口（SAM，Single Abstract Method）只有一个抽象方法，`@FunctionalInterface` 只是编译期校验注解，标注后若新增第二个抽象方法会编译失败。\n- A 错：只有函数式接口才能用 Lambda 赋值。\n- C 错：Lambda 的 `this` 指向**创建该 Lambda 的外部对象**（与匿名内部类不同，匿名内部类的 this 指向自身），因此不能用来访问 Lambda 自身的状态。\n- D 错：捕获的局部变量必须是**事实上 final**（effectively final），不能修改。",
+      "keyPoints": [
+        "函数式接口只有一个抽象方法",
+        "@FunctionalInterface 编译期校验",
+        "this 指向外部对象",
+        "捕获变量必须 effectively final"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-050",
+      "title": "Java IO 中用到的设计模式",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "IO 设计模式",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "设计模式",
+        "装饰器",
+        "适配器"
+      ],
+      "question": "Java IO 框架中用到了哪些设计模式？",
+      "answer": "- **装饰器模式**（最典型）：`BufferedInputStream`、`DataInputStream`、`GZIPInputStream` 等包装基础流，在不改变接口的前提下增强功能，可以任意组合。\n- **适配器模式**：`InputStreamReader` 把字节流适配成字符流（`Reader` 接口），`OutputStreamWriter` 同理。\n- **工厂模式**：`Files.newInputStream()`、`Channels.newChannel()` 等工厂方法隐藏实现细节。\n- **观察者模式**：`NIO` 中 `Selector` 注册 Channel 后由 `select()` 通知就绪事件，是观察者思想的体现。\n- **享元模式**：`Integer.valueOf` 缓存、`String` 常量池也常被归入此类（严格说属于缓存）。",
+      "analysis": "装饰器与适配器的区别：装饰器是为了「增强功能」，接口保持一致，可以层层包裹；适配器是为了「接口转换」，让原本不兼容的类一起工作。",
+      "keyPoints": [
+        "装饰器模式增强流功能",
+        "适配器模式做接口转换",
+        "工厂方法隐藏实现",
+        "Selector 体现观察者"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/io/io-design-patterns.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-051",
+      "title": "FileInputStream 属于哪种流",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-io",
+      "knowledgePoint": "IO 流分类",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 2,
+      "tags": [
+        "IO",
+        "字节流"
+      ],
+      "question": "判断：`FileInputStream` 属于字符流，用于读取文本文件。",
+      "answer": "false",
+      "analysis": "错误。`FileInputStream` 继承自 `InputStream`，是**字节流**，按字节读取；如果要按字符读取文本，应当用 `new InputStreamReader(new FileInputStream(path), charset)` 包装成 `Reader`，或直接用 `Files.newBufferedReader(path)`。",
+      "keyPoints": [
+        "FileInputStream 是字节流",
+        "读文本需 InputStreamReader 包装",
+        "Files.newBufferedReader 更方便",
+        "注意指定字符集"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-052",
+      "title": "Java 8 有哪些重要新特性",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Java 8 新特性",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "Java 8",
+        "Lambda",
+        "Stream"
+      ],
+      "question": "Java 8 引入了哪些最重要的新特性？",
+      "answer": "- **Lambda 表达式**与**函数式接口**（`@FunctionalInterface`、`java.util.function` 包）；\n- **方法引用**（`String::valueOf`、`System.out::println`）；\n- **Stream API**：声明式处理集合，支持 `filter/map/reduce/collect` 与并行流；\n- **Optional**：优雅处理 null，避免 NPE；\n- **接口默认方法与静态方法**：接口演进不破坏已有实现；\n- **新的日期时间 API**（`java.time`）：`LocalDate`/`LocalDateTime`/`Instant`/`DateTimeFormatter`，线程安全且语义清晰，替代 `Date`/`SimpleDateFormat`；\n- **CompletableFuture**：更强大的异步编排；\n- 其他：重复注解、`@Target` 支持类型注解、`Base64` 编解码、并行数组排序、`Map` 的 `computeIfAbsent`/`getOrDefault` 等默认方法。",
+      "analysis": "面试重点是「为什么要有 Lambda 和 Stream」——它们让集合处理从外部迭代（命令式）变为内部迭代（声明式），并且天然支持并行化。",
+      "keyPoints": [
+        "Lambda 与函数式接口",
+        "Stream API",
+        "Optional",
+        "接口默认方法",
+        "java.time 日期时间"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/new-features/java8-common-new-features.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10",
+      "interviewAnswer": "**一句话回答**：- **Lambda 表达式**与**函数式接口**（`@FunctionalInterface`、`java.util.function` 包）；\n\n\n**展开要点**：\n1. Lambda 与函数式接口\n2. Stream API\n3. Optional\n4. 接口默认方法\n5. java.time 日期时间\n\n**面试提示**：先给结论，再按要点展开；结合项目中的取舍与踩坑经历会更有说服力。"
+    },
+    {
+      "id": "tech-java-basic-053",
+      "title": "Stream API 的中间操作与终端操作",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Stream API",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Stream",
+        "惰性求值",
+        "Java 8"
+      ],
+      "question": "Stream 的中间操作和终端操作有什么区别？什么是惰性求值？",
+      "answer": "- **中间操作**（返回 Stream）：`filter`、`map`、`flatMap`、`distinct`、`sorted`、`limit`、`skip`、`peek` 等，**惰性求值**——只构建流水线，不真正执行。\n- **终端操作**（返回非 Stream 结果）：`forEach`、`collect`、`reduce`、`count`、`anyMatch/allMatch/noneMatch`、`findFirst/findAny`、`min/max`、`toList`，**触发真正的遍历**。\n\n**惰性求值**：多个中间操作会被合并成一次遍历，遇到终端操作才一次性执行；`limit`、`findFirst` 等短路操作还能提前结束遍历。\n\n```java\nList<String> names = users.stream()\n        .filter(u -> u.getAge() > 18)   // 中间\n        .map(User::getName)             // 中间\n        .distinct()                     // 中间\n        .collect(Collectors.toList());  // 终端，触发执行\n```\n\n**注意**：Stream 只能被消费一次，重复使用会抛 `IllegalStateException`；`parallel()` 并行流底层用 ForkJoinPool.commonPool()，在 Web 应用中要谨慎使用。",
+      "analysis": "常见坑：`sorted()` 会破坏惰性收益（需要全量数据），`peek()` 只在有终端操作时才会执行，常用于调试；`Collectors.toList()` 返回的列表在 JDK 8 是 ArrayList，JDK 16+ 的 `toList()` 返回不可变列表。",
+      "keyPoints": [
+        "中间操作返回 Stream",
+        "终端操作触发执行",
+        "惰性求值合并遍历",
+        "Stream 只能消费一次"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/new-features/java8-common-new-features.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-054",
+      "title": "Optional 的作用与常见误区",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Optional",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Optional",
+        "NPE",
+        "Java 8"
+      ],
+      "question": "`Optional` 解决了什么问题？有哪些常见的使用误区？",
+      "answer": "**作用**：把「可能为 null」显式表达在类型上，通过链式 API 强制调用方处理空值，从而减少 `NullPointerException`。\n\n```java\nString name = Optional.ofNullable(user)\n        .map(User::getAddress)\n        .map(Address::getCity)\n        .orElse(\"未知\");\n```\n\n**常见 API**：`of`（不允许 null）、`ofNullable`、`empty`、`isPresent`、`ifPresent`、`orElse`、`orElseGet`、`orElseThrow`、`map`、`flatMap`、`filter`。\n\n**误区**：\n1. 不要把 Optional 当字段、参数或集合元素使用（它是返回值语义）；\n2. 不要写 `if (opt.isPresent()) { opt.get() }`，应使用 `map`/`orElse` 链式；\n3. `orElse` 的参数会**无论是否为空都被求值**（有副作用或耗时操作应使用 `orElseGet`）；\n4. 不要用 `Optional.of(null)`；\n5. 集合场景用 `Collections.emptyList()` 而不是 `Optional<List>`。",
+      "analysis": "`orElse(T)` 与 `orElseGet(Supplier)` 的区别是面试常问点：`orElse` 在 Optional 有值时也会执行参数表达式（如数据库查询），因此涉及 IO 或昂贵计算时必须用 `orElseGet`。",
+      "keyPoints": [
+        "显式表达可能为 null",
+        "map/flatMap 链式处理",
+        "orElse 恒求值用 orElseGet",
+        "不要当字段或参数"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/new-features/java8-common-new-features.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-055",
+      "title": "接口的默认方法与静态方法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "接口默认方法",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "接口",
+        "default",
+        "Java 8"
+      ],
+      "question": "关于 JDK 8 接口中的 `default` 方法和 `static` 方法，下列说法**正确**的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "default 方法可以被实现类重写，也可以被实现类继承直接使用"
+        },
+        {
+          "key": "B",
+          "text": "接口的 static 方法可以通过实现类名调用，也可以通过接口名调用"
+        },
+        {
+          "key": "C",
+          "text": "一个类实现两个接口且两个接口有同签名的 default 方法时，编译器会自动选择第一个"
+        },
+        {
+          "key": "D",
+          "text": "default 方法可以访问接口中的实例字段"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：默认方法为接口演进提供了向后兼容能力，实现类可以直接使用，也可以重写。\n- B 错：接口静态方法**只能通过接口名**调用，不能通过实现类或实例调用（与类静态方法不同）。\n- C 错：会产生「菱形冲突」编译错误，实现类必须显式重写该方法，并用 `接口名.super.方法()` 指定要调用哪个。\n- D 错：接口没有实例字段（字段都是 `public static final` 常量），default 方法只能访问接口常量和其他接口方法。",
+      "keyPoints": [
+        "default 提供向后兼容演进",
+        "static 只能接口名调用",
+        "多接口冲突需显式重写",
+        "接口无实例字段"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 8+",
+      "reviewStatus": "pending"
+    },
+    {
+      "id": "tech-java-basic-056",
+      "title": "Java 17 的 record 与 sealed 类",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Java 17 新特性",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "Java 17",
+        "record",
+        "sealed"
+      ],
+      "question": "Java 17 中的 `record` 和 `sealed` 类分别解决了什么问题？",
+      "answer": "- **record（记录类，JDK 16 正式）**：用一行声明不可变的数据载体，编译器自动生成 `private final` 字段、全参构造器（规范构造器）、访问器（与字段同名）、`equals`/`hashCode`/`toString`。\n\n```java\npublic record Point(int x, int y) {}\nPoint p = new Point(1, 2);\nSystem.out.println(p.x()); // 访问器是 x() 而不是 getX()\n```\n\n限制：record 是 `final`、不能继承其他类（可实现接口），字段不可变；可以在紧凑构造器中做参数校验。\n\n- **sealed（密封类，JDK 17 正式）**：用 `permits` 明确指定允许继承/实现的子类集合，配合 `switch` 模式匹配实现穷尽性检查，编译器能验证所有分支都被覆盖。\n\n```java\npublic sealed interface Shape permits Circle, Rectangle {}\n```",
+      "analysis": "Java 17 是长期支持（LTS）版本，除 record/sealed 外还有：文本块（`\"\"\"`）、`instanceof` 模式匹配、`switch` 表达式、ZGC 转正、移除 Applet 等。JDK 21 是下一个 LTS。",
+      "keyPoints": [
+        "record 自动生成样板代码",
+        "不可变且 final",
+        "sealed 用 permits 限定子类",
+        "配合 switch 穷尽检查"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/new-features/java17.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 17+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-057",
+      "title": "Java 21 的虚拟线程与模式匹配",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Java 21 新特性",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Java 21",
+        "虚拟线程",
+        "LTS"
+      ],
+      "question": "Java 21 作为 LTS 版本有哪些关键新特性？虚拟线程解决了什么问题？",
+      "answer": "**关键特性**：\n- **虚拟线程**（Virtual Threads，JEP 444 正式）：由 JVM 调度的轻量级线程，创建成本极低，可以创建百万级；阻塞 IO 时自动**卸载（unmount）**底层平台线程，让平台线程去执行其他任务。\n- **switch 模式匹配**（JEP 441）：`switch` 支持类型匹配和 null 分支，配合 sealed 类实现穷尽检查。\n- **记录模式**（JEP 440）：解构 record，`if (o instanceof Point(int x, int y))`。\n- **有序集合**（SequencedCollection，JEP 431）：统一 `getFirst/getLast/addFirst/addLast/reversed` 等 API。\n- 分代 ZGC（JEP 439）：ZGC 引入分代，性能进一步提升。\n\n**虚拟线程解决的问题**：传统「一请求一线程」模型在线程数过多时内存和上下文切换开销巨大；虚拟线程让阻塞式写法也能获得高并发，适合 IO 密集型场景。**不适用** CPU 密集型场景（不会提升计算速度），也不会消除线程安全问题。",
+      "analysis": "虚拟线程常见坑：不要用线程池思维去「池化」虚拟线程（每个任务一个虚拟线程即可）；避免在虚拟线程中使用 `synchronized` 长时间阻塞（会造成 pinning，把平台线程也占住），建议改用 `ReentrantLock`；下游连接池和限流仍需保留。",
+      "keyPoints": [
+        "虚拟线程 JVM 调度轻量",
+        "阻塞时卸载平台线程",
+        "适合 IO 密集不提升 CPU 吞吐",
+        "synchronized 会导致 pinning"
+      ],
+      "sourceName": "Snailclimb/JavaGuide",
+      "sourceUrl": "https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/new-features/java21.md",
+      "sourceType": "publicRepo",
+      "applicableVersion": "JDK 21+",
+      "reviewStatus": "verified",
+      "verifiedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-java-basic-058",
+      "title": "var 局部变量类型推断的限制",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "var 关键字",
+      "questionType": "judge",
+      "difficulty": 2,
+      "frequency": 2,
+      "tags": [
+        "var",
+        "Java 10"
+      ],
+      "question": "判断：`var` 可以用于类的成员变量、方法参数和返回值的类型声明。",
+      "answer": "false",
+      "analysis": "错误。`var`（JDK 10 引入）只能用于**局部变量**的类型推断，且必须在声明时初始化。不能用于成员变量、方法参数、返回类型、catch 参数（catch 的类型必须显式），也不能用于 lambda 参数（除非显式声明类型）。例如 `var list = new ArrayList<String>();` 合法，`var x;` 非法。",
+      "keyPoints": [
+        "var 仅用于局部变量",
+        "必须声明即初始化",
+        "不能用于字段/参数/返回值",
+        "推断为具体类型而非接口"
+      ],
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "JDK 10+",
+      "reviewStatus": "pending"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 5,
+      "tags": [
+        "HashMap",
+        "负载因子",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-java-basic-060"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-059",
+      "title": "HashMap 默认负载因子是多少，阈值怎么算？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 负载因子",
+      "question": "HashMap 默认初始容量与负载因子分别是多少？阈值（threshold）如何计算？元素数超过阈值时会发生什么？",
+      "answer": "**默认初始容量**：16（必须是 2 的幂）。\n\n**默认负载因子（loadFactor）**：`0.75f`。\n\n**阈值**：`threshold = capacity × loadFactor`。容量 16 时阈值为 `16 × 0.75 = 12`。\n\n当 `size > threshold` 时触发 **resize**，容量变为原来的 2 倍，并重新分布桶中的节点。",
+      "analysis": "这是 HashMap 概念链的入口题。答完后常被追问：为什么是 0.75，而不是 0.5 或 1.0？",
+      "keyPoints": [
+        "初始容量 16",
+        "负载因子 0.75",
+        "阈值 = 容量×负载因子",
+        "超阈值扩容 2 倍"
+      ],
+      "interviewAnswer": "**一句话**：默认容量 16、负载因子 0.75，阈值 12，超过就扩容为 2 倍。\n\n**追问预告**：为什么偏偏是 0.75？"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 5,
+      "tags": [
+        "HashMap",
+        "负载因子",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-java-basic-061",
+        "tech-java-basic-062"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-060",
+      "title": "为什么 HashMap 负载因子是 0.75 而不是别的？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 负载因子",
+      "question": "HashMap 为什么把默认负载因子设为 0.75，而不是 0.5 或 1.0？背后在权衡什么？",
+      "answer": "**本质是空间与时间的折中**。\n\n1. **泊松分布经验**：在理想均匀哈希下，桶中链表长度服从泊松分布。负载因子约 0.75 时，链表长度达到 8 的概率极低（约千万分之一量级），既不用过早树化，也能控制冲突。\n2. **若设为 1.0**：空间利用率最高，但冲突急剧增多，查找退化，树化/链表遍历更频繁。\n3. **若设为 0.5**：冲突更少、查询更快，但空间浪费近一倍，且扩容更频繁（拷贝与 rehash 成本高）。\n4. **0.75 还便于计算**：容量是 2 的幂时，`capacity * 0.75` 可用位运算近似，开销很小。\n\n因此 0.75 是 JDK 在「少冲突」和「省内存/少扩容」之间选的工程甜点。",
+      "analysis": "面试加分点：提到泊松分布与树化阈值 8 的关联，以及「不是数学最优解，而是工程经验值」。下一步常追问：容量为什么必须是 2 的幂？",
+      "keyPoints": [
+        "时空折中",
+        "泊松分布与冲突",
+        "1.0 冲突多",
+        "0.5 浪费空间且扩容勤",
+        "工程经验值"
+      ],
+      "interviewAnswer": "**一句话**：0.75 是在哈希冲突与内存/扩容开销之间的工程平衡点。\n\n**展开**：更高更省空间但冲突多；更低更快但浪费内存、扩容更勤。"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 5,
+      "tags": [
+        "HashMap",
+        "位运算",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-java-basic-062"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-061",
+      "title": "HashMap 容量为什么必须是 2 的幂次方？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 容量",
+      "question": "HashMap 为什么要求容量是 2 的幂？这和 `(n - 1) & hash`、扩容拆分有什么关系？",
+      "answer": "1. **取模优化**：定位桶用 `(n - 1) & hash` 代替 `hash % n`。仅当 `n` 为 2 的幂时，`n-1` 低位全 1，位与才能均匀映射到 `[0, n)`。\n2. **扩容拆分便宜**：容量从 16→32 时，节点要么留在原下标，要么落到 `原下标 + oldCap`，判断条件是 `(hash & oldCap) == 0`，无需重新算完整哈希。\n3. **构造时纠正**：即便传入 10，也会被 `tableSizeFor` 向上取整到 16。",
+      "analysis": "承接负载因子问题。再往下可追问树化阈值为什么是 8。",
+      "keyPoints": [
+        "(n-1)&hash 等价取模",
+        "扩容高低位拆分",
+        "tableSizeFor 向上取整"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "HashMap",
+        "红黑树",
+        "概念链"
+      ],
+      "options": [],
+      "relatedQuestions": [
+        "tech-java-basic-060"
+      ],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-062",
+      "title": "HashMap 树化阈值为什么是 8，退化为什么是 6？",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "HashMap 树化",
+      "question": "JDK 8 中链表转红黑树的阈值为什么是 8？为什么退化阈值是 6 而不是也用 8？还要同时满足什么容量条件？",
+      "answer": "1. **阈值 8**：在负载因子 0.75、哈希较均匀时，桶内长度到 8 的概率极低；一旦到 8，说明哈希很差或遭遇攻击，红黑树可把最坏查找从 O(n) 降到 O(log n)。\n2. **容量还要 ≥ 64**：若数组还很小就树化，不如先扩容把节点打散，避免过早引入树的维护成本。\n3. **退化用 6**：与 8 拉开间隔，避免在 7、8 附近反复树化/退化带来抖动。",
+      "analysis": "至此完成 HashMap「负载因子 → 容量 2 次幂 → 树化阈值」的追问链。",
+      "keyPoints": [
+        "树化 8",
+        "容量≥64 才树化",
+        "退化 6 防抖动",
+        "先扩容再树化"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "常用类",
+        "Optional"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-063",
+      "title": "Optional 常用用法与使用禁忌",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-new-features",
+      "knowledgePoint": "Optional",
+      "question": "Optional 的典型用法有哪些？哪些用法是反模式？",
+      "answer": "**典型用法**：\n- `Optional.ofNullable(x).map(...).orElse(default)` / `orElseGet` / `orElseThrow`\n- `filter` + `ifPresent` 做空安全链式处理\n- 作为**方法返回值**表达「可能无结果」\n\n**禁忌**：\n- 不要当字段、方法参数到处传 Optional\n- 不要 `optional.get()` 而不先判断\n- 不要 `Optional.of(null)`（会 NPE），应用 `ofNullable`\n- 不要用 Optional 包装集合，空集合本身即可表达「无元素」",
+      "keyPoints": [
+        "返回值表达缺失",
+        "orElse/orElseGet",
+        "不要当字段/参数",
+        "禁止盲目 get"
+      ],
+      "code": "Optional.ofNullable(user)\n    .map(User::getName)\n    .filter(n -> !n.isBlank())\n    .orElse(\"anonymous\");"
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "Objects",
+        "Collections"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-064",
+      "title": "Objects 与 Collections 工具类常用方法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "Objects / Collections",
+      "question": "写出 Objects 与 Collections 中最常用的几个方法及其场景。",
+      "answer": "**Objects**：\n- `requireNonNull(obj, msg)`：入参校验\n- `equals(a,b)`：空安全相等\n- `hash(a,b,...)` / `hashCode`：生成复合哈希\n- `toString(obj, default)`：空安全字符串\n\n**Collections**：\n- `unmodifiableList/Set/Map`：只读视图\n- `singletonList` / `emptyList`：轻量集合\n- `sort` / `binarySearch` / `reverse` / `shuffle`\n- `synchronizedList`：包装同步（现代更常用并发集合）\n- `frequency` / `disjoint`",
+      "keyPoints": [
+        "requireNonNull",
+        "空安全 equals",
+        "unmodifiable*",
+        "sort/binarySearch"
+      ]
+    },
+    {
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "常用类",
+        "Arrays",
+        "Comparator"
+      ],
+      "options": [],
+      "relatedQuestions": [],
+      "sourceName": "KnowStack 原创（面试概念链与常用类用法）",
+      "sourceType": "original",
+      "applicableVersion": "JDK 8+",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified",
+      "id": "tech-java-basic-065",
+      "title": "Arrays 与 Comparator 常用写法",
+      "categoryId": "java-basic",
+      "subCategoryId": "java-basic-collection",
+      "knowledgePoint": "Arrays / Comparator",
+      "question": "数组排序、转列表、以及多字段 Comparator 链式比较怎么写？",
+      "answer": "**Arrays**：`sort`、`binarySearch`、`fill`、`copyOf`、`equals`、`asList`（定长，不能 add/remove）。\n\n**Comparator**：\n```java\nComparator.comparing(User::getAge)\n    .thenComparing(User::getName)\n    .reversed();\n```\n空值可用 `Comparator.nullsLast(Comparator.naturalOrder())`。",
+      "keyPoints": [
+        "Arrays.asList 定长",
+        "comparing/thenComparing",
+        "nullsFirst/Last"
+      ]
+    }
+  ]
+}

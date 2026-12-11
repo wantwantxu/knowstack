@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch03",
+  "name": "JVM 教材题库 · 垃圾收集器与内存分配",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch03-001",
+      "title": "主流 JVM 判定对象是否存活采用的方法是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "对象存活判定：引用计数与可达性分析",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "对象存活判定：引用计数与可达性分析"
+      ],
+      "question": "主流 JVM 判定对象是否存活采用的方法是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "引用计数法，为每个对象维护引用计数器，计数为 0 即回收"
+        },
+        {
+          "key": "B",
+          "text": "可达性分析，从 GC Roots 出发沿引用链搜索，不可达即为「可回收」"
+        },
+        {
+          "key": "C",
+          "text": "引用计数与可达性分析并用，二者任一判定死亡即回收"
+        },
+        {
+          "key": "D",
+          "text": "按对象创建时间排序，超过一定存活时间即回收"
+        }
+      ],
+      "answer": "B",
+      "analysis": "主流 JVM（HotSpot、OpenJ9 等）均采用可达性分析：从虚拟机栈中引用的对象、方法区中类静态属性引用的对象、方法区中常量引用的对象、本地方法栈 JNI 引用的对象等 GC Roots 出发，凡是不可达的对象才可能被回收。\n\n**逐项辨析**\n- **A**：引用计数法无法回收循环引用的对象，因此主流 JVM 未采用。\n- **C**：主流实现只使用可达性分析。\n- **D**：存活时间不是判定标准（分代年龄只用于晋升判断）。",
+      "keyPoints": [
+        "对象存活判定：引用计数与可达性分析",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "可达性分析，从 GC Roots 出发沿引用链搜索，不可达即为「可回收」"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-002",
+      "title": "关于四种引用类型，下列描述正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "引用类型：强、软、弱、虚引用",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "引用类型：强、软、弱、虚引用"
+      ],
+      "question": "关于四种引用类型，下列描述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "强引用只要存在，垃圾收集器永远不会回收被引用的对象"
+        },
+        {
+          "key": "B",
+          "text": "软引用在内存不足时会被回收，适合实现缓存"
+        },
+        {
+          "key": "C",
+          "text": "弱引用在下一次垃圾收集时必定被回收"
+        },
+        {
+          "key": "D",
+          "text": "虚引用可以阻止对象被回收"
+        },
+        {
+          "key": "E",
+          "text": "虚引用必须与引用队列（ReferenceQueue）联合使用，用于在对象被回收时收到通知"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "引用强度依次为强 > 软 > 弱 > 虚。强引用存在则对象不会被回收；软引用在内存不足时才回收；弱引用下次 GC 必定回收；虚引用对对象生命周期没有任何影响，只是配合 ReferenceQueue 在对象被回收时提供通知，常用于堆外资源清理。\n\n**逐项辨析**\n- **D**：错误。虚引用是强度最弱的引用，完全不影响对象的回收。",
+      "keyPoints": [
+        "引用类型：强、软、弱、虚引用",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "强引用只要存在，垃圾收集器永远不会回收被引用的对象",
+        "软引用在内存不足时会被回收，适合实现缓存",
+        "弱引用在下一次垃圾收集时必定被回收",
+        "虚引用必须与引用队列（ReferenceQueue）联合使用，用于在对象被回收时收到通知"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-003",
+      "title": "HotSpot 新生代默认采用 Eden 与两个 Survivor 的 8:1:1 划分，这样设计的主要依据是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "垃圾收集算法：标记-清除、标记-复制、标记-整理",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "垃圾收集算法：标记-清除、标记-复制、标记-整理"
+      ],
+      "question": "HotSpot 新生代默认采用 Eden 与两个 Survivor 的 8:1:1 划分，这样设计的主要依据是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "新生代对象朝生夕灭，存活对象少，标记-复制算法只需复制少量对象即可完成回收"
+        },
+        {
+          "key": "B",
+          "text": "为了保证新生代永远不发生内存溢出"
+        },
+        {
+          "key": "C",
+          "text": "因为标记-整理算法无法处理新生代"
+        },
+        {
+          "key": "D",
+          "text": "为了让对象尽快晋升到老年代"
+        }
+      ],
+      "answer": "A",
+      "analysis": "新生代中绝大多数对象「朝生夕灭」，Minor GC 时存活对象很少，使用标记-复制算法只需复制少量存活对象；10% 的 Survivor 空间（from/to 各一份）足以容纳存活对象，若 Survivor 放不下则通过分配担保进入老年代。\n\n**逐项辨析**\n- **B**：任何区域都可能溢出，8:1:1 与此无关。\n- **C**：标记-整理同样可用于新生代，只是复制算法在这里更合适。\n- **D**：该划分是为了降低复制成本，不是为了加速晋升。",
+      "keyPoints": [
+        "垃圾收集算法：标记-清除、标记-复制、标记-整理",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "新生代对象朝生夕灭，存活对象少，标记-复制算法只需复制少量对象即可完成回收"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-004",
+      "title": "关于对象进入老年代的规则，下列说法错误的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "分代收集与内存分配策略",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "分代收集与内存分配策略"
+      ],
+      "question": "关于对象进入老年代的规则，下列说法错误的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象优先在 Eden 区分配"
+        },
+        {
+          "key": "B",
+          "text": "大对象（超过 -XX:PretenureSizeThreshold）会直接进入老年代"
+        },
+        {
+          "key": "C",
+          "text": "对象年龄达到 -XX:MaxTenuringThreshold（默认 15）后一定晋升老年代"
+        },
+        {
+          "key": "D",
+          "text": "Survivor 中相同年龄的对象总大小超过 Survivor 一半时，该年龄及以上的对象会提前晋升"
+        }
+      ],
+      "answer": "C",
+      "analysis": "MaxTenuringThreshold 只是「上限」，不是必然条件：HotSpot 采用动态年龄判定——若 Survivor 中相同年龄的对象总大小超过 Survivor 空间的一半，则年龄大于等于该年龄的对象直接晋升老年代，因此实际晋升年龄往往小于阈值。\n\n**逐项辨析**\n- **A**：正确，这是最基本也是最常见的分配规则。\n- **B**：正确，大对象直接在老年代分配以避免在 Eden 与 Survivor 间大量复制。\n- **D**：正确，这正是动态年龄判定规则。",
+      "keyPoints": [
+        "分代收集与内存分配策略",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "对象年龄达到 -XX:MaxTenuringThreshold（默认 15）后一定晋升老年代"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-005",
+      "title": "关于记忆集（Remembered Set）、卡表（Card Table）与写屏障，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "记忆集、卡表与写屏障",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "记忆集、卡表与写屏障"
+      ],
+      "question": "关于记忆集（Remembered Set）、卡表（Card Table）与写屏障，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "记忆集用于记录「老年代对象引用了新生代对象」这类跨代引用"
+        },
+        {
+          "key": "B",
+          "text": "卡表是记忆集的一种具体实现，把堆划分为固定大小的卡页（HotSpot 中为 512 字节）"
+        },
+        {
+          "key": "C",
+          "text": "写屏障用于在引用关系变化时更新卡表，保证记忆集的准确性"
+        },
+        {
+          "key": "D",
+          "text": "记忆集会完整记录每一对对象之间的引用关系"
+        },
+        {
+          "key": "E",
+          "text": "有了记忆集，Minor GC 时只需扫描卡表中被标记为 dirty 的区域，而不必全堆扫描老年代"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "记忆集是一种「记录哪块内存区域包含跨代引用」的抽象结构，卡表是它的实现（以 512 字节卡页为单位标记 dirty）；写屏障在赋值操作前后插入逻辑以维护卡表。Minor GC 时只需扫描 dirty 卡页中的对象，避免全堆扫描老年代。\n\n**逐项辨析**\n- **D**：错误。记忆集只记录「区域级别」的跨代引用信息，并不保存完整的引用关系图。",
+      "keyPoints": [
+        "记忆集、卡表与写屏障",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "记忆集用于记录「老年代对象引用了新生代对象」这类跨代引用",
+        "卡表是记忆集的一种具体实现，把堆划分为固定大小的卡页（HotSpot 中为 512 字节）",
+        "写屏障用于在引用关系变化时更新卡表，保证记忆集的准确性",
+        "有了记忆集，Minor GC 时只需扫描卡表中被标记为 dirty 的区域，而不必全堆扫描老年代"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-006",
+      "title": "HotSpot 如何让用户线程在垃圾收集时到达安全点（Safepoint）？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "HotSpot算法细节：根节点枚举、安全点与OopMap",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "HotSpot算法细节：根节点枚举、安全点与OopMap"
+      ],
+      "question": "HotSpot 如何让用户线程在垃圾收集时到达安全点（Safepoint）？",
+      "options": [
+        {
+          "key": "A",
+          "text": "采用抢占式中断：直接把所有用户线程强制中断"
+        },
+        {
+          "key": "B",
+          "text": "采用主动式中断：设置中断标志，线程执行到轮询点时主动检查并暂停"
+        },
+        {
+          "key": "C",
+          "text": "不需要安全点，垃圾收集可以随时暂停用户线程"
+        },
+        {
+          "key": "D",
+          "text": "通过操作系统信号强制挂起所有线程"
+        }
+      ],
+      "answer": "B",
+      "analysis": "HotSpot 使用主动式中断：虚拟机会在「轮询点」（方法调用、循环回边等处）插入检查中断标志的逻辑，线程发现自己被要求暂停时主动进入安全点；只有全部用户线程到达安全点后，根节点枚举等 STW 工作才能开始。抢占式中断早期曾使用，但因效果差已被淘汰。\n\n**逐项辨析**\n- **A**：抢占式中断因会打断线程执行、效果差，已不再使用。\n- **C**：根节点枚举必须暂停用户线程，且只能在安全点进行。\n- **D**：信号机制不是 HotSpot 进入安全点的主要手段。",
+      "keyPoints": [
+        "HotSpot算法细节：根节点枚举、安全点与OopMap",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "采用主动式中断：设置中断标志，线程执行到轮询点时主动检查并暂停"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-007",
+      "title": "CMS 收集器的四个阶段中，需要暂停用户线程（STW）的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "CMS收集器",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "CMS收集器"
+      ],
+      "question": "CMS 收集器的四个阶段中，需要暂停用户线程（STW）的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "初始标记与重新标记"
+        },
+        {
+          "key": "B",
+          "text": "并发标记与并发清除"
+        },
+        {
+          "key": "C",
+          "text": "全部四个阶段都需要 STW"
+        },
+        {
+          "key": "D",
+          "text": "只有初始标记需要 STW"
+        }
+      ],
+      "answer": "A",
+      "analysis": "CMS 的流程为：初始标记（STW，仅标记 GC Roots 直达对象，速度很快）→ 并发标记（与用户线程并发）→ 重新标记（STW，修正并发期间因用户线程运行产生的标记变动）→ 并发清除（与用户线程并发）。因此只有初始标记和重新标记需要暂停。\n\n**逐项辨析**\n- **B**：这两个阶段正是 CMS 低停顿的来源，它们与用户线程并发执行。\n- **C**：错误，并发标记与并发清除不需要暂停用户线程。\n- **D**：错误，重新标记同样需要 STW。",
+      "keyPoints": [
+        "CMS收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "初始标记与重新标记"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-008",
+      "title": "关于 G1 收集器，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "G1收集器",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "G1收集器"
+      ],
+      "question": "关于 G1 收集器，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "G1 把堆划分为多个大小相等的 Region，不再有物理上连续的新生代与老年代"
+        },
+        {
+          "key": "B",
+          "text": "G1 会跟踪各 Region 的回收价值，优先回收收益最高的 Region"
+        },
+        {
+          "key": "C",
+          "text": "G1 整体上基于标记-整理算法，Region 之间基于标记-复制算法，因此不会产生内存碎片"
+        },
+        {
+          "key": "D",
+          "text": "G1 完全没有 STW 阶段"
+        },
+        {
+          "key": "E",
+          "text": "G1 保留了分代的思想，Region 仍会扮演 Eden、Survivor、Old、Humongous 等角色"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "G1 把堆划分为多个 Region（默认约 2048 个，可通过 -XX:G1HeapRegionSize 调整），Region 可动态扮演 Eden/Survivor/Old/Humongous 角色；它通过停顿时间模型预测回收收益，优先回收价值最高的 Region；整体标记-整理、局部标记-复制避免了碎片。\n\n**逐项辨析**\n- **D**：错误。G1 仍有 STW 阶段（初始标记、重新标记、清理以及 evacuation 复制阶段），只是停顿时间可控。",
+      "keyPoints": [
+        "G1收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "G1 把堆划分为多个大小相等的 Region，不再有物理上连续的新生代与老年代",
+        "G1 会跟踪各 Region 的回收价值，优先回收收益最高的 Region",
+        "G1 整体上基于标记-整理算法，Region 之间基于标记-复制算法，因此不会产生内存碎片",
+        "G1 保留了分代的思想，Region 仍会扮演 Eden、Survivor、Old、Humongous 等角色"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-009",
+      "title": "某离线批处理任务希望「单位时间内完成的工作量」最大化，最合适的新生代收集器是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "经典垃圾收集器：Serial、ParNew、Parallel Scavenge",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "经典垃圾收集器：Serial、ParNew、Parallel Scavenge"
+      ],
+      "question": "某离线批处理任务希望「单位时间内完成的工作量」最大化，最合适的新生代收集器是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serial"
+        },
+        {
+          "key": "B",
+          "text": "ParNew"
+        },
+        {
+          "key": "C",
+          "text": "Parallel Scavenge"
+        },
+        {
+          "key": "D",
+          "text": "CMS"
+        }
+      ],
+      "answer": "C",
+      "analysis": "Parallel Scavenge 的目标是「高吞吐量」（CPU 用于业务的时间占比高），并提供 -XX:MaxGCPauseMillis 与 -XX:GCTimeRatio 两个目标参数，还支持自适应调节新生代大小与晋升阈值，非常适合后台批处理等吞吐优先的场景。\n\n**逐项辨析**\n- **A**：Serial 是单线程收集器，适合客户端或小内存场景，吞吐量不占优。\n- **B**：ParNew 的目标是缩短停顿时间（可与 CMS 配合），不是吞吐优先。\n- **D**：CMS 是老年代收集器，以最短回收停顿时间为目标。",
+      "keyPoints": [
+        "经典垃圾收集器：Serial、ParNew、Parallel Scavenge",
+        "教材依据：第3章 垃圾收集器与内存分配策略",
+        "Parallel Scavenge"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-022",
+      "title": "下列关于对象存活判定：引用计数与可达性分析的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "对象存活判定：引用计数与可达性分析",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "对象存活判定：引用计数与可达性分析"
+      ],
+      "question": "下列关于对象存活判定：引用计数与可达性分析的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "可达性分析以 GC Roots 为起点向下搜索引用链"
+        },
+        {
+          "key": "B",
+          "text": "可达性分析从堆中任意对象开始向下搜索"
+        },
+        {
+          "key": "C",
+          "text": "方法区中常量引用的对象不能作为 GC Roots"
+        },
+        {
+          "key": "D",
+          "text": "引用计数算法难以解决对象之间相互循环引用的问题"
+        },
+        {
+          "key": "E",
+          "text": "Java 虚拟机采用可达性分析算法判定对象是否存活"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。可达性分析原理；循环引用缺陷；主流 JVM 的选择。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：可达性分析原理\n- **B**：错误表述：从 GC Roots 开始\n- **C**：错误表述：常量引用也是 GC Roots\n- **D**：正确表述：循环引用缺陷\n- **E**：正确表述：主流 JVM 的选择",
+      "keyPoints": [
+        "对象存活判定：引用计数与可达性分析",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.2",
+        "可达性分析以 GC Roots 为起点向下搜索引用链",
+        "引用计数算法难以解决对象之间相互循环引用的问题",
+        "Java 虚拟机采用可达性分析算法判定对象是否存活"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-037",
+      "title": "下列关于引用类型：强、软、弱、虚引用的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "引用类型：强、软、弱、虚引用",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "引用类型：强、软、弱、虚引用"
+      ],
+      "question": "下列关于引用类型：强、软、弱、虚引用的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "虚引用完全不会影响对象的生存时间，也无法通过它取得对象实例"
+        },
+        {
+          "key": "B",
+          "text": "虚引用可以用来代替强引用访问对象"
+        },
+        {
+          "key": "C",
+          "text": "强引用会被垃圾收集器优先回收"
+        },
+        {
+          "key": "D",
+          "text": "软引用在系统将要发生内存溢出之前会被列入回收范围"
+        },
+        {
+          "key": "E",
+          "text": "弱引用关联的对象只能生存到下一次垃圾收集发生之前"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。虚引用作用唯一目的是回收通知；软引用适合缓存；弱引用生命周期。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：虚引用作用唯一目的是回收通知\n- **B**：错误表述：虚引用无法取得对象\n- **C**：错误表述：强引用不会被回收\n- **D**：正确表述：软引用适合缓存\n- **E**：正确表述：弱引用生命周期",
+      "keyPoints": [
+        "引用类型：强、软、弱、虚引用",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.2.3",
+        "虚引用完全不会影响对象的生存时间，也无法通过它取得对象实例",
+        "软引用在系统将要发生内存溢出之前会被列入回收范围",
+        "弱引用关联的对象只能生存到下一次垃圾收集发生之前"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-052",
+      "title": "下列关于垃圾收集算法：标记-清除、标记-复制、标记-整理的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "垃圾收集算法：标记-清除、标记-复制、标记-整理",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "垃圾收集算法：标记-清除、标记-复制、标记-整理"
+      ],
+      "question": "下列关于垃圾收集算法：标记-清除、标记-复制、标记-整理的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "标记-复制算法适合存活率较低的新生代"
+        },
+        {
+          "key": "B",
+          "text": "标记-整理算法的缺点是会产生大量内存碎片"
+        },
+        {
+          "key": "C",
+          "text": "标记-清除算法需要额外一半的存储空间"
+        },
+        {
+          "key": "D",
+          "text": "标记-复制算法把内存分为两块，每次使用其中一块"
+        },
+        {
+          "key": "E",
+          "text": "标记-整理算法让所有存活对象向一端移动，避免内存碎片"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。复制算法适用场景；复制算法原理；整理算法特点。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：复制算法适用场景\n- **B**：错误表述：整理算法避免碎片\n- **C**：错误表述：复制算法才需要\n- **D**：正确表述：复制算法原理\n- **E**：正确表述：整理算法特点",
+      "keyPoints": [
+        "垃圾收集算法：标记-清除、标记-复制、标记-整理",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.3",
+        "标记-复制算法适合存活率较低的新生代",
+        "标记-复制算法把内存分为两块，每次使用其中一块",
+        "标记-整理算法让所有存活对象向一端移动，避免内存碎片"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-067",
+      "title": "下列关于分代收集与内存分配策略的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "分代收集与内存分配策略",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "分代收集与内存分配策略"
+      ],
+      "question": "下列关于分代收集与内存分配策略的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对象年龄达到晋升阈值后进入老年代"
+        },
+        {
+          "key": "B",
+          "text": "对象每经历一次 Minor GC 年龄就减一"
+        },
+        {
+          "key": "C",
+          "text": "动态对象年龄判定要求对象年龄永远固定不变"
+        },
+        {
+          "key": "D",
+          "text": "新对象通常优先在 Eden 区分配"
+        },
+        {
+          "key": "E",
+          "text": "大对象可能直接进入老年代，避免在新生代大量复制"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。长期存活对象晋升；对象优先 Eden 分配；大对象直接晋升。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：长期存活对象晋升\n- **B**：错误表述：年龄是增加的\n- **C**：错误表述：年龄可动态判定\n- **D**：正确表述：对象优先 Eden 分配\n- **E**：正确表述：大对象直接晋升",
+      "keyPoints": [
+        "分代收集与内存分配策略",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.3.1、3.8",
+        "对象年龄达到晋升阈值后进入老年代",
+        "新对象通常优先在 Eden 区分配",
+        "大对象可能直接进入老年代，避免在新生代大量复制"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-082",
+      "title": "下列关于HotSpot算法细节：根节点枚举、安全点与OopMap的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "HotSpot算法细节：根节点枚举、安全点与OopMap",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "HotSpot算法细节：根节点枚举、安全点与OopMap"
+      ],
+      "question": "下列关于HotSpot算法细节：根节点枚举、安全点与OopMap的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "抢先式中断强制所有线程中断，主动式中断让线程轮询标志后自行挂起"
+        },
+        {
+          "key": "B",
+          "text": "主动式中断由虚拟机直接强制挂起所有线程"
+        },
+        {
+          "key": "C",
+          "text": "安全区域用来解决运行中的线程如何快速到达安全点"
+        },
+        {
+          "key": "D",
+          "text": "安全点是程序执行中特定位置，线程到达后才能暂停进行 GC"
+        },
+        {
+          "key": "E",
+          "text": "安全点通常设置在方法调用、循环回边、异常跳转等位置"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。中断方式区别；安全点作用；安全点选取原则。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：中断方式区别\n- **B**：错误表述：主动式是轮询挂起\n- **C**：错误表述：它解决非运行状态\n- **D**：正确表述：安全点作用\n- **E**：正确表述：安全点选取原则",
+      "keyPoints": [
+        "HotSpot算法细节：根节点枚举、安全点与OopMap",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.4",
+        "抢先式中断强制所有线程中断，主动式中断让线程轮询标志后自行挂起",
+        "安全点是程序执行中特定位置，线程到达后才能暂停进行 GC",
+        "安全点通常设置在方法调用、循环回边、异常跳转等位置"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-097",
+      "title": "下列关于记忆集、卡表与写屏障的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "记忆集、卡表与写屏障",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "记忆集、卡表与写屏障"
+      ],
+      "question": "下列关于记忆集、卡表与写屏障的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "卡表中某个卡页被标记为脏，表示其中存在跨代引用"
+        },
+        {
+          "key": "B",
+          "text": "写屏障是在读取对象引用时触发的额外操作"
+        },
+        {
+          "key": "C",
+          "text": "卡表被标记为脏意味着该卡页中所有对象都已死亡"
+        },
+        {
+          "key": "D",
+          "text": "卡表是记忆集的一种实现，以卡页为单位记录跨代引用"
+        },
+        {
+          "key": "E",
+          "text": "HotSpot 通过写屏障维护卡表状态"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。脏卡含义；卡表是记忆集实现；写屏障维护卡表。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：脏卡含义\n- **B**：错误表述：写屏障在写操作时触发\n- **C**：错误表述：脏表示有跨代引用\n- **D**：正确表述：卡表是记忆集实现\n- **E**：正确表述：写屏障维护卡表",
+      "keyPoints": [
+        "记忆集、卡表与写屏障",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.4.4、3.4.5",
+        "卡表中某个卡页被标记为脏，表示其中存在跨代引用",
+        "卡表是记忆集的一种实现，以卡页为单位记录跨代引用",
+        "HotSpot 通过写屏障维护卡表状态"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-112",
+      "title": "下列关于经典垃圾收集器：Serial、ParNew、Parallel Scavenge的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "经典垃圾收集器：Serial、ParNew、Parallel Scavenge",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "经典垃圾收集器：Serial、ParNew、Parallel Scavenge"
+      ],
+      "question": "下列关于经典垃圾收集器：Serial、ParNew、Parallel Scavenge的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serial Old 使用标记-整理算法，是 Serial 的老年代版本"
+        },
+        {
+          "key": "B",
+          "text": "Parallel Scavenge 收集器的主要目标是缩短用户线程停顿时间"
+        },
+        {
+          "key": "C",
+          "text": "Serial Old 收集器采用标记-清除算法"
+        },
+        {
+          "key": "D",
+          "text": "ParNew 是 Serial 收集器的多线程并行版本"
+        },
+        {
+          "key": "E",
+          "text": "Parallel Scavenge 收集器关注吞吐量而非停顿时间"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。Serial Old 算法；ParNew 定位；吞吐量优先。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：Serial Old 算法\n- **B**：错误表述：它追求吞吐量\n- **C**：错误表述：采用标记-整理\n- **D**：正确表述：ParNew 定位\n- **E**：正确表述：吞吐量优先",
+      "keyPoints": [
+        "经典垃圾收集器：Serial、ParNew、Parallel Scavenge",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.5",
+        "Serial Old 使用标记-整理算法，是 Serial 的老年代版本",
+        "ParNew 是 Serial 收集器的多线程并行版本",
+        "Parallel Scavenge 收集器关注吞吐量而非停顿时间"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-127",
+      "title": "下列关于CMS收集器的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "CMS收集器",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "CMS收集器"
+      ],
+      "question": "下列关于CMS收集器的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "CMS 会产生浮动垃圾并可能因并发失败导致 Full GC"
+        },
+        {
+          "key": "B",
+          "text": "CMS 是一种以吞吐量为主要目标的收集器"
+        },
+        {
+          "key": "C",
+          "text": "CMS 在 JDK 14 中仍是默认的垃圾收集器"
+        },
+        {
+          "key": "D",
+          "text": "CMS 基于标记-清除算法实现"
+        },
+        {
+          "key": "E",
+          "text": "CMS 收集过程包括初始标记、并发标记、重新标记和并发清除四个阶段"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。CMS 缺点；CMS 使用算法；CMS 阶段划分。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：CMS 缺点\n- **B**：错误表述：目标是低停顿\n- **C**：错误表述：已被移除\n- **D**：正确表述：CMS 使用算法\n- **E**：正确表述：CMS 阶段划分",
+      "keyPoints": [
+        "CMS收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.5.6",
+        "CMS 会产生浮动垃圾并可能因并发失败导致 Full GC",
+        "CMS 基于标记-清除算法实现",
+        "CMS 收集过程包括初始标记、并发标记、重新标记和并发清除四个阶段"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-150",
+      "title": "下列有关ZGC收集器的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "ZGC收集器",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "ZGC收集器"
+      ],
+      "question": "下列有关ZGC收集器的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ZGC 的停顿时间随堆容量线性增长"
+        },
+        {
+          "key": "B",
+          "text": "ZGC 使用写屏障而非读屏障来修正移动后的引用"
+        },
+        {
+          "key": "C",
+          "text": "ZGC 的 Region 支持动态创建与销毁，大小可动态变化"
+        },
+        {
+          "key": "D",
+          "text": "ZGC 在标记阶段需要长时间暂停所有用户线程"
+        }
+      ],
+      "answer": "C",
+      "analysis": "正确选项为 C。ZGC Region 特点。其余选项与《深入理解Java虚拟机（第3版）》第3章 垃圾收集器与内存分配策略 · 3.6.2的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：停顿与堆容量无关\n- **B**：错误表述：ZGC 使用读屏障\n- **C**：正确表述：ZGC Region 特点\n- **D**：错误表述：仅初始标记短暂停顿",
+      "keyPoints": [
+        "ZGC收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.6.2",
+        "ZGC 的 Region 支持动态创建与销毁，大小可动态变化"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-157",
+      "title": "下列关于ZGC收集器的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "ZGC收集器",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "ZGC收集器"
+      ],
+      "question": "下列关于ZGC收集器的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ZGC 使用读屏障处理对象移动时的引用修正"
+        },
+        {
+          "key": "B",
+          "text": "ZGC 只能管理数 GB 以下的小堆"
+        },
+        {
+          "key": "C",
+          "text": "ZGC 使用传统的记忆集维护跨 Region 引用"
+        },
+        {
+          "key": "D",
+          "text": "ZGC 的停顿时间不会随堆容量增大而显著增长"
+        },
+        {
+          "key": "E",
+          "text": "ZGC 使用染色指针技术把元数据记录在对象引用中"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。读屏障；低延迟特性；染色指针。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：读屏障\n- **B**：错误表述：ZGC 面向 TB 级大堆\n- **C**：错误表述：染色指针+读屏障\n- **D**：正确表述：低延迟特性\n- **E**：正确表述：染色指针",
+      "keyPoints": [
+        "ZGC收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.6.2",
+        "ZGC 使用读屏障处理对象移动时的引用修正",
+        "ZGC 的停顿时间不会随堆容量增大而显著增长",
+        "ZGC 使用染色指针技术把元数据记录在对象引用中"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-165",
+      "title": "下列有关安全区域与并发可达性分析的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "安全区域与并发可达性分析",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "安全区域与并发可达性分析"
+      ],
+      "question": "下列有关安全区域与并发可达性分析的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "并发可达性分析全程不需要任何停顿"
+        },
+        {
+          "key": "B",
+          "text": "三色标记中黑色表示对象尚未被垃圾收集器访问过"
+        },
+        {
+          "key": "C",
+          "text": "只要黑色对象新增了对白色对象的引用就一定会漏标"
+        },
+        {
+          "key": "D",
+          "text": "安全区域解决线程处于 Sleep 或 Blocked 状态时的可达性分析问题"
+        }
+      ],
+      "answer": "D",
+      "analysis": "正确选项为 D。安全区域作用。其余选项与《深入理解Java虚拟机（第3版）》第3章 垃圾收集器与内存分配策略 · 3.4.3、3.4.6的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：初始与最终标记仍需停顿\n- **B**：错误表述：黑色表示已访问完成\n- **C**：错误表述：还需灰色删除引用\n- **D**：正确表述：安全区域作用",
+      "keyPoints": [
+        "安全区域与并发可达性分析",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.4.3、3.4.6",
+        "安全区域解决线程处于 Sleep 或 Blocked 状态时的可达性分析问题"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-172",
+      "title": "下列关于安全区域与并发可达性分析的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "安全区域与并发可达性分析",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "安全区域与并发可达性分析"
+      ],
+      "question": "下列关于安全区域与并发可达性分析的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "原始快照 SATB 通过写前屏障破坏灰色对象删除引用的条件"
+        },
+        {
+          "key": "B",
+          "text": "CMS 使用原始快照 SATB 处理并发标记"
+        },
+        {
+          "key": "C",
+          "text": "G1 使用增量更新处理并发标记"
+        },
+        {
+          "key": "D",
+          "text": "漏标问题需要同时满足灰色对象删除白色引用与黑色对象新增白色引用"
+        },
+        {
+          "key": "E",
+          "text": "增量更新通过写后屏障破坏黑色对象新增引用的条件"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。SATB 原理；漏标两个条件；增量更新原理。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：SATB 原理\n- **B**：错误表述：CMS 使用增量更新\n- **C**：错误表述：G1 使用 SATB\n- **D**：正确表述：漏标两个条件\n- **E**：正确表述：增量更新原理",
+      "keyPoints": [
+        "安全区域与并发可达性分析",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.4.3、3.4.6",
+        "原始快照 SATB 通过写前屏障破坏灰色对象删除引用的条件",
+        "漏标问题需要同时满足灰色对象删除白色引用与黑色对象新增白色引用",
+        "增量更新通过写后屏障破坏黑色对象新增引用的条件"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-180",
+      "title": "下列有关Shenandoah收集器的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "Shenandoah收集器",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Shenandoah收集器"
+      ],
+      "question": "下列有关Shenandoah收集器的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Brooks Pointer 通过在对象前部放置转发引用实现对象移动"
+        },
+        {
+          "key": "B",
+          "text": "Brooks Pointer 位于对象实例数据的末尾"
+        },
+        {
+          "key": "C",
+          "text": "Shenandoah 与 G1 一样依赖记忆集维护跨 Region 引用"
+        },
+        {
+          "key": "D",
+          "text": "Shenandoah 使用写屏障而非读屏障修正引用"
+        }
+      ],
+      "answer": "A",
+      "analysis": "正确选项为 A。转发指针。其余选项与《深入理解Java虚拟机（第3版）》第3章 垃圾收集器与内存分配策略 · 3.6.1的表述不符。\n\n**逐项辨析**\n- **A**：正确表述：转发指针\n- **B**：错误表述：位于对象头前部\n- **C**：错误表述：使用连接矩阵\n- **D**：错误表述：使用读屏障",
+      "keyPoints": [
+        "Shenandoah收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.6.1",
+        "Brooks Pointer 通过在对象前部放置转发引用实现对象移动"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-187",
+      "title": "下列关于Shenandoah收集器的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "Shenandoah收集器",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Shenandoah收集器"
+      ],
+      "question": "下列关于Shenandoah收集器的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Shenandoah 的回收过程包含并发标记、并发回收与并发引用更新等阶段"
+        },
+        {
+          "key": "B",
+          "text": "Shenandoah 无法实现并发对象移动"
+        },
+        {
+          "key": "C",
+          "text": "Shenandoah 的目标是最大化吞吐量"
+        },
+        {
+          "key": "D",
+          "text": "Shenandoah 通过读屏障与转发指针支持并发整理"
+        },
+        {
+          "key": "E",
+          "text": "Shenandoah 使用连接矩阵替代 G1 的记忆集来记录跨区引用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。收集阶段；并发整理机制；连接矩阵。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：收集阶段\n- **B**：错误表述：支持并发整理\n- **C**：错误表述：目标是低停顿\n- **D**：正确表述：并发整理机制\n- **E**：正确表述：连接矩阵",
+      "keyPoints": [
+        "Shenandoah收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.6.1",
+        "Shenandoah 的回收过程包含并发标记、并发回收与并发引用更新等阶段",
+        "Shenandoah 通过读屏障与转发指针支持并发整理",
+        "Shenandoah 使用连接矩阵替代 G1 的记忆集来记录跨区引用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-195",
+      "title": "下列有关垃圾收集器选择、日志与参数的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "垃圾收集器选择、日志与参数",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "垃圾收集器选择、日志与参数"
+      ],
+      "question": "下列有关垃圾收集器选择、日志与参数的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "GC 日志中的 Full GC 表示只回收新生代"
+        },
+        {
+          "key": "B",
+          "text": "Epsilon 收集器不做实际回收，可用于性能测试与压力测试"
+        },
+        {
+          "key": "C",
+          "text": "堆越大单次 GC 停顿一定越短"
+        },
+        {
+          "key": "D",
+          "text": "把所有收集器参数都调大就一定能提升性能"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。Epsilon 用途。其余选项与《深入理解Java虚拟机（第3版）》第3章 垃圾收集器与内存分配策略 · 3.7的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：Full GC 回收整个堆\n- **B**：正确表述：Epsilon 用途\n- **C**：错误表述：堆越大停顿通常越长\n- **D**：错误表述：需根据场景权衡",
+      "keyPoints": [
+        "垃圾收集器选择、日志与参数",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.7",
+        "Epsilon 收集器不做实际回收，可用于性能测试与压力测试"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-202",
+      "title": "下列关于垃圾收集器选择、日志与参数的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "垃圾收集器选择、日志与参数",
+      "questionType": "multiple",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "垃圾收集器选择、日志与参数"
+      ],
+      "question": "下列关于垃圾收集器选择、日志与参数的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "GC 日志中的 Allocation Failure 表示因分配失败触发 GC"
+        },
+        {
+          "key": "B",
+          "text": "Epsilon 收集器适合生产环境长期运行的核心业务"
+        },
+        {
+          "key": "C",
+          "text": "Java 8 中应使用 -Xlog:gc* 输出统一格式日志"
+        },
+        {
+          "key": "D",
+          "text": "Parallel Scavenge 系列适合后台计算这类关注吞吐量的场景"
+        },
+        {
+          "key": "E",
+          "text": "Java 9 起可以使用 -Xlog:gc* 统一输出 GC 日志"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。日志中的触发原因；吞吐量优先场景；统一日志框架。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：日志中的触发原因\n- **B**：错误表述：仅用于测试\n- **C**：错误表述：Java 9 才引入\n- **D**：正确表述：吞吐量优先场景\n- **E**：正确表述：统一日志框架",
+      "keyPoints": [
+        "垃圾收集器选择、日志与参数",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.7",
+        "GC 日志中的 Allocation Failure 表示因分配失败触发 GC",
+        "Parallel Scavenge 系列适合后台计算这类关注吞吐量的场景",
+        "Java 9 起可以使用 -Xlog:gc* 统一输出 GC 日志"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch03-208",
+      "title": "一个堆内存 32GB、要求 99.9% 请求停顿低于 10ms 的在线服务，从 CMS 迁移时最适合优先考虑的收集器是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-gc",
+      "knowledgePoint": "G1收集器",
+      "questionType": "single",
+      "difficulty": 5,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "G1收集器"
+      ],
+      "question": "一个堆内存 32GB、要求 99.9% 请求停顿低于 10ms 的在线服务，从 CMS 迁移时最适合优先考虑的收集器是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serial Old"
+        },
+        {
+          "key": "B",
+          "text": "Parallel Scavenge + Parallel Old"
+        },
+        {
+          "key": "C",
+          "text": "ZGC"
+        },
+        {
+          "key": "D",
+          "text": "Epsilon"
+        }
+      ],
+      "answer": "C",
+      "analysis": "ZGC 面向大堆与低延迟，停顿时间基本不随堆容量增长，适合 TB 级堆且要求亚毫秒到十毫秒级停顿的场景。Serial Old 与 Parallel 系列停顿较长，Epsilon 不做回收，仅用于测试。\n\n**逐项辨析**\n- **A**：Serial Old 是单线程收集器，停顿很长。\n- **B**：Parallel 系列追求吞吐量而非低延迟。\n- **D**：Epsilon 不回收垃圾，不适合生产核心服务。",
+      "keyPoints": [
+        "G1收集器",
+        "教材依据：第3章 垃圾收集器与内存分配策略 · 3.6、3.7",
+        "ZGC"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch10",
+  "name": "JVM 教材题库 · 前端编译与优化",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch10-001",
+      "title": "Javac 编译器的编译过程大致分为哪三个阶段？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "Javac编译过程",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Javac编译过程"
+      ],
+      "question": "Javac 编译器的编译过程大致分为哪三个阶段？",
+      "options": [
+        {
+          "key": "A",
+          "text": "词法分析 → 语法分析 → 语义分析"
+        },
+        {
+          "key": "B",
+          "text": "解析与填充符号表 → 注解处理 → 语义分析与字节码生成"
+        },
+        {
+          "key": "C",
+          "text": "解释执行 → 即时编译 → 优化"
+        },
+        {
+          "key": "D",
+          "text": "加载 → 验证 → 初始化"
+        }
+      ],
+      "answer": "B",
+      "analysis": "Javac 的三步：①解析与填充符号表（词法/语法分析得到抽象语法树，并建立符号表）；②注解处理（可能修改语法树并产生新符号，可能循环回到解析阶段）；③语义分析与字节码生成（标注检查、数据及控制流分析、解语法糖、生成 Class 文件）。\n\n**逐项辨析**\n- **A**：词法/语法分析只是第一阶段的一部分，缺少注解处理与字节码生成。\n- **C**：这是 JVM 执行引擎的模式，与前端编译无关。\n- **D**：这是类加载的阶段，与 Javac 编译无关。",
+      "keyPoints": [
+        "Javac编译过程",
+        "教材依据：第10章 前端编译与代码优化",
+        "解析与填充符号表 → 注解处理 → 语义分析与字节码生成"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-002",
+      "title": "已知 class Sub extends Super<Integer>，Super 中定义了 public void set(T t)。Sub 覆写为 public void set(Integer t)，但父类擦除后的方法签名是 set(Object)。HotSpot 如何保证多态正确？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "泛型与类型擦除",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "泛型与类型擦除"
+      ],
+      "question": "已知 class Sub extends Super<Integer>，Super 中定义了 public void set(T t)。Sub 覆写为 public void set(Integer t)，但父类擦除后的方法签名是 set(Object)。HotSpot 如何保证多态正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "编译器在 Sub 中生成一个签名为 set(Object) 的桥接方法（Bridge Method），内部调用 set(Integer)"
+        },
+        {
+          "key": "B",
+          "text": "虚拟机在运行期动态识别泛型类型并直接调用 set(Integer)"
+        },
+        {
+          "key": "C",
+          "text": "JVM 保留泛型信息，运行时按 T 的实际类型分派"
+        },
+        {
+          "key": "D",
+          "text": "Java 不支持泛型方法覆写，代码无法通过编译"
+        }
+      ],
+      "answer": "A",
+      "analysis": "类型擦除后父类方法签名为 set(Object)，子类 set(Integer) 并未真正覆写它。编译器会为子类生成一个带 ACC_BRIDGE | ACC_SYNTHETIC 标志的桥接方法 set(Object)，其内部调用 set(Integer)，从而保证通过父类引用调用时多态仍然正确。\n\n**逐项辨析**\n- **B**：错误。运行期没有泛型类型信息（泛型信息仅存在于 Signature 属性中供反射读取）。\n- **C**：错误。泛型信息在运行期被擦除，分派依据的是擦除后的签名。\n- **D**：错误。代码可以通过编译，桥接方法正是为了解决这个问题。",
+      "keyPoints": [
+        "泛型与类型擦除",
+        "教材依据：第10章 前端编译与代码优化",
+        "编译器在 Sub 中生成一个签名为 set(Object) 的桥接方法（Bridge Method），内部调用 s..."
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-003",
+      "title": "执行以下代码后输出结果是？\n\nInteger a = 127;\nInteger b = 127;\nInteger c = 128;\nInteger d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "自动装箱拆箱与其他语法糖",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "自动装箱拆箱与其他语法糖"
+      ],
+      "question": "执行以下代码后输出结果是？\n\nInteger a = 127;\nInteger b = 127;\nInteger c = 128;\nInteger d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+      "options": [
+        {
+          "key": "A",
+          "text": "true true"
+        },
+        {
+          "key": "B",
+          "text": "true false"
+        },
+        {
+          "key": "C",
+          "text": "false false"
+        },
+        {
+          "key": "D",
+          "text": "false true"
+        }
+      ],
+      "answer": "B",
+      "analysis": "自动装箱调用 Integer.valueOf(int)，对 -128~127 的值会使用缓存对象，因此 a 与 b 指向同一个对象，a == b 为 true；128 超出缓存范围，会各自 new Integer 对象，因此 c == d 为 false。这是语法糖（自动装箱）与缓存机制共同导致的经典陷阱。\n\n**逐项辨析**\n- **A**：错误。128 超出 IntegerCache 范围，不会复用对象。\n- **C**：错误。127 在缓存范围内，a == b 为 true。\n- **D**：错误，恰好相反。",
+      "keyPoints": [
+        "自动装箱拆箱与其他语法糖",
+        "教材依据：第10章 前端编译与代码优化",
+        "true false"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-004",
+      "title": "关于 Java 语法糖，下列描述正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "自动装箱拆箱与其他语法糖",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "自动装箱拆箱与其他语法糖"
+      ],
+      "question": "关于 Java 语法糖，下列描述正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "对 Iterable 使用 foreach 循环，编译后会被转换为迭代器（Iterator）遍历"
+        },
+        {
+          "key": "B",
+          "text": "对数组使用 foreach，编译后转换为基于下标的遍历，而不是迭代器"
+        },
+        {
+          "key": "C",
+          "text": "变长参数在编译后会被封装为数组"
+        },
+        {
+          "key": "D",
+          "text": "条件编译依赖编译器对 if(false) 等常量条件的优化，使代码在编译期被忽略"
+        },
+        {
+          "key": "E",
+          "text": "语法糖由 JVM 在运行期动态还原，Class 文件中看不到对应转换"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "analysis": "语法糖在「前端编译期」就被还原：foreach 对 Iterable 转迭代器、对数组转下标循环；变长参数转为数组；条件编译通过常量条件（如 if(false)）让编译器直接忽略代码块。因此 Class 文件中看不到语法糖的原始形态。\n\n**逐项辨析**\n- **E**：错误。语法糖的还原发生在 Javac 编译阶段，而不是 JVM 运行期。",
+      "keyPoints": [
+        "自动装箱拆箱与其他语法糖",
+        "教材依据：第10章 前端编译与代码优化",
+        "对 Iterable 使用 foreach 循环，编译后会被转换为迭代器（Iterator）遍历",
+        "对数组使用 foreach，编译后转换为基于下标的遍历，而不是迭代器",
+        "变长参数在编译后会被封装为数组",
+        "条件编译依赖编译器对 if(false) 等常量条件的优化，使代码在编译期被忽略"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-016",
+      "title": "下列关于Javac编译过程的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "Javac编译过程",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Javac编译过程"
+      ],
+      "question": "下列关于Javac编译过程的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "符号表用于记录源代码中的符号信息"
+        },
+        {
+          "key": "B",
+          "text": "注解处理发生在字节码生成之后"
+        },
+        {
+          "key": "C",
+          "text": "Javac 生成的字节码已经是本地机器码"
+        },
+        {
+          "key": "D",
+          "text": "词法分析把源代码字符流转换为标记 Token 集合"
+        },
+        {
+          "key": "E",
+          "text": "语法分析根据 Token 序列构造抽象语法树"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。符号表作用；词法分析作用；语法分析作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：符号表作用\n- **B**：错误表述：注解处理在语义分析之前\n- **C**：错误表述：生成的是字节码\n- **D**：正确表述：词法分析作用\n- **E**：正确表述：语法分析作用",
+      "keyPoints": [
+        "Javac编译过程",
+        "教材依据：第10章 前端编译与优化 · 10.2",
+        "符号表用于记录源代码中的符号信息",
+        "词法分析把源代码字符流转换为标记 Token 集合",
+        "语法分析根据 Token 序列构造抽象语法树"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-031",
+      "title": "下列关于泛型与类型擦除的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "泛型与类型擦除",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "泛型与类型擦除"
+      ],
+      "question": "下列关于泛型与类型擦除的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "List<String> 与 List<Integer> 在运行时具有相同的原始类型"
+        },
+        {
+          "key": "B",
+          "text": "List<String> 和 List<Integer> 运行时是完全不同的类"
+        },
+        {
+          "key": "C",
+          "text": "类型擦除会导致运行时进行额外的类型检查开销"
+        },
+        {
+          "key": "D",
+          "text": "类型擦除会把泛型类型变量替换为其上限类型"
+        },
+        {
+          "key": "E",
+          "text": "泛型不支持基本类型作为类型参数"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。运行时类型相同；擦除规则；泛型限制。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：运行时类型相同\n- **B**：错误表述：原始类型相同\n- **C**：错误表述：擦除是为了减少开销\n- **D**：正确表述：擦除规则\n- **E**：正确表述：泛型限制",
+      "keyPoints": [
+        "泛型与类型擦除",
+        "教材依据：第10章 前端编译与优化 · 10.3.1",
+        "List<String> 与 List<Integer> 在运行时具有相同的原始类型",
+        "类型擦除会把泛型类型变量替换为其上限类型",
+        "泛型不支持基本类型作为类型参数"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-054",
+      "title": "下列有关插入式注解处理器的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "插入式注解处理器",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "插入式注解处理器"
+      ],
+      "question": "下列有关插入式注解处理器的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "注解处理器只能读取注解，不能生成任何新代码"
+        },
+        {
+          "key": "B",
+          "text": "通过 Filer 接口可以生成新的源文件"
+        },
+        {
+          "key": "C",
+          "text": "注解处理器需要在程序运行时通过反射注册"
+        },
+        {
+          "key": "D",
+          "text": "注解处理器在程序运行期才生效"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。Filer 作用。其余选项与《深入理解Java虚拟机（第3版）》第10章 前端编译与优化 · 10.4的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：可以生成源码\n- **B**：正确表述：Filer 作用\n- **C**：错误表述：通过服务注册文件\n- **D**：错误表述：在编译期生效",
+      "keyPoints": [
+        "插入式注解处理器",
+        "教材依据：第10章 前端编译与优化 · 10.4",
+        "通过 Filer 接口可以生成新的源文件"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch10-061",
+      "title": "下列关于插入式注解处理器的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-compile",
+      "knowledgePoint": "插入式注解处理器",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "插入式注解处理器"
+      ],
+      "question": "下列关于插入式注解处理器的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "注解处理器可以声明多轮处理直到没有新源码生成"
+        },
+        {
+          "key": "B",
+          "text": "Lombok 是通过运行时反射实现代码生成的"
+        },
+        {
+          "key": "C",
+          "text": "注解处理器不能向编译器报告错误"
+        },
+        {
+          "key": "D",
+          "text": "注解处理器通过 AbstractProcessor 类实现"
+        },
+        {
+          "key": "E",
+          "text": "Lombok 利用注解处理器自动生成 getter/setter 等代码"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。多轮处理机制；实现方式；Lombok 原理。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：多轮处理机制\n- **B**：错误表述：通过注解处理器\n- **C**：错误表述：可以报告错误\n- **D**：正确表述：实现方式\n- **E**：正确表述：Lombok 原理",
+      "keyPoints": [
+        "插入式注解处理器",
+        "教材依据：第10章 前端编译与优化 · 10.4",
+        "注解处理器可以声明多轮处理直到没有新源码生成",
+        "注解处理器通过 AbstractProcessor 类实现",
+        "Lombok 利用注解处理器自动生成 getter/setter 等代码"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

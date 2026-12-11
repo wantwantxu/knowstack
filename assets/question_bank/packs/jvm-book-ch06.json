@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "packId": "jvm-book-ch06",
+  "name": "JVM 教材题库 · Class 文件结构",
+  "module": "tech",
+  "version": 3,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "jvm-knowly 题库（依据《深入理解Java虚拟机（第3版）》整理）",
+    "url": "",
+    "license": "依据公开教材知识整理，题目由 jvm-knowly 项目维护"
+  },
+  "questions": [
+    {
+      "id": "jvmbook-ch06-001",
+      "title": "关于 Class 文件的起始内容，下列描述正确的是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "Class文件结构总览与平台无关性",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Class文件结构总览与平台无关性"
+      ],
+      "question": "关于 Class 文件的起始内容，下列描述正确的是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "以 4 个字节的魔数 0xCAFEBABE 开头，随后是次版本号与主版本号"
+        },
+        {
+          "key": "B",
+          "text": "以常量池计数开头，随后是魔数"
+        },
+        {
+          "key": "C",
+          "text": "以类的全限定名字符串开头"
+        },
+        {
+          "key": "D",
+          "text": "以访问标志开头，随后是字段表"
+        }
+      ],
+      "answer": "A",
+      "analysis": "Class 文件以 4 字节魔数 0xCAFEBABE 开头（唯一作用是标识文件类型），随后是 2 字节次版本号与 2 字节主版本号，再往后才是常量池。Class 文件只有「无符号数」和「表」两种数据类型，没有字符串形式的类名开头。\n\n**逐项辨析**\n- **B**：顺序错误，常量池在版本号之后。\n- **C**：类名以符号引用形式存放在常量池中，且不在文件开头。\n- **D**：访问标志位于常量池之后，更不在文件开头。",
+      "keyPoints": [
+        "Class文件结构总览与平台无关性",
+        "教材依据：第6章 类文件结构",
+        "以 4 个字节的魔数 0xCAFEBABE 开头，随后是次版本号与主版本号"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-002",
+      "title": "某 Class 文件的 constant_pool_count 值为 17，那么常量池中实际包含的常量项数量是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "常量池",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "常量池"
+      ],
+      "question": "某 Class 文件的 constant_pool_count 值为 17，那么常量池中实际包含的常量项数量是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "17 项"
+        },
+        {
+          "key": "B",
+          "text": "16 项"
+        },
+        {
+          "key": "C",
+          "text": "18 项"
+        },
+        {
+          "key": "D",
+          "text": "由具体的常量类型决定"
+        }
+      ],
+      "answer": "B",
+      "analysis": "常量池是表结构，constant_pool_count 是「容量计数」而不是实际条目数：实际常量项数量 = constant_pool_count - 1，因此 17 表示有 16 项常量。之所以从 1 开始编号，是因为第 0 项被保留用于表示「不引用任何常量」。\n\n**逐项辨析**\n- **A**：错误，计数比实际条目数多 1。\n- **C**：错误，方向相反。\n- **D**：错误，条目数由计数直接决定，与常量类型无关。",
+      "keyPoints": [
+        "常量池",
+        "教材依据：第6章 类文件结构",
+        "16 项"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-003",
+      "title": "关于 Class 文件中的属性表，下列说法正确的有？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "字段表、方法表与属性表",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字段表、方法表与属性表"
+      ],
+      "question": "关于 Class 文件中的属性表，下列说法正确的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "方法的字节码实际存放在 Code 属性中，而不是直接存放在方法表中"
+        },
+        {
+          "key": "B",
+          "text": "Code 属性中包含 max_stack 与 max_locals，用于确定栈帧的操作数栈深度与局部变量表大小"
+        },
+        {
+          "key": "C",
+          "text": "LineNumberTable 属性用于记录字节码行号与源码行号的映射，便于调试"
+        },
+        {
+          "key": "D",
+          "text": "虚拟机必须识别并处理 Class 文件中的所有属性，否则会抛出错误"
+        },
+        {
+          "key": "E",
+          "text": "属性表是 Class 文件的扩展机制，虚拟机可以忽略自己不认识的「可选属性」"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "analysis": "属性表是 Class 文件的可扩展机制：属性由 name_index 与 attribute_length 界定，虚拟机只需正确跳过不认识的属性即可。Code 属性存放方法字节码与 max_stack/max_locals；LineNumberTable、LocalVariableTable、StackMapTable 等属性提供调试与验证信息。\n\n**逐项辨析**\n- **D**：错误。规范区分「必需属性」与「可选属性」，对不认识的属性虚拟机只需按长度跳过。",
+      "keyPoints": [
+        "字段表、方法表与属性表",
+        "教材依据：第6章 类文件结构",
+        "方法的字节码实际存放在 Code 属性中，而不是直接存放在方法表中",
+        "Code 属性中包含 max_stack 与 max_locals，用于确定栈帧的操作数栈深度与局部变量表大小",
+        "LineNumberTable 属性用于记录字节码行号与源码行号的映射，便于调试",
+        "属性表是 Class 文件的扩展机制，虚拟机可以忽略自己不认识的「可选属性」"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-004",
+      "title": "Java 字节码采用「基于栈的指令集」而非「基于寄存器的指令集」，其主要原因是？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "字节码指令集",
+      "questionType": "single",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字节码指令集"
+      ],
+      "question": "Java 字节码采用「基于栈的指令集」而非「基于寄存器的指令集」，其主要原因是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "基于栈的指令集执行速度一定更快"
+        },
+        {
+          "key": "B",
+          "text": "基于栈的指令集不需要考虑寄存器分配，代码更紧凑、可移植性更好"
+        },
+        {
+          "key": "C",
+          "text": "因为操作系统不支持基于寄存器的字节码"
+        },
+        {
+          "key": "D",
+          "text": "因为 JVM 规范限制了指令操作码只能占一个字节"
+        }
+      ],
+      "answer": "B",
+      "analysis": "基于栈的指令集大部分操作数来自操作数栈，指令不需要携带寄存器编号，因此代码更紧凑、对硬件依赖更少（可移植性好）；代价是完成同样功能需要的指令条数通常更多、入栈出栈操作更多。\n\n**逐项辨析**\n- **A**：错误。基于栈的实现通常需要更多指令，执行效率一般低于基于寄存器的实现。\n- **C**：错误。寄存器指令集与操作系统无关，是设计选择而非限制。\n- **D**：操作码只占一个字节是字节码指令集的特点，但并不是选择栈式架构的原因。",
+      "keyPoints": [
+        "字节码指令集",
+        "教材依据：第6章 类文件结构",
+        "基于栈的指令集不需要考虑寄存器分配，代码更紧凑、可移植性更好"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-016",
+      "title": "下列关于Class文件结构总览与平台无关性的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "Class文件结构总览与平台无关性",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "Class文件结构总览与平台无关性"
+      ],
+      "question": "下列关于Class文件结构总览与平台无关性的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "任何符合 JVM 规范的语言都可以编译为 Class 文件"
+        },
+        {
+          "key": "B",
+          "text": "Class 文件中各项数据的顺序可以任意调整"
+        },
+        {
+          "key": "C",
+          "text": "Class 文件使用变长的 16 位字节作为基本单位"
+        },
+        {
+          "key": "D",
+          "text": "Class 文件中的各项数据严格按固定顺序排列"
+        },
+        {
+          "key": "E",
+          "text": "平台无关性建立在 Class 文件与虚拟机基础之上"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。语言无关性；结构顺序固定；无关性的基石。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：语言无关性\n- **B**：错误表述：顺序严格固定\n- **C**：错误表述：以 8 位字节为基础\n- **D**：正确表述：结构顺序固定\n- **E**：正确表述：无关性的基石",
+      "keyPoints": [
+        "Class文件结构总览与平台无关性",
+        "教材依据：第6章 类文件结构 · 6.2、6.3",
+        "任何符合 JVM 规范的语言都可以编译为 Class 文件",
+        "Class 文件中的各项数据严格按固定顺序排列",
+        "平台无关性建立在 Class 文件与虚拟机基础之上"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-031",
+      "title": "下列关于常量池的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "常量池",
+      "questionType": "multiple",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "常量池"
+      ],
+      "question": "下列关于常量池的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "常量池中每一项常量都是一个表结构"
+        },
+        {
+          "key": "B",
+          "text": "常量池中的每一项都是定长结构"
+        },
+        {
+          "key": "C",
+          "text": "符号引用在编译期就直接转换为内存地址"
+        },
+        {
+          "key": "D",
+          "text": "常量池中主要存放字面量与符号引用两大类常量"
+        },
+        {
+          "key": "E",
+          "text": "CONSTANT_Class_info 表示类或接口的符号引用"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。表结构特性；常量池内容；常见常量类型。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：表结构特性\n- **B**：错误表述：各常量项长度不同\n- **C**：错误表述：在解析阶段转换\n- **D**：正确表述：常量池内容\n- **E**：正确表述：常见常量类型",
+      "keyPoints": [
+        "常量池",
+        "教材依据：第6章 类文件结构 · 6.3.2",
+        "常量池中每一项常量都是一个表结构",
+        "常量池中主要存放字面量与符号引用两大类常量",
+        "CONSTANT_Class_info 表示类或接口的符号引用"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-046",
+      "title": "下列关于字段表、方法表与属性表的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "字段表、方法表与属性表",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字段表、方法表与属性表"
+      ],
+      "question": "下列关于字段表、方法表与属性表的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Code 属性存放方法编译后的字节码指令"
+        },
+        {
+          "key": "B",
+          "text": "属性表的格式是完全固定且不允许扩展的"
+        },
+        {
+          "key": "C",
+          "text": "字段表与方法表的结构完全相同，没有任何差别"
+        },
+        {
+          "key": "D",
+          "text": "字段不包括方法内部声明的局部变量"
+        },
+        {
+          "key": "E",
+          "text": "方法表用于描述类中声明的方法"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。Code 属性作用；局部变量不在字段表；方法表作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：Code 属性作用\n- **B**：错误表述：属性表可扩展\n- **C**：错误表述：结构细节不同\n- **D**：正确表述：局部变量不在字段表\n- **E**：正确表述：方法表作用",
+      "keyPoints": [
+        "字段表、方法表与属性表",
+        "教材依据：第6章 类文件结构 · 6.3.5、6.3.6、6.3.7",
+        "Code 属性存放方法编译后的字节码指令",
+        "字段不包括方法内部声明的局部变量",
+        "方法表用于描述类中声明的方法"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-061",
+      "title": "下列关于字节码指令集的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "字节码指令集",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "字节码指令集"
+      ],
+      "question": "下列关于字节码指令集的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "invokevirtual 指令用于调用对象的实例方法"
+        },
+        {
+          "key": "B",
+          "text": "所有字节码指令都带有明确的操作数"
+        },
+        {
+          "key": "C",
+          "text": "aload 指令用于从局部变量表中加载浮点型数据"
+        },
+        {
+          "key": "D",
+          "text": "操作码长度为一个字节决定了指令总数最多 256 条"
+        },
+        {
+          "key": "E",
+          "text": "大部分指令包含与其操作的数据类型对应的信息"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。方法调用指令；操作码长度限制；指令与类型对应。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：方法调用指令\n- **B**：错误表述：部分指令无操作数\n- **C**：错误表述：aload 加载引用类型\n- **D**：正确表述：操作码长度限制\n- **E**：正确表述：指令与类型对应",
+      "keyPoints": [
+        "字节码指令集",
+        "教材依据：第6章 类文件结构 · 6.4",
+        "invokevirtual 指令用于调用对象的实例方法",
+        "操作码长度为一个字节决定了指令总数最多 256 条",
+        "大部分指令包含与其操作的数据类型对应的信息"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-069",
+      "title": "下列有关访问标志与类索引结构的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "访问标志与类索引结构",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "访问标志与类索引结构"
+      ],
+      "question": "下列有关访问标志与类索引结构的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "java.lang.Object 的父类索引指向一个有效的类"
+        },
+        {
+          "key": "B",
+          "text": "接口索引集合描述类实现了哪些接口"
+        },
+        {
+          "key": "C",
+          "text": "ACC_ABSTRACT 标志只能用于接口，不能用于抽象类"
+        },
+        {
+          "key": "D",
+          "text": "访问标志是一个 32 位的整数"
+        }
+      ],
+      "answer": "B",
+      "analysis": "正确选项为 B。接口索引集合。其余选项与《深入理解Java虚拟机（第3版）》第6章 类文件结构 · 6.3.3、6.3.4的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：Object 父类索引为 0\n- **B**：正确表述：接口索引集合\n- **C**：错误表述：抽象类也可使用\n- **D**：错误表述：访问标志为 16 位",
+      "keyPoints": [
+        "访问标志与类索引结构",
+        "教材依据：第6章 类文件结构 · 6.3.3、6.3.4",
+        "接口索引集合描述类实现了哪些接口"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-076",
+      "title": "下列关于访问标志与类索引结构的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "访问标志与类索引结构",
+      "questionType": "multiple",
+      "difficulty": 2,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "访问标志与类索引结构"
+      ],
+      "question": "下列关于访问标志与类索引结构的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "除 java.lang.Object 之外，所有类都有父类"
+        },
+        {
+          "key": "B",
+          "text": "类索引直接存放类的全限定名字符串"
+        },
+        {
+          "key": "C",
+          "text": "接口索引集合中的第一个位置是保留位"
+        },
+        {
+          "key": "D",
+          "text": "ACC_PUBLIC、ACC_FINAL、ACC_INTERFACE 等都是合法的访问标志"
+        },
+        {
+          "key": "E",
+          "text": "类索引指向常量池中的 CONSTANT_Class_info 项"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。父类索引规则；合法标志；类索引作用。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：父类索引规则\n- **B**：错误表述：指向常量池索引\n- **C**：错误表述：无保留位\n- **D**：正确表述：合法标志\n- **E**：正确表述：类索引作用",
+      "keyPoints": [
+        "访问标志与类索引结构",
+        "教材依据：第6章 类文件结构 · 6.3.3、6.3.4",
+        "除 java.lang.Object 之外，所有类都有父类",
+        "ACC_PUBLIC、ACC_FINAL、ACC_INTERFACE 等都是合法的访问标志",
+        "类索引指向常量池中的 CONSTANT_Class_info 项"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-084",
+      "title": "下列有关属性表与字节码指令分类的说法，哪一项是正确的？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "属性表与字节码指令分类",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "属性表与字节码指令分类"
+      ],
+      "question": "下列有关属性表与字节码指令分类的说法，哪一项是正确的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Code 属性存放在类级别的字段集合中"
+        },
+        {
+          "key": "B",
+          "text": "属性表格式由 JVM 规范完全固定，不允许任何扩展"
+        },
+        {
+          "key": "C",
+          "text": "基于栈的指令集不依赖具体硬件寄存器"
+        },
+        {
+          "key": "D",
+          "text": "同步指令只能由 monitorenter 实现，没有对应退出指令"
+        }
+      ],
+      "answer": "C",
+      "analysis": "正确选项为 C。栈式指令特点。其余选项与《深入理解Java虚拟机（第3版）》第6章 类文件结构 · 6.3.7、6.4的表述不符。\n\n**逐项辨析**\n- **A**：错误表述：Code 是方法级属性\n- **B**：错误表述：属性表可扩展\n- **C**：正确表述：栈式指令特点\n- **D**：错误表述：还有 monitorexit",
+      "keyPoints": [
+        "属性表与字节码指令分类",
+        "教材依据：第6章 类文件结构 · 6.3.7、6.4",
+        "基于栈的指令集不依赖具体硬件寄存器"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    },
+    {
+      "id": "jvmbook-ch06-091",
+      "title": "下列关于属性表与字节码指令分类的描述，正确的有哪些？",
+      "categoryId": "jvm",
+      "subCategoryId": "jvm-classfile",
+      "knowledgePoint": "属性表与字节码指令分类",
+      "questionType": "multiple",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "jvm-knowly 合并",
+        "《深入理解Java虚拟机》第3版",
+        "属性表与字节码指令分类"
+      ],
+      "question": "下列关于属性表与字节码指令分类的描述，正确的有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "text": "异常处理指令 athrow 用于显式抛出异常"
+        },
+        {
+          "key": "B",
+          "text": "字节码指令与机器码指令集完全等价"
+        },
+        {
+          "key": "C",
+          "text": "基于栈的指令集执行速度一定快于基于寄存器的指令集"
+        },
+        {
+          "key": "D",
+          "text": "Code 属性是最重要的方法级属性，存放字节码和异常表"
+        },
+        {
+          "key": "E",
+          "text": "字节码指令按功能可分为加载存储、运算、类型转换、控制转移等类别"
+        }
+      ],
+      "answer": [
+        "A",
+        "D",
+        "E"
+      ],
+      "analysis": "本题为多选题，正确选项为 A、D、E。异常处理指令；Code 属性地位；指令分类。其余选项为错误表述。\n\n**逐项辨析**\n- **A**：正确表述：异常处理指令\n- **B**：错误表述：字节码面向虚拟机\n- **C**：错误表述：通常更慢\n- **D**：正确表述：Code 属性地位\n- **E**：正确表述：指令分类",
+      "keyPoints": [
+        "属性表与字节码指令分类",
+        "教材依据：第6章 类文件结构 · 6.3.7、6.4",
+        "异常处理指令 athrow 用于显式抛出异常",
+        "Code 属性是最重要的方法级属性，存放字节码和异常表",
+        "字节码指令按功能可分为加载存储、运算、类型转换、控制转移等类别"
+      ],
+      "sourceName": "jvm-knowly（《深入理解Java虚拟机（第3版）》题库）",
+      "sourceType": "original",
+      "applicableVersion": "HotSpot JDK 8/11 为主，部分题目涉及 JDK 17/21 差异",
+      "sourceDate": "2026-12-10",
+      "verifiedAt": "2026-12-10",
+      "reviewStatus": "verified"
+    }
+  ]
+}

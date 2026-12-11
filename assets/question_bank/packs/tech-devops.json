@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "packId": "tech-devops",
+  "name": "Docker 与运维",
+  "module": "tech",
+  "version": 2,
+  "updatedAt": "2026-12-10",
+  "source": {
+    "name": "KnowStack 原创（依据官方文档与公开技术资料整理改编）",
+    "url": "",
+    "license": "依据公开知识原创整理改编"
+  },
+  "questions": [
+    {
+      "id": "tech-devops-001",
+      "title": "排查线上问题时常用的 Linux 命令",
+      "categoryId": "devops",
+      "subCategoryId": "ops-linux",
+      "knowledgePoint": "Linux常用命令",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "Docker 与运维",
+        "Linux常用命令"
+      ],
+      "question": "排查线上问题时常用的 Linux 命令",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**CPU/内存**：`top`/`htop`（进程资源）、`free -h`（内存）、`vmstat`、`mpstat`。\n\n**磁盘**：`df -h`（磁盘空间）、`du -sh`（目录大小）、`iostat`（磁盘 IO）。\n\n**网络**：`netstat -tlnp` / `ss -tlnp`（端口监听）、`ping`、`traceroute`、`curl`、`tcpdump`（抓包）、`wget`。\n\n**进程**：`ps -ef`、`jps`（Java 进程）、`kill -9`、`pstree`。\n\n**日志**：`tail -f`（实时跟踪）、`grep`、`awk`、`sed`、`less`、`head`。\n\n**系统负载**：`uptime`（load average）、`w`（登录用户）。\n\n**典型排查**：CPU 飙高 → `top` 找高 CPU 进程 → `top -H -p <pid>` 找线程 → `jstack` 看线程栈。",
+      "analysis": "运维排查命令是加分项。要能按 CPU/内存/磁盘/网络/日志分类说出，并给出\"CPU飙高排查链路\"。",
+      "keyPoints": [
+        "top/free/df查资源",
+        "ss/netstat查端口",
+        "tail -f/grep查日志",
+        "CPU飙高top+jstack"
+      ]
+    },
+    {
+      "id": "tech-devops-002",
+      "title": "Shell 脚本中变量、条件判断和循环的基本用法",
+      "categoryId": "devops",
+      "subCategoryId": "ops-linux",
+      "knowledgePoint": "Shell脚本",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Shell脚本"
+      ],
+      "question": "Shell 脚本中变量、条件判断和循环的基本用法",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**变量**：`name=\"value\"`（等号两边无空格）；使用 `$name` 或 `${name}`；只读 `readonly`；环境变量 `export`。\n\n**条件判断**：\n```sh\nif [ \"$a\" -gt 10 ]; then\n  echo \"greater\"\nelif [ \"$a\" -eq 5 ]; then\n  echo \"equal\"\nelse\n  echo \"other\"\nfi\n```\n注意 `[` 后和 `]` 前要有空格；整数比较用 `-eq/-ne/-gt/-lt`，字符串比较用 `=`/`!=`。\n\n**循环**：\n```sh\nfor i in {1..10}; do echo $i; done\nwhile [ $count -lt 5 ]; do count=$((count+1)); done\n```\n\n**常用**：`$0`（脚本名）、`$1..$n`（参数）、`$#`（参数个数）、`$?`（上条命令退出码）、`$@`（所有参数）。\n\n**调试**：`sh -x script.sh` 打印执行过程。",
+      "analysis": "Shell 基础语法要会用。重点：中括号空格、整数/字符串比较符区别、$?退出码。",
+      "keyPoints": [
+        "变量赋值无空格",
+        "if中括号要空格",
+        "for/while循环",
+        "$?/$#特殊变量"
+      ]
+    },
+    {
+      "id": "tech-devops-003",
+      "title": "Linux 中某文件权限为 -rwxr-xr--，下列说法正确的是",
+      "categoryId": "devops",
+      "subCategoryId": "ops-linux",
+      "knowledgePoint": "权限管理",
+      "questionType": "single",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "权限管理"
+      ],
+      "question": "Linux 中某文件权限为 -rwxr-xr--，下列说法正确的是",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "所有者可读可写可执行，同组用户可读可执行，其他用户只读"
+        },
+        {
+          "key": "B",
+          "text": "所有者可读可写，同组可执行，其他用户无权限"
+        },
+        {
+          "key": "C",
+          "text": "所有用户都可读写执行"
+        },
+        {
+          "key": "D",
+          "text": "只有所有者可执行"
+        }
+      ],
+      "answer": "A",
+      "analysis": "- A 对：`-rwxr-xr--` 中，`rwx`（所有者=7：读写执行）、`r-x`（同组=5：读执行）、`r--`（其他=4：只读）。\n- 权限三位一组：r=4、w=2、x=1。`rwxr-xr--` 对应数字 **754**。\n- 修改权限：`chmod 754 file` 或 `chmod u=rwx,g=rx,o=r file`。\n- 修改属主：`chown user:group file`。",
+      "keyPoints": [
+        "权限管理",
+        "核心考点"
+      ]
+    },
+    {
+      "id": "tech-devops-004",
+      "title": "Docker 的核心概念有哪些？镜像与容器的关系",
+      "categoryId": "devops",
+      "subCategoryId": "ops-docker",
+      "knowledgePoint": "Docker核心概念",
+      "questionType": "recall",
+      "difficulty": 2,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Docker核心概念"
+      ],
+      "question": "Docker 的核心概念有哪些？镜像与容器的关系",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**核心概念**：\n- **镜像（Image）**：静态的、只读的模板，包含运行应用所需的代码、运行时、库、环境变量、配置。采用**分层存储**（UnionFS），每层可复用。\n- **容器（Container）**：镜像的**运行实例**，是独立运行的一个或一组应用。容器有可写层，镜像本身不变。\n- **Dockerfile**：构建镜像的脚本。\n- **仓库（Registry）**：存放镜像的地方（Docker Hub、私有仓库 Harbor）。\n\n**镜像与容器关系**：容器 = 镜像 + 可写层；同一个镜像可启动多个容器；容器删除不影响镜像。\n\n**优势**：环境一致性（\"一次构建，到处运行\"）、轻量（共享内核，比虚拟机快）、隔离性（命名空间 + Cgroups）、快速启停。",
+      "analysis": "镜像是静态模板、容器是运行实例，关系是必考。要补充分层存储、比VM轻量的原因（共享内核）。",
+      "keyPoints": [
+        "镜像只读模板/分层",
+        "容器=镜像+可写层",
+        "Dockerfile构建",
+        "共享内核比VM轻量"
+      ]
+    },
+    {
+      "id": "tech-devops-005",
+      "title": "Dockerfile 如何优化镜像大小与构建速度",
+      "categoryId": "devops",
+      "subCategoryId": "ops-docker",
+      "knowledgePoint": "Dockerfile优化",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 3,
+      "tags": [
+        "Docker 与运维",
+        "Dockerfile优化"
+      ],
+      "question": "Dockerfile 如何优化镜像大小与构建速度",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**优化手段**：\n1. **多阶段构建（Multi-stage）**：编译阶段用大镜像（含 JDK/构建工具），运行阶段只拷贝产物到精简镜像（如 JRE/Alpine），大幅减小最终镜像。\n2. **合理利用分层缓存**：把**变化少**的指令放前面（如先 COPY pom.xml 装依赖，再 COPY 源码），命中缓存避免重复构建。\n3. **合并 RUN 指令**：用 `&&` 合并，并在同一 RUN 中清理缓存（`apt-get clean`、`rm -rf /var/lib/apt/lists/*`），减少层数。\n4. **使用轻量基础镜像**：Alpine、distroless、slim 版本。\n5. **.dockerignore**：排除不必要文件（target、.git）。\n6. **一个容器一个进程**：职责单一，便于扩缩容。\n\n**示例**：\n```dockerfile\nFROM maven:3.9 AS builder\nCOPY . /app\nRUN mvn package -DskipTests\nFROM eclipse-temurin:17-jre\nCOPY --from=builder /app/target/app.jar /app.jar\n```",
+      "analysis": "Dockerfile 优化核心：多阶段构建减小镜像、指令顺序利用缓存、合并RUN减层。",
+      "keyPoints": [
+        "多阶段构建",
+        "变化少的指令放前命中缓存",
+        "合并RUN并清理",
+        "轻量基础镜像"
+      ]
+    },
+    {
+      "id": "tech-devops-006",
+      "title": "Docker 的网络模式和数据持久化方式",
+      "categoryId": "devops",
+      "subCategoryId": "ops-docker",
+      "knowledgePoint": "Docker网络与数据卷",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Docker网络与数据卷"
+      ],
+      "question": "Docker 的网络模式和数据持久化方式",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**网络模式**：\n- **bridge（默认）**：容器通过虚拟网桥连接，有独立 IP，端口映射 `-p 宿主端口:容器端口`。\n- **host**：容器直接用宿主机网络，无隔离，性能高但端口冲突风险。\n- **none**：无网络。\n- **container**：共享另一个容器的网络命名空间。\n\n**数据持久化**：\n- **Volume（数据卷）**：由 Docker 管理的宿主机目录（`/var/lib/docker/volumes`），生命周期独立于容器，推荐方式。`docker run -v myvol:/data`。\n- **Bind Mount（绑定挂载）**：直接挂载宿主机指定路径到容器，适合开发环境配置。\n- **tmpfs**：内存挂载，临时数据。\n\n**关键**：容器删除后数据丢失，必须用 Volume/Bind Mount 持久化数据库等重要数据。",
+      "analysis": "网络记 bridge/host/none；持久化重点讲 Volume（Docker管理、独立生命周期）与 Bind Mount 区别。",
+      "keyPoints": [
+        "bridge端口映射/host共享网络",
+        "Volume数据卷推荐",
+        "Bind Mount挂宿主路径",
+        "容器删除数据丢失需持久化"
+      ]
+    },
+    {
+      "id": "tech-devops-007",
+      "title": "Kubernetes 的核心概念有哪些？Pod、Deployment、Service 的作用",
+      "categoryId": "devops",
+      "subCategoryId": "ops-docker",
+      "knowledgePoint": "Kubernetes核心概念",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Kubernetes核心概念"
+      ],
+      "question": "Kubernetes 的核心概念有哪些？Pod、Deployment、Service 的作用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**核心概念**：\n- **Pod**：K8s 最小调度单元，包含一个或多个紧密相关的容器，共享网络和存储。Pod 是短暂的（可能被重建）。\n- **Deployment**：管理 Pod 的**副本数量与更新**，支持滚动升级、回滚、自愈（Pod 挂了自动拉起）。声明期望状态，Controller 维持实际状态。\n- **Service**：为一组 Pod 提供**稳定的访问入口和负载均衡**（Pod IP 会变，Service IP 稳定），通过标签选择器关联 Pod。\n- **Ingress**：HTTP/HTTPS 路由，对外暴露服务（域名 → Service）。\n- **ConfigMap/Secret**：配置与敏感信息管理。\n- **Namespace**：资源隔离。\n- **Volume/PVC**：存储持久化。\n\n**关系**：Deployment 创建并管理 ReplicaSet → ReplicaSet 管理 Pod；Service 暴露 Pod；Ingress 路由到 Service。",
+      "analysis": "K8s 必考三件套：Pod（最小单元）、Deployment（副本与更新）、Service（稳定入口+负载均衡）。要能说出它们的关系。",
+      "keyPoints": [
+        "Pod最小调度单元",
+        "Deployment管副本/滚动更新/自愈",
+        "Service稳定入口+负载均衡",
+        "Ingress对外路由"
+      ]
+    },
+    {
+      "id": "tech-devops-008",
+      "title": "持续集成（CI）与持续交付/部署（CD）的区别",
+      "categoryId": "devops",
+      "subCategoryId": "ops-cicd",
+      "knowledgePoint": "CI/CD概念",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "CI/CD概念"
+      ],
+      "question": "持续集成（CI）与持续交付/部署（CD）的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**持续集成（CI, Continuous Integration）**：\n- 开发者频繁（每天多次）把代码合并到主干，每次合并**自动触发构建和测试**（编译、单元测试、代码检查），尽早发现集成问题。\n- 目标：快速发现错误、减少集成冲突。\n\n**持续交付（CD, Continuous Delivery）**：\n- 在 CI 基础上，自动把通过测试的代码**部署到预发/测试环境**，并**随时可手动一键发布到生产**。\n- 发布到生产需人工确认。\n\n**持续部署（Continuous Deployment）**：\n- 比持续交付更进一步，通过测试的变更**自动部署到生产**，无需人工干预。\n\n**区别**：CI 关注\"自动构建测试\"；持续交付\"随时可发布，人工决定\"；持续部署\"自动发布到生产\"。\n\n**工具**：Jenkins、GitLab CI、GitHub Actions、Maven/Gradle、Nexus（制品库）。",
+      "analysis": "CI/CD 概念易混。核心：CI=自动构建测试；持续交付=人工确认发布；持续部署=全自动发布。",
+      "keyPoints": [
+        "CI自动构建测试",
+        "持续交付手动发布生产",
+        "持续部署自动发布生产",
+        "Jenkins/GitLabCI"
+      ]
+    },
+    {
+      "id": "tech-devops-009",
+      "title": "Jenkins Pipeline 是什么？声明式与脚本式的区别",
+      "categoryId": "devops",
+      "subCategoryId": "ops-cicd",
+      "knowledgePoint": "Jenkins Pipeline",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Jenkins Pipeline"
+      ],
+      "question": "Jenkins Pipeline 是什么？声明式与脚本式的区别",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**Jenkins Pipeline**：用代码（Jenkinsfile）定义整个构建部署流程（构建→测试→部署），支持版本管理、可重复。\n\n**声明式（Declarative）**：\n- 结构化语法，用 `pipeline { agent; stages; steps; post }` 块定义。\n- 语法简单、易读，适合大多数场景，支持 post 条件（always/success/failure）。\n\n**脚本式（Scripted）**：\n- 基于 Groovy 的 `node { stage { ... } }` 脚本。\n- 更灵活、功能强，但学习成本高，适合复杂定制流程。\n\n**典型声明式 Pipeline**：\n```groovy\npipeline {\n  agent any\n  stages {\n    stage(\"Build\") { steps { sh \"mvn package\" } }\n    stage(\"Test\") { steps { sh \"mvn test\" } }\n    stage(\"Deploy\") { steps { sh \"kubectl apply -f deploy.yaml\" } }\n  }\n}\n```",
+      "analysis": "Pipeline 是现代 Jenkins 核心。声明式结构清晰推荐优先；要能说出 stages/steps/post 结构。",
+      "keyPoints": [
+        "Jenkinsfile定义流程",
+        "声明式结构化易读",
+        "脚本式Groovy更灵活",
+        "stages/steps/post"
+      ]
+    },
+    {
+      "id": "tech-devops-010",
+      "title": "Maven 的依赖管理与生命周期",
+      "categoryId": "devops",
+      "subCategoryId": "ops-cicd",
+      "knowledgePoint": "Maven依赖管理",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Maven依赖管理"
+      ],
+      "question": "Maven 的依赖管理与生命周期",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**依赖管理**：通过 `pom.xml` 声明依赖（groupId/artifactId/version），Maven 从中央仓库下载到本地仓库（~/.m2）。\n- **依赖传递**：A 依赖 B，B 依赖 C，则 A 间接依赖 C。\n- **依赖冲突**：同一依赖多个版本时，Maven 按\"最短路径优先\"和\"第一声明优先\"仲裁。可用 `<exclusions>` 排除传递依赖，`dependencyManagement` 统一版本。\n- **依赖范围 scope**：compile（默认）、provided、runtime、test、system。\n\n**三套生命周期**：\n- **clean**：清理（clean）。\n- **default（build）**：validate → compile → test → package → verify → install → deploy。\n- **site**：生成站点文档。\n\n**常用命令**：`mvn clean package`（清理+打包）、`mvn install`（装到本地仓库）、`mvn dependency:tree`（查看依赖树排查冲突）。",
+      "analysis": "Maven 重点：pom依赖、依赖传递与冲突仲裁、三套生命周期、scope。dependency:tree 排查冲突很实用。",
+      "keyPoints": [
+        "pom.xml声明依赖",
+        "传递依赖与冲突仲裁",
+        "三套生命周期",
+        "scope范围/dependency:tree"
+      ]
+    },
+    {
+      "id": "tech-devops-011",
+      "title": "可观测性的三大支柱是什么",
+      "categoryId": "devops",
+      "subCategoryId": "ops-observability",
+      "knowledgePoint": "可观测性三大支柱",
+      "questionType": "recall",
+      "difficulty": 3,
+      "frequency": 3,
+      "tags": [
+        "Docker 与运维",
+        "可观测性三大支柱"
+      ],
+      "question": "可观测性的三大支柱是什么",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**可观测性（Observability）三大支柱**：\n\n1. **指标（Metrics）**：数值型时间序列数据，如 QPS、响应时间、错误率、CPU 使用率。特点：可聚合、低成本、适合告警和趋势。工具：**Prometheus + Grafana**。\n\n2. **日志（Logs）**：离散的事件记录，记录详细上下文。适合排查具体错误、审计。工具：**ELK（Elasticsearch+Logstash+Kibana）**、Loki、EFK。\n\n3. **链路追踪（Tracing）**：记录一个请求在分布式系统中经过的所有服务和耗时。适合定位微服务调用瓶颈。工具：**SkyWalking、Jaeger、Zipkin、OpenTelemetry**。\n\n**关系**：Metrics 告诉你\"出了问题\"（告警），Logs 告诉你\"为什么出问题\"（细节），Tracing 告诉你\"问题在哪个环节\"（跨服务定位）。\n\n**OpenTelemetry**：统一了 Metrics/Logs/Traces 的采集标准，可对接多种后端。",
+      "analysis": "三大支柱 Metrics/Logs/Tracing 必记。要能说出各自用途和代表工具，以及 OpenTelemetry 的标准化作用。",
+      "keyPoints": [
+        "Metrics指标-Prometheus",
+        "Logs日志-ELK/Loki",
+        "Tracing链路-SkyWalking/Jaeger",
+        "OpenTelemetry统一标准"
+      ]
+    },
+    {
+      "id": "tech-devops-012",
+      "title": "Prometheus 的架构及核心概念",
+      "categoryId": "devops",
+      "subCategoryId": "ops-observability",
+      "knowledgePoint": "Prometheus",
+      "questionType": "recall",
+      "difficulty": 4,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "Prometheus"
+      ],
+      "question": "Prometheus 的架构及核心概念",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "answer": "**架构**：\n- **Prometheus Server**：定时**拉取（Pull）**被监控目标的指标，存储时间序列数据（TSDB）。\n- **Exporter**：暴露指标的接口（如 node_exporter 暴露主机指标、micrometer 暴露 JVM 指标）。\n- **Pushgateway**：短期任务主动推送指标的中间网关。\n- **Alertmanager**：处理告警（去重、分组、路由到邮件/钉钉）。\n- **Grafana**：可视化展示。\n\n**核心概念**：\n- **数据模型**：`<metric_name>{label=value} value`，如 `http_requests_total{method=\"GET\"} 100`。\n- **四类指标**：Counter（累计递增）、Gauge（可增可减）、Histogram（分布）、Summary。\n- **PromQL**：查询语言，如 `rate(http_requests_total[5m])` 计算速率。\n\n**特点**：拉模式、多维数据模型（label）、 powerful 查询、适合云原生/K8s 监控。",
+      "analysis": "Prometheus 核心：Pull拉取模式、时序数据+label多维模型、PromQL、Counter/Gauge等指标类型。",
+      "keyPoints": [
+        "Pull拉取+Exporter",
+        "时序数据metric{label}",
+        "Counter/Gauge/Histogram/Summary",
+        "PromQL/Alertmanager/Grafana"
+      ]
+    },
+    {
+      "id": "tech-devops-013",
+      "title": "在微服务架构中，要定位一个请求在多个服务间的调用耗时瓶颈，最适合使用",
+      "categoryId": "devops",
+      "subCategoryId": "ops-observability",
+      "knowledgePoint": "日志与链路追踪",
+      "questionType": "single",
+      "difficulty": 3,
+      "frequency": 4,
+      "tags": [
+        "Docker 与运维",
+        "日志与链路追踪"
+      ],
+      "question": "在微服务架构中，要定位一个请求在多个服务间的调用耗时瓶颈，最适合使用",
+      "sourceName": "KnowStack 原创",
+      "sourceType": "aiGenerated",
+      "applicableVersion": "Docker 24 / Kubernetes 1.28 主流版本",
+      "reviewStatus": "pending",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prometheus 指标监控"
+        },
+        {
+          "key": "B",
+          "text": "ELK 日志检索"
+        },
+        {
+          "key": "C",
+          "text": "分布式链路追踪（如 SkyWalking/Jaeger）"
+        },
+        {
+          "key": "D",
+          "text": "top 命令"
+        }
+      ],
+      "answer": "C",
+      "analysis": "- C 对：分布式链路追踪记录请求经过每个服务的调用关系和耗时（Span），能直观定位哪一跳是瓶颈。\n- A 错：指标适合整体告警和趋势，无法看到单次请求的跨服务调用链。\n- B 错：日志需靠 traceId 关联，定位调用链不如专门 tracing 直观。\n- D 错：top 只能看单机进程资源。\n\n**实践**：通常通过 traceId 串联日志 + 链路 + 指标，三者结合。",
+      "keyPoints": [
+        "链路追踪定位跨服务瓶颈",
+        "指标用于告警趋势",
+        "日志靠traceId关联",
+        "三大支柱结合"
+      ]
+    }
+  ]
+}
